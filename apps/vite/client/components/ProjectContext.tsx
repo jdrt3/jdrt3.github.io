@@ -42,7 +42,7 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
         data-has-preview={Boolean(project?.preview)}
         onClose={() => setProject(null)}
         onClick={(event) => { if (event.target === event.currentTarget) closeProject() }}
-        className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%_-_var(--ds-space-xl))] max-w-2xl overflow-y-auto rounded-md border border-accent bg-foreground p-ds-lg text-accent backdrop:bg-accent/60 backdrop:backdrop-blur-sm data-[has-preview=true]:max-w-6xl md:p-ds-xl" data-oid="f12b4521d2"
+        className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%_-_var(--ds-space-xl))] max-w-2xl overflow-y-auto rounded-xl border border-accent bg-foreground p-ds-lg text-accent backdrop:bg-accent/60 backdrop:backdrop-blur-sm data-[has-preview=true]:max-w-6xl md:p-ds-xl" data-oid="f12b4521d2"
       >
         {project && (
           <>
@@ -52,9 +52,9 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
                 <X className="size-5" data-oid="7497b62daf" />
               </button>
             </div>
-            <div data-has-preview={Boolean(project.preview)} className="data-[has-preview=true]:mt-ds-xl data-[has-preview=true]:grid data-[has-preview=true]:gap-ds-xl lg:data-[has-preview=true]:grid-cols-12" data-oid="ed21bba832" data-oid-text-editable="false" data-oid-text-source="expression:850c0752173c|element:div">
+            <div data-has-preview={Boolean(project.preview)} className="data-[has-preview=true]:mt-ds-xl data-[has-preview=true]:grid data-[has-preview=true]:gap-ds-xl lg:data-[has-preview=true]:grid-cols-12" data-oid="ed21bba832" data-oid-text-editable="false" data-oid-text-source="expression:e4af74b58407|element:div">
             {project.preview && (
-              <figure className="min-w-0 overflow-hidden rounded-sm lg:col-span-7" aria-label={`${project.title} enlarged design`} data-oid="bed87c37c1">
+              <figure className="min-w-0 overflow-hidden rounded-xl lg:col-span-7" aria-label={`${project.title} enlarged design`} data-oid="bed87c37c1">
                 {project.preview}
               </figure>
             )}
