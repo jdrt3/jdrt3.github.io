@@ -19,17 +19,17 @@ export function GraphicSection() {
         </div>
 
         <div className="mt-ds-xl flex flex-wrap items-center justify-between gap-ds-md" data-oid="604d502185">
-          <p className="type-caption uppercase text-accent/75" data-oid="e4127fc163">03 projects / A collection of character</p>
+          <p className="type-caption uppercase text-accent/75" data-oid="e4127fc163">06 projects / A collection of character</p>
           <p className="type-caption flex items-center gap-ds-sm uppercase" data-oid="fcb0335618"><Plus className="size-4" aria-hidden="true" data-oid="47d7151b86" /> Click a frame to take a closer look</p>
         </div>
 
-        <div className="mt-ds-lg grid grid-cols-1 gap-ds-md lg:grid-cols-12 lg:grid-rows-2" aria-label="Graphic design project collage" data-oid="d8e3d553dc">
+        <div className="mt-ds-lg grid grid-cols-1 gap-ds-md lg:grid-cols-12" aria-label="Graphic design project collage" data-oid="d8e3d553dc">
           <button
             type="button"
             aria-label="View Less, but Louder poster design and description"
             aria-haspopup="dialog"
             onClick={() => openProject({ title: "Less, but Louder", discipline: "Graphic design", format: "Poster series / Print + digital", description: "A self-initiated poster concept exploring how much can be said with just one color, strong type and a little negative space. Oversized lettering, an offset composition and a single sun motif turn a simple message into a statement. Designed to be seen, and remembered.", preview: <GraphicProjectPreview design="poster" /> })}
-            className="ds-button ds-button-secondary group relative flex w-full flex-col overflow-hidden rounded-md border-accent bg-accent p-0 whitespace-normal text-foreground hover:translate-y-0 hover:border-accent hover:bg-accent hover:text-foreground focus-visible:outline-accent lg:col-span-5 lg:row-span-2" data-oid="10ed54669c"
+            className="ds-button ds-button-secondary group relative flex w-full flex-col overflow-hidden rounded-xl border-accent bg-accent p-0 whitespace-normal text-foreground hover:translate-y-0 hover:border-accent hover:bg-accent hover:text-foreground focus-visible:outline-accent lg:col-span-5 lg:row-span-2" data-oid="10ed54669c"
           >
             <span className="flex w-full items-center justify-between gap-ds-md px-ds-lg pt-ds-lg" data-oid="e34efddca1"><span className="type-caption uppercase" data-oid="33921bbb40">G—01 / Poster study</span><span className="flex size-9 items-center justify-center rounded-full border border-foreground/40 group-hover:bg-foreground group-hover:text-accent" data-oid="ff1649cf81"><ArrowUpRight className="size-4" aria-hidden="true" data-oid="5c9ace42c9" /></span></span>
             <span className="relative flex w-full min-w-0 flex-1 items-center justify-center p-ds-xl lg:p-ds-2xl" data-oid="e14b583fe6">
@@ -48,7 +48,7 @@ export function GraphicSection() {
             aria-label="View Sol Studio identity design and description"
             aria-haspopup="dialog"
             onClick={() => openProject({ title: "Sol Studio", discipline: "Graphic design", format: "Visual identity / Stationery", description: "A fresh identity for an independent creative practice. An expressive sun, a confident wordmark and a simple blue-and-white palette come together in a flexible, personality-filled system. From a business card to a studio signature, every touchpoint carries the same optimistic energy.", preview: <GraphicProjectPreview design="identity" /> })}
-            className="ds-button ds-button-secondary group relative flex aspect-[5/4] w-full flex-col overflow-hidden rounded-md border-accent/20 bg-accent/10 p-0 whitespace-normal text-accent hover:translate-y-0 hover:border-accent hover:bg-accent/10 hover:text-accent focus-visible:outline-accent sm:aspect-[2/1] lg:col-span-7" data-oid="5e0f447938"
+            className="ds-button ds-button-secondary group relative flex aspect-[5/4] w-full flex-col overflow-hidden rounded-xl border-accent/20 bg-accent/10 p-0 whitespace-normal text-accent hover:translate-y-0 hover:border-accent hover:bg-accent/10 hover:text-accent focus-visible:outline-accent sm:aspect-[2/1] lg:col-span-7" data-oid="5e0f447938"
           >
             <span className="flex w-full items-center justify-between gap-ds-md px-ds-lg pt-ds-lg" data-oid="98943bd1d2"><span className="type-caption uppercase" data-oid="764368c920">G—02 / Visual identity</span><span className="flex size-9 items-center justify-center rounded-full border border-accent/40 group-hover:bg-accent group-hover:text-foreground" data-oid="96b5bd464a"><ArrowUpRight className="size-4" aria-hidden="true" data-oid="558ca72a35" /></span></span>
             <span className="relative flex w-full flex-1 items-center justify-center py-ds-lg" data-oid="9ff113897a">
@@ -66,7 +66,7 @@ export function GraphicSection() {
             aria-label="View Good Form typography design and description"
             aria-haspopup="dialog"
             onClick={() => openProject({ title: "Good Form", discipline: "Graphic design", format: "Type study / Editorial system", description: "An editorial concept built around expressive letterforms and a disciplined grid. Construction lines reveal the rhythm behind the characters, while a restrained palette lets the typography do the talking. A study in the balance between playful personality and effortless readability.", preview: <GraphicProjectPreview design="type" /> })}
-            className="ds-button ds-button-secondary group relative flex aspect-[5/4] w-full flex-col overflow-hidden rounded-md border-accent/30 bg-foreground p-0 whitespace-normal text-accent hover:translate-y-0 hover:border-accent hover:bg-foreground hover:text-accent focus-visible:outline-accent sm:aspect-[2/1] lg:col-span-7" data-oid="5f2372b6de"
+            className="ds-button ds-button-secondary group relative flex aspect-[5/4] w-full flex-col overflow-hidden rounded-xl border-accent/30 bg-foreground p-0 whitespace-normal text-accent hover:translate-y-0 hover:border-accent hover:bg-foreground hover:text-accent focus-visible:outline-accent sm:aspect-[2/1] lg:col-span-7" data-oid="5f2372b6de"
           >
             <span className="flex w-full items-center justify-between gap-ds-md px-ds-lg pt-ds-lg" data-oid="1e51469380"><span className="type-caption uppercase" data-oid="c50764549e">G—03 / Type & editorial</span><span className="flex size-9 items-center justify-center rounded-full border border-accent/40 group-hover:bg-accent group-hover:text-foreground" data-oid="f41a9654b1"><ArrowUpRight className="size-4" aria-hidden="true" data-oid="93a97123a0" /></span></span>
             <span className="relative flex w-full flex-1 items-center justify-center gap-ds-lg overflow-hidden px-ds-lg sm:gap-ds-xl" data-oid="ce91c38aa7">
@@ -76,6 +76,57 @@ export function GraphicSection() {
               <span className="relative flex flex-col gap-ds-md border-l border-accent/25 pl-ds-lg text-left sm:pl-ds-xl" data-oid="53d056c1b7"><span className="type-heading" data-oid="d2fcc6f156">Bb Cc<br data-oid="ce73df80cc" />Dd Ee</span><span className="type-caption uppercase" data-oid="4108ea58ba">A—Z / 0—9 / !?&@</span></span>
             </span>
             <span className="flex w-full flex-col items-start justify-between gap-ds-sm border-t border-accent/20 p-ds-lg text-left sm:flex-row sm:items-end sm:gap-ds-md" data-oid="544accf371"><span className="type-heading" data-oid="21c7968b84">Good Form</span><span className="type-caption shrink-0 uppercase" data-oid="c3203e4747">Character, by design.</span></span>
+          </button>
+
+          <button
+            type="button"
+            aria-label="View Open Pages editorial design and description"
+            aria-haspopup="dialog"
+            onClick={() => openProject({ title: "Open Pages", discipline: "Graphic design", format: "Editorial / Magazine layout", description: "An independent arts journal concept with room to breathe. Oversized issue numbers meet quiet captions and a carefully balanced two-page grid. The blue-and-white cover and interior spreads explore how pacing, scale and negative space can give a publication its own voice.", preview: <GraphicProjectPreview design="editorial" /> })}
+            className="ds-button ds-button-secondary group relative flex aspect-[5/6] w-full flex-col overflow-hidden rounded-xl border-accent/30 bg-foreground p-0 whitespace-normal text-accent hover:translate-y-0 hover:border-accent hover:bg-foreground hover:text-accent focus-visible:outline-accent sm:aspect-square lg:col-span-4" data-oid="28db70b963"
+          >
+            <span className="flex w-full items-center justify-between gap-ds-md px-ds-lg pt-ds-lg" data-oid="ec50c0f986"><span className="type-caption uppercase" data-oid="df328da33c">G—04 / Editorial</span><span className="flex size-9 items-center justify-center rounded-full border border-accent/40 group-hover:bg-accent group-hover:text-foreground" data-oid="adaac4a37c"><ArrowUpRight className="size-4" aria-hidden="true" data-oid="d467747cfb" /></span></span>
+            <span className="relative flex w-full flex-1 items-center justify-center p-ds-xl" data-oid="b43684ae42">
+              <span className="grid w-full max-w-sm -rotate-6 grid-cols-2 border border-accent/30 bg-foreground text-left shadow-xl" data-oid="76c63314f3">
+                <span className="flex flex-col justify-between gap-ds-xl border-r border-accent/25 p-ds-md" data-oid="f70f8573ab"><span className="type-label uppercase" data-oid="630d6a85c4">Open<br data-oid="0ef3316ee7" />Pages.</span><span className="type-heading" data-oid="7c95b145c6">04</span></span>
+                <span className="flex flex-col justify-between gap-ds-xl bg-accent p-ds-md text-foreground" data-oid="774c0092d6"><SunMark className="size-16 self-center" /><span className="type-caption uppercase" data-oid="85f46efa41">A journal for<br data-oid="e3ddce43d1" />curious minds.</span></span>
+              </span>
+            </span>
+            <span className="flex w-full flex-col items-start gap-ds-sm border-t border-accent/20 p-ds-lg text-left" data-oid="378a268f8c"><span className="type-heading" data-oid="5c7fc4e566">Open Pages</span><span className="type-caption uppercase" data-oid="caa0eaaa7c">Magazine / Art direction</span></span>
+          </button>
+
+          <button
+            type="button"
+            aria-label="View Daybreak packaging design and description"
+            aria-haspopup="dialog"
+            onClick={() => openProject({ title: "Daybreak", discipline: "Graphic design", format: "Packaging / Coffee brand concept", description: "A coffee packaging concept made for brighter mornings. A rising-sun symbol, bold stacked lettering and a clear information hierarchy give the bag a strong shelf presence. The system pairs an expressive front label with practical origin and roast details, bringing a little optimism to an everyday ritual.", preview: <GraphicProjectPreview design="packaging" /> })}
+            className="ds-button ds-button-secondary group relative flex aspect-[5/6] w-full flex-col overflow-hidden rounded-xl border-accent/20 bg-accent/10 p-0 whitespace-normal text-accent hover:translate-y-0 hover:border-accent hover:bg-accent/10 hover:text-accent focus-visible:outline-accent sm:aspect-square lg:col-span-4" data-oid="9e75d0ec2f"
+          >
+            <span className="flex w-full items-center justify-between gap-ds-md px-ds-lg pt-ds-lg" data-oid="9ed2433381"><span className="type-caption uppercase" data-oid="3d152b9a09">G—05 / Packaging</span><span className="flex size-9 items-center justify-center rounded-full border border-accent/40 group-hover:bg-accent group-hover:text-foreground" data-oid="814ff5ad5d"><ArrowUpRight className="size-4" aria-hidden="true" data-oid="60e9c2cd25" /></span></span>
+            <span className="relative flex w-full flex-1 items-center justify-center p-ds-lg" data-oid="99505220a5">
+              <span className="flex w-3/5 max-w-xs rotate-6 flex-col items-start gap-ds-md border border-accent/25 bg-foreground p-ds-lg text-left shadow-xl" data-oid="adc80e958b">
+                <span className="block w-full border-t-4 border-double border-accent/40" data-oid="2e51ec5dc8" />
+                <SunMark className="size-12" />
+                <span className="type-heading uppercase" data-oid="f14da2f230">Day<br data-oid="603c377c0f" />break.</span>
+                <span className="type-caption w-full border-t border-accent/25 pt-ds-sm uppercase" data-oid="ad802f5541">Fresh perspective.<br data-oid="a3b74c0cdc" />Coffee / 250g</span>
+              </span>
+            </span>
+            <span className="flex w-full flex-col items-start gap-ds-sm border-t border-accent/20 p-ds-lg text-left" data-oid="af893217e8"><span className="type-heading" data-oid="a3b29c03a9">Daybreak</span><span className="type-caption uppercase" data-oid="656dc91437">Packaging / Brand concept</span></span>
+          </button>
+
+          <button
+            type="button"
+            aria-label="View In the Loop festival design and description"
+            aria-haspopup="dialog"
+            onClick={() => openProject({ title: "In the Loop", discipline: "Graphic design", format: "Event identity / Campaign", description: "A visual identity concept for a gathering of music, art and independent culture. Interlocking circles create a simple, recognizable symbol of connection. Bold blue fields and compact event typography carry the identity across posters, social announcements and festival passes.", preview: <GraphicProjectPreview design="festival" /> })}
+            className="ds-button ds-button-secondary group relative flex aspect-[5/6] w-full flex-col overflow-hidden rounded-xl border-accent bg-accent p-0 whitespace-normal text-foreground hover:translate-y-0 hover:border-accent hover:bg-accent hover:text-foreground focus-visible:outline-accent sm:aspect-square lg:col-span-4" data-oid="9d35c44da5"
+          >
+            <span className="flex w-full items-center justify-between gap-ds-md px-ds-lg pt-ds-lg" data-oid="775da7ab78"><span className="type-caption uppercase" data-oid="e066c6d339">G—06 / Event identity</span><span className="flex size-9 items-center justify-center rounded-full border border-foreground/40 group-hover:bg-foreground group-hover:text-accent" data-oid="68fad79f24"><ArrowUpRight className="size-4" aria-hidden="true" data-oid="8d9460c1e6" /></span></span>
+            <span className="relative flex w-full flex-1 flex-col items-center justify-center gap-ds-lg p-ds-lg" data-oid="6c0de2c1e0">
+              <span className="flex w-full items-center justify-center" aria-hidden="true" data-oid="44145f9eda"><span className="aspect-square w-2/5 rounded-full border-8 border-foreground" data-oid="d61cd3d915" /><span className="-ml-ds-xl aspect-square w-2/5 rounded-full border-8 border-foreground" data-oid="608135a98a" /></span>
+              <span className="type-heading text-center uppercase" data-oid="17d1abcadf">Art. Sound.<br data-oid="c3323642c8" />Connection.</span>
+            </span>
+            <span className="flex w-full flex-col items-start gap-ds-sm border-t border-foreground/25 p-ds-lg text-left" data-oid="f149791697"><span className="type-heading" data-oid="962926d365">In the Loop</span><span className="type-caption uppercase" data-oid="a1ac64a3d6">Festival / Campaign</span></span>
           </button>
         </div>
 

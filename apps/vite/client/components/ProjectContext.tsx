@@ -52,7 +52,7 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
                 <X className="size-5" data-oid="7497b62daf" />
               </button>
             </div>
-            <div data-has-preview={Boolean(project.preview)} className="data-[has-preview=true]:mt-ds-xl data-[has-preview=true]:grid data-[has-preview=true]:gap-ds-xl lg:data-[has-preview=true]:grid-cols-12" data-oid="ed21bba832" data-oid-text-editable="false" data-oid-text-source="expression:a5b108017ba9|element:div">
+            <div data-has-preview={Boolean(project.preview)} className="data-[has-preview=true]:mt-ds-xl data-[has-preview=true]:grid data-[has-preview=true]:gap-ds-xl lg:data-[has-preview=true]:grid-cols-12" data-oid="ed21bba832" data-oid-text-editable="false" data-oid-text-source="expression:850c0752173c|element:div">
             {project.preview && (
               <figure className="min-w-0 overflow-hidden rounded-sm lg:col-span-7" aria-label={`${project.title} enlarged design`} data-oid="bed87c37c1">
                 {project.preview}
