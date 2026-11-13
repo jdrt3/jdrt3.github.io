@@ -1,9 +1,11 @@
-import { ArrowUpRight, MoveUpRight } from "lucide-react"
+import { ArrowLeft, ArrowRight, ArrowUpRight, MoveUpRight } from "lucide-react"
 import { SunMark } from "./SunMark"
 import { useProject } from "./ProjectContext"
+import { useProjectCarousel } from "./useProjectCarousel"
 
 export function MotionSection() {
   const openProject = useProject()
+  const carousel = useProjectCarousel()
 
   return (
     <section id="motion" className="relative scroll-mt-ds-2xl overflow-hidden bg-accent py-ds-2xl text-foreground lg:py-ds-3xl" data-oid="5b3bd3a238" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
@@ -18,8 +20,15 @@ export function MotionSection() {
           <p className="type-body max-w-md text-foreground/80 lg:col-span-4" data-oid="9e63f39c6b">An idea is a good start. Giving it a life of its own? That's where the fun begins. A little rhythm goes a long way.</p>
         </div>
 
-        <div className="mt-ds-2xl grid grid-cols-1 gap-ds-lg md:grid-cols-3" data-oid="1a471931ec">
-          <article data-oid="b1d2a0e50e">
+        <div className="mt-ds-xl flex items-center justify-between gap-ds-md" data-oid="6ce9949922">
+          <p className="type-caption uppercase text-foreground/80" data-oid="c589ee1ade">03 projects / Scroll to explore</p>
+          <div className="flex gap-ds-sm" data-oid="c93105130e">
+            <button type="button" aria-label="Previous motion design projects" aria-controls="motion-projects" disabled={!carousel.canGoBack} onClick={() => carousel.move(-1)} className="ds-button ds-button-secondary size-12 shrink-0 rounded-full border-foreground/50 bg-transparent p-ds-sm text-foreground hover:border-foreground hover:bg-foreground hover:text-accent focus-visible:outline-foreground" data-oid="b02f6241ad"><ArrowLeft className="size-5" aria-hidden="true" data-oid="789feed8d0" /></button>
+            <button type="button" aria-label="Next motion design projects" aria-controls="motion-projects" disabled={!carousel.canGoForward} onClick={() => carousel.move(1)} className="ds-button ds-button-secondary size-12 shrink-0 rounded-full border-foreground/50 bg-transparent p-ds-sm text-foreground hover:border-foreground hover:bg-foreground hover:text-accent focus-visible:outline-foreground" data-oid="6937cd239d"><ArrowRight className="size-5" aria-hidden="true" data-oid="d63ed2cd8b" /></button>
+          </div>
+        </div>
+        <div id="motion-projects" ref={carousel.trackRef} onScroll={carousel.onScroll} onKeyDown={carousel.onKeyDown} tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Motion design projects. Scroll horizontally or use the left and right arrow keys." className="sol-project-carousel mt-ds-lg flex snap-x snap-mandatory items-start gap-ds-lg overflow-x-auto overscroll-x-contain py-ds-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground" data-oid="1a471931ec">
+          <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="b1d2a0e50e">
             <button type="button" aria-label="View A Brighter Side project" onClick={() => openProject({ title: "A Brighter Side", discipline: "Motion design", format: "Brand motion / Loop system", description: "A sunny motion identity for Sol. A modular sun mark stretches, turns and reassembles into a family of playful transitions and brand moments." })} className="group relative flex aspect-square w-full cursor-pointer items-center justify-center overflow-hidden bg-foreground p-ds-xl text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground" data-oid="52f84f2a99">
               <span className="type-caption absolute left-ds-lg top-ds-lg uppercase" data-oid="d7cf0606d1">Sol / Brand in motion</span>
               <span className="pointer-events-none absolute inset-ds-2xl rounded-full border border-accent/20" data-oid="06745f59a6" />
@@ -33,7 +42,7 @@ export function MotionSection() {
             </div>
           </article>
 
-          <article className="md:pt-ds-2xl" data-oid="e7576b6eec">
+          <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="e7576b6eec">
             <button type="button" aria-label="View On and On project" onClick={() => openProject({ title: "On & On", discipline: "Motion design", format: "Kinetic type / Social loops", description: "An exploration of repetition, scale and expressive typography. This kinetic-type concept turns a simple phrase into a seamless visual rhythm for screens of every size." })} className="group relative flex aspect-square w-full cursor-pointer items-center justify-center overflow-hidden border border-foreground/40 bg-accent p-ds-lg text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground" data-oid="ec3eb862a6">
               <span className="pointer-events-none absolute inset-0 grid grid-cols-4 opacity-10" aria-hidden="true" data-oid="96a16a61a1"><span className="border-r border-foreground" data-oid="68bbaa7e04" /><span className="border-r border-foreground" data-oid="439b5f1a92" /><span className="border-r border-foreground" data-oid="ea3c9053dc" /><span data-oid="9e42344559" /></span>
               <span className="type-caption absolute left-ds-lg top-ds-lg uppercase" data-oid="a6e164addc">A study in repetition</span>
@@ -47,7 +56,7 @@ export function MotionSection() {
             </div>
           </article>
 
-          <article data-oid="0417f5307f">
+          <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="0417f5307f">
             <button type="button" aria-label="View In Good Orbit project" onClick={() => openProject({ title: "In Good Orbit", discipline: "Motion design", format: "Title sequence / 2D animation", description: "A geometric title-sequence concept where circles become trajectories, orbits become rhythms, and simple forms find unexpected connections. Built for a curious, ever-moving world." })} className="group relative flex aspect-square w-full cursor-pointer items-center justify-center overflow-hidden bg-foreground p-ds-lg text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground" data-oid="cc068e25fd">
               <span className="type-caption absolute left-ds-lg top-ds-lg uppercase" data-oid="f9a5b8b911">An exercise in connection</span>
               <svg viewBox="0 0 400 400" className="pointer-events-none w-full" aria-hidden="true" data-oid="d92879d506">

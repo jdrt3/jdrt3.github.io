@@ -1,9 +1,11 @@
-import { ArrowUpRight, Film } from "lucide-react"
+import { ArrowLeft, ArrowRight, ArrowUpRight, Film } from "lucide-react"
 import { assetPath } from "../lib/assetPath"
 import { useProject } from "./ProjectContext"
+import { useProjectCarousel } from "./useProjectCarousel"
 
 export function VideoSection() {
   const openProject = useProject()
+  const carousel = useProjectCarousel()
 
   return (
     <section id="video" className="scroll-mt-ds-2xl bg-foreground py-ds-2xl text-accent lg:py-ds-3xl" data-oid="fb968237ac" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
@@ -17,8 +19,15 @@ export function VideoSection() {
           <p className="type-body max-w-md text-accent/75 lg:col-span-4" data-oid="216314dd05">Finding the feeling between the frames. Films with rhythm, stories with purpose, and cuts that stay with you.</p>
         </div>
 
-        <div className="mt-ds-2xl grid grid-cols-1 gap-ds-lg md:grid-cols-2 lg:grid-cols-12" data-oid="3964f1076b">
-          <article className="md:col-span-2 lg:col-span-6" data-oid="5bdcc01631">
+        <div className="mt-ds-xl flex items-center justify-between gap-ds-md" data-oid="efc92a00c0">
+          <p className="type-caption uppercase text-accent/75" data-oid="69a1ad1ecf">03 projects / Scroll to explore</p>
+          <div className="flex gap-ds-sm" data-oid="b110cb2ea9">
+            <button type="button" aria-label="Previous video editing projects" aria-controls="video-projects" disabled={!carousel.canGoBack} onClick={() => carousel.move(-1)} className="ds-button ds-button-secondary size-12 shrink-0 rounded-full border-accent/40 bg-transparent p-ds-sm text-accent hover:border-accent hover:bg-accent hover:text-foreground focus-visible:outline-accent" data-oid="418435c4f3"><ArrowLeft className="size-5" aria-hidden="true" data-oid="ddc484e7e9" /></button>
+            <button type="button" aria-label="Next video editing projects" aria-controls="video-projects" disabled={!carousel.canGoForward} onClick={() => carousel.move(1)} className="ds-button ds-button-secondary size-12 shrink-0 rounded-full border-accent/40 bg-transparent p-ds-sm text-accent hover:border-accent hover:bg-accent hover:text-foreground focus-visible:outline-accent" data-oid="b27aeef253"><ArrowRight className="size-5" aria-hidden="true" data-oid="472d05630f" /></button>
+          </div>
+        </div>
+        <div id="video-projects" ref={carousel.trackRef} onScroll={carousel.onScroll} onKeyDown={carousel.onKeyDown} tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Video editing projects. Scroll horizontally or use the left and right arrow keys." className="sol-project-carousel mt-ds-lg flex snap-x snap-mandatory items-start gap-ds-lg overflow-x-auto overscroll-x-contain py-ds-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="3964f1076b">
+          <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="5bdcc01631">
             <button type="button" aria-label="View Coastlines project" onClick={() => openProject({ title: "Coastlines", discipline: "Video editing", format: "Short film / 16:9", description: "A quiet study of the people who live by the water. An editorial concept built around natural sound, patient pacing and the pull of the ocean." })} className="group relative isolate block aspect-[16/10] w-full cursor-pointer overflow-hidden bg-accent text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="f35cbc2ad0">
               <img src={assetPath("mercury-stock/adobe-stock-1124838761-929d11539077.jpg")} alt="Surfer carrying a board along a misty beach" className="h-full w-full object-cover grayscale mix-blend-screen transition-transform duration-500 group-hover:scale-105" onError={(event) => { event.currentTarget.hidden = true }} data-oid="5449149e20" />
               <span className="type-caption absolute left-ds-lg top-ds-lg border border-foreground/60 bg-accent/50 px-ds-sm py-ds-xs uppercase" data-oid="105913f5e0">Short film / Concept</span>
@@ -31,8 +40,8 @@ export function VideoSection() {
             </div>
           </article>
 
-          <article className="lg:col-span-3 lg:pt-ds-2xl" data-oid="622eab2c0d">
-            <button type="button" aria-label="View The Long Way Home project" onClick={() => openProject({ title: "The Long Way Home", discipline: "Video editing", format: "Travel film / 16:9", description: "An open-road travel concept told through sweeping landscapes and small, human moments. A rhythmic edit that makes the journey feel as meaningful as the destination." })} className="group relative isolate block aspect-[4/5] w-full cursor-pointer overflow-hidden bg-accent text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="df703b7350">
+          <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="622eab2c0d">
+            <button type="button" aria-label="View The Long Way Home project" onClick={() => openProject({ title: "The Long Way Home", discipline: "Video editing", format: "Travel film / 16:9", description: "An open-road travel concept told through sweeping landscapes and small, human moments. A rhythmic edit that makes the journey feel as meaningful as the destination." })} className="group relative isolate block aspect-[16/10] w-full cursor-pointer overflow-hidden bg-accent text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="df703b7350">
               <img src={assetPath("mercury-stock/adobe-stock-309551541-4a30ff67909f.jpg")} alt="A winding mountain road through the Dolomites" className="h-full w-full object-cover grayscale mix-blend-screen transition-transform duration-500 group-hover:scale-105" onError={(event) => { event.currentTarget.hidden = true }} data-oid="9052e6a3e3" />
               <span className="type-caption absolute left-ds-lg top-ds-lg border border-foreground/60 bg-accent/50 px-ds-sm py-ds-xs uppercase" data-oid="f5be9e9a3d">Travel / Concept</span>
               <span className="absolute bottom-ds-lg right-ds-lg flex size-10 items-center justify-center rounded-full bg-foreground text-accent transition-transform group-hover:-translate-y-1" data-oid="1c85a79e02"><ArrowUpRight className="size-5" data-oid="c4a80c949a" /></span>
@@ -43,8 +52,8 @@ export function VideoSection() {
             </div>
           </article>
 
-          <article className="lg:col-span-3 lg:pt-ds-2xl" data-oid="bfe49a584c">
-            <button type="button" aria-label="View City in Blue project" onClick={() => openProject({ title: "City in Blue", discipline: "Video editing", format: "Brand film / 16:9 + 9:16", description: "A visual love letter to urban geometry. This brand-film concept pairs architectural detail with precise cuts, layered sound and an unmistakably blue point of view." })} className="group relative isolate block aspect-[4/5] w-full cursor-pointer overflow-hidden bg-accent text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="bcc8991a25">
+          <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="bfe49a584c">
+            <button type="button" aria-label="View City in Blue project" onClick={() => openProject({ title: "City in Blue", discipline: "Video editing", format: "Brand film / 16:9 + 9:16", description: "A visual love letter to urban geometry. This brand-film concept pairs architectural detail with precise cuts, layered sound and an unmistakably blue point of view." })} className="group relative isolate block aspect-[16/10] w-full cursor-pointer overflow-hidden bg-accent text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="bcc8991a25">
               <img src={assetPath("mercury-stock/adobe-stock-266747790-efcc491ac1ef.jpg")} alt="Sculptural lines of a contemporary office building" className="h-full w-full object-cover grayscale mix-blend-screen transition-transform duration-500 group-hover:scale-105" onError={(event) => { event.currentTarget.hidden = true }} data-oid="8fdd70f68d" />
               <span className="type-caption absolute left-ds-lg top-ds-lg border border-foreground/60 bg-accent/50 px-ds-sm py-ds-xs uppercase" data-oid="a4d5eae063">Brand film / Concept</span>
               <span className="absolute bottom-ds-lg right-ds-lg flex size-10 items-center justify-center rounded-full bg-foreground text-accent transition-transform group-hover:-translate-y-1" data-oid="070a4b55fc"><ArrowUpRight className="size-5" data-oid="77c61e1c4e" /></span>

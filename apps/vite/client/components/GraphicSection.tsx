@@ -1,9 +1,11 @@
-import { ArrowUpRight, PenTool } from "lucide-react"
+import { ArrowLeft, ArrowRight, ArrowUpRight, PenTool } from "lucide-react"
 import { SunMark } from "./SunMark"
 import { useProject } from "./ProjectContext"
+import { useProjectCarousel } from "./useProjectCarousel"
 
 export function GraphicSection() {
   const openProject = useProject()
+  const carousel = useProjectCarousel()
 
   return (
     <section id="graphic" className="scroll-mt-ds-2xl bg-foreground py-ds-2xl text-accent lg:py-ds-3xl" data-oid="2c7e73530c" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
@@ -17,8 +19,15 @@ export function GraphicSection() {
           <p className="type-body max-w-md text-accent/75 lg:col-span-4" data-oid="90714a8796">Clarity with character. Identities, print and visual systems that know who they are—and aren't afraid to show it.</p>
         </div>
 
-        <div className="mt-ds-2xl grid grid-cols-1 items-start gap-ds-lg md:grid-cols-3" data-oid="0bb9905c39">
-          <article data-oid="bd0d856cd7">
+        <div className="mt-ds-xl flex items-center justify-between gap-ds-md" data-oid="ae5f721409">
+          <p className="type-caption uppercase text-accent/75" data-oid="fcb0335618">03 projects / Scroll to explore</p>
+          <div className="flex gap-ds-sm" data-oid="86da7be728">
+            <button type="button" aria-label="Previous graphic design projects" aria-controls="graphic-projects" disabled={!carousel.canGoBack} onClick={() => carousel.move(-1)} className="ds-button ds-button-secondary size-12 shrink-0 rounded-full border-accent/40 bg-transparent p-ds-sm text-accent hover:border-accent hover:bg-accent hover:text-foreground focus-visible:outline-accent" data-oid="e31061f2a8"><ArrowLeft className="size-5" aria-hidden="true" data-oid="11f0827221" /></button>
+            <button type="button" aria-label="Next graphic design projects" aria-controls="graphic-projects" disabled={!carousel.canGoForward} onClick={() => carousel.move(1)} className="ds-button ds-button-secondary size-12 shrink-0 rounded-full border-accent/40 bg-transparent p-ds-sm text-accent hover:border-accent hover:bg-accent hover:text-foreground focus-visible:outline-accent" data-oid="bba4c94674"><ArrowRight className="size-5" aria-hidden="true" data-oid="a45201b683" /></button>
+          </div>
+        </div>
+        <div id="graphic-projects" ref={carousel.trackRef} onScroll={carousel.onScroll} onKeyDown={carousel.onKeyDown} tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Graphic design projects. Scroll horizontally or use the left and right arrow keys." className="sol-project-carousel mt-ds-lg flex snap-x snap-mandatory items-start gap-ds-lg overflow-x-auto overscroll-x-contain py-ds-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="0bb9905c39">
+          <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="bd0d856cd7">
             <button type="button" aria-label="View Less but Louder project" onClick={() => openProject({ title: "Less, but Louder", discipline: "Graphic design", format: "Poster series / Print + digital", description: "A self-initiated poster concept exploring how much can be said with just one color, strong type and a little negative space. Designed to be seen, and remembered." })} className="group relative flex aspect-[4/5] w-full cursor-pointer items-center justify-center overflow-hidden bg-accent p-ds-xl text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="32b60fa659">
               <span className="pointer-events-none absolute inset-ds-lg border border-foreground/25" data-oid="4b91eec3c5" />
               <span className="type-caption absolute left-ds-lg top-ds-lg bg-accent px-ds-sm uppercase" data-oid="9353424ec6">An independent poster study</span>
@@ -35,7 +44,7 @@ export function GraphicSection() {
             </div>
           </article>
 
-          <article className="md:pt-ds-2xl" data-oid="c59c9451e1">
+          <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="c59c9451e1">
             <button type="button" aria-label="View Sol Studio project" onClick={() => openProject({ title: "Sol Studio", discipline: "Graphic design", format: "Visual identity / Stationery", description: "A fresh identity for an independent creative practice. An expressive sun, a confident wordmark and a simple blue-and-white palette come together in a flexible, personality-filled system." })} className="group relative flex aspect-[4/5] w-full cursor-pointer items-center justify-center overflow-hidden bg-accent/10 p-ds-lg text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="f6c6fd86b9">
               <span className="type-caption absolute left-ds-lg top-ds-lg uppercase" data-oid="2a6fd0e5b4">Good things start here.</span>
               <span className="pointer-events-none absolute bottom-1/4 left-ds-lg flex h-2/5 w-3/4 -rotate-12 items-center justify-center border border-accent/20 bg-foreground shadow-lg" data-oid="2614419ddb"><SunMark className="w-2/5" /></span>
@@ -52,7 +61,7 @@ export function GraphicSection() {
             </div>
           </article>
 
-          <article data-oid="c9818b7d54">
+          <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="c9818b7d54">
             <button type="button" aria-label="View Good Form project" onClick={() => openProject({ title: "Good Form", discipline: "Graphic design", format: "Type study / Editorial system", description: "An editorial concept built around expressive letterforms and a disciplined grid. A study in the balance between playful personality and effortless readability." })} className="group relative flex aspect-[4/5] w-full cursor-pointer flex-col justify-between overflow-hidden border border-accent/30 bg-foreground p-ds-lg text-left text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="c9878c5637">
               <span className="type-caption flex w-full justify-between uppercase" data-oid="927b4d2a3a"><span data-oid="a30787a87c">Good Form</span><span data-oid="db6c1627fc">Type study / 03</span></span>
               <span className="relative flex w-full flex-1 items-center justify-center border-b border-accent/20" data-oid="8ca0fd8a5b">
