@@ -78,6 +78,39 @@ export function MotionSection() {
             <p className="mt-ds-sm font-label text-caption uppercase text-accent-foreground/70" data-oid="08c47935d7">Social-first delivery</p>
           </div>
         </div>
+
+        <div className="mt-ds-2xl" data-oid="938f9ad4f4">
+          <div className="flex items-end justify-between border-b border-accent-foreground/30 pb-ds-md" data-oid="6867495e94">
+            <h3 className="font-heading text-heading font-bold uppercase text-accent-foreground" data-oid="ac69c6208c">More motion</h3>
+            <p className="font-label text-caption uppercase text-accent-foreground/70" data-oid="ebcdf01e52">3 projects — placeholders</p>
+          </div>
+          <div className="mt-ds-xl grid grid-cols-1 gap-ds-lg md:grid-cols-3" data-oid="9e9fe594d2">
+            <article className="flex flex-col rounded-lg bg-foreground p-ds-md transition-transform hover:-translate-y-1" data-oid="2f90f47d35">
+              <div className="flex aspect-video items-center justify-center rounded-md border-2 border-dashed border-accent/40 bg-accent/10" data-oid="8b14924b8e">
+                <p className="font-label text-caption uppercase text-accent/70" data-oid="2a94f4c59c">Animation frame — 16:9</p>
+              </div>
+              <p className="mt-ds-md font-label text-caption uppercase text-accent/70" data-oid="f2ef77d43d">M.03 — Explainer</p>
+              <h4 className="mt-ds-xs font-heading text-2xl font-bold text-accent" data-oid="b629c10263">Project title</h4>
+              <p className="mt-ds-sm font-body text-body text-accent/70" data-oid="76858f1ac3">One-line description of the animation, tools and format.</p>
+            </article>
+            <article className="flex flex-col rounded-lg bg-foreground p-ds-md transition-transform hover:-translate-y-1" data-oid="6307d8eb10">
+              <div className="flex aspect-video items-center justify-center rounded-md border-2 border-dashed border-accent/40 bg-accent/10" data-oid="e4f83cf06a">
+                <p className="font-label text-caption uppercase text-accent/70" data-oid="7b7ce34b86">Animation frame — 16:9</p>
+              </div>
+              <p className="mt-ds-md font-label text-caption uppercase text-accent/70" data-oid="80e27ed66f">M.04 — UI motion</p>
+              <h4 className="mt-ds-xs font-heading text-2xl font-bold text-accent" data-oid="0cb94e46f8">Project title</h4>
+              <p className="mt-ds-sm font-body text-body text-accent/70" data-oid="f7ec337bff">One-line description of the animation, tools and format.</p>
+            </article>
+            <article className="flex flex-col rounded-lg bg-foreground p-ds-md transition-transform hover:-translate-y-1" data-oid="0224038643">
+              <div className="flex aspect-video items-center justify-center rounded-md border-2 border-dashed border-accent/40 bg-accent/10" data-oid="67d404ce58">
+                <p className="font-label text-caption uppercase text-accent/70" data-oid="81fe470933">Animation frame — 16:9</p>
+              </div>
+              <p className="mt-ds-md font-label text-caption uppercase text-accent/70" data-oid="5c6739ae09">M.05 — Logo reveal</p>
+              <h4 className="mt-ds-xs font-heading text-2xl font-bold text-accent" data-oid="4c1d03d090">Project title</h4>
+              <p className="mt-ds-sm font-body text-body text-accent/70" data-oid="48e4e68a97">One-line description of the animation, tools and format.</p>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
   )

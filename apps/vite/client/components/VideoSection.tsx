@@ -92,6 +92,39 @@ export function VideoSection() {
             <span className="col-span-1 text-right font-label text-caption text-accent" data-oid="965f0d2153">00:45</span>
           </li>
         </ul>
+
+        <div className="mt-ds-2xl" id="video-projects" data-oid="082219e91c">
+          <div className="flex items-end justify-between border-b-2 border-accent pb-ds-md" data-oid="28bba426a1">
+            <h3 className="font-heading text-heading font-bold uppercase text-accent" data-oid="15bd20860a">More cuts</h3>
+            <p className="font-label text-caption uppercase text-accent/70" data-oid="d3cb80ff0a">3 projects — placeholders</p>
+          </div>
+          <div className="mt-ds-xl grid grid-cols-1 gap-ds-lg md:grid-cols-3" data-oid="4eb4eabed1">
+            <article className="group flex flex-col rounded-lg border-2 border-accent bg-foreground p-ds-md transition-colors hover:bg-accent/5" data-oid="6ad367c521">
+              <div className="flex aspect-video items-center justify-center rounded-md border-2 border-dashed border-accent/40 bg-accent/10" data-oid="49147575db">
+                <p className="font-label text-caption uppercase text-accent/70" data-oid="558aba0202">Project still — 16:9</p>
+              </div>
+              <p className="mt-ds-md font-label text-caption uppercase text-accent/70" data-oid="7cd2f676e1">V.04 — Short film</p>
+              <h4 className="mt-ds-xs font-heading text-2xl font-bold text-accent" data-oid="a746e184d2">Project title</h4>
+              <p className="mt-ds-sm font-body text-body text-accent/70" data-oid="6a5f10158b">One-line description of the edit, client and runtime.</p>
+            </article>
+            <article className="group flex flex-col rounded-lg border-2 border-accent bg-foreground p-ds-md transition-colors hover:bg-accent/5" data-oid="7543e1bba2">
+              <div className="flex aspect-video items-center justify-center rounded-md border-2 border-dashed border-accent/40 bg-accent/10" data-oid="9dd9f47ad7">
+                <p className="font-label text-caption uppercase text-accent/70" data-oid="be9a5d1bbf">Project still — 16:9</p>
+              </div>
+              <p className="mt-ds-md font-label text-caption uppercase text-accent/70" data-oid="43e98fbc14">V.05 — Branded content</p>
+              <h4 className="mt-ds-xs font-heading text-2xl font-bold text-accent" data-oid="0907667d64">Project title</h4>
+              <p className="mt-ds-sm font-body text-body text-accent/70" data-oid="4e43ac24d8">One-line description of the edit, client and runtime.</p>
+            </article>
+            <article className="group flex flex-col rounded-lg border-2 border-accent bg-foreground p-ds-md transition-colors hover:bg-accent/5" data-oid="e1d6843081">
+              <div className="flex aspect-video items-center justify-center rounded-md border-2 border-dashed border-accent/40 bg-accent/10" data-oid="786940c340">
+                <p className="font-label text-caption uppercase text-accent/70" data-oid="6ec277dbb0">Project still — 16:9</p>
+              </div>
+              <p className="mt-ds-md font-label text-caption uppercase text-accent/70" data-oid="ec77db76af">V.06 — Trailer</p>
+              <h4 className="mt-ds-xs font-heading text-2xl font-bold text-accent" data-oid="79394cf38c">Project title</h4>
+              <p className="mt-ds-sm font-body text-body text-accent/70" data-oid="6ec1520824">One-line description of the edit, client and runtime.</p>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
   )

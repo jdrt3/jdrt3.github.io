@@ -66,6 +66,39 @@ export function GraphicSection() {
             </div>
           </div>
         </div>
+
+        <div className="mt-ds-2xl" data-oid="df3f988d5a">
+          <div className="flex items-end justify-between border-b-2 border-accent pb-ds-md" data-oid="856c275067">
+            <h3 className="font-heading text-heading font-bold uppercase text-accent" data-oid="ce91c38aa7">More work</h3>
+            <p className="font-label text-caption uppercase text-accent/70" data-oid="ec4615d81a">3 projects — placeholders</p>
+          </div>
+          <div className="mt-ds-xl grid grid-cols-1 gap-ds-lg md:grid-cols-3" data-oid="0b2dd09eca">
+            <article className="flex flex-col rounded-lg border-2 border-accent bg-foreground p-ds-md transition-colors hover:bg-accent/5" data-oid="a6658c5675">
+              <div className="flex aspect-[4/3] items-center justify-center rounded-md border-2 border-dashed border-accent/40 bg-accent/10" data-oid="755e86ec64">
+                <p className="font-label text-caption uppercase text-accent/70" data-oid="b51c547e73">Artwork — 4:3</p>
+              </div>
+              <p className="mt-ds-md font-label text-caption uppercase text-accent/70" data-oid="e8c54662a6">G.05 — Editorial</p>
+              <h4 className="mt-ds-xs font-heading text-2xl font-bold text-accent" data-oid="784c19420d">Project title</h4>
+              <p className="mt-ds-sm font-body text-body text-accent/70" data-oid="a3f25e7a8d">One-line description of the brief, client and deliverables.</p>
+            </article>
+            <article className="flex flex-col rounded-lg border-2 border-accent bg-foreground p-ds-md transition-colors hover:bg-accent/5" data-oid="6fd04c817b">
+              <div className="flex aspect-[4/3] items-center justify-center rounded-md border-2 border-dashed border-accent/40 bg-accent/10" data-oid="0c96ee1385">
+                <p className="font-label text-caption uppercase text-accent/70" data-oid="bbf6207096">Artwork — 4:3</p>
+              </div>
+              <p className="mt-ds-md font-label text-caption uppercase text-accent/70" data-oid="3955120a5f">G.06 — Packaging</p>
+              <h4 className="mt-ds-xs font-heading text-2xl font-bold text-accent" data-oid="09fca7c3ec">Project title</h4>
+              <p className="mt-ds-sm font-body text-body text-accent/70" data-oid="76c63314f3">One-line description of the brief, client and deliverables.</p>
+            </article>
+            <article className="flex flex-col rounded-lg border-2 border-accent bg-foreground p-ds-md transition-colors hover:bg-accent/5" data-oid="6dfa450418">
+              <div className="flex aspect-[4/3] items-center justify-center rounded-md border-2 border-dashed border-accent/40 bg-accent/10" data-oid="ca8e80d8ba">
+                <p className="font-label text-caption uppercase text-accent/70" data-oid="b0f4e7ca3b">Artwork — 4:3</p>
+              </div>
+              <p className="mt-ds-md font-label text-caption uppercase text-accent/70" data-oid="f4508d2795">G.07 — Poster</p>
+              <h4 className="mt-ds-xs font-heading text-2xl font-bold text-accent" data-oid="ceb8eda046">Project title</h4>
+              <p className="mt-ds-sm font-body text-body text-accent/70" data-oid="1e83faa65c">One-line description of the brief, client and deliverables.</p>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
   )
