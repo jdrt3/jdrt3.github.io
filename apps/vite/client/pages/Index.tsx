@@ -4,10 +4,13 @@ import { VideoSection } from "../components/VideoSection"
 import { MotionSection } from "../components/MotionSection"
 import { GraphicSection } from "../components/GraphicSection"
 import { ContactFooter } from "../components/ContactFooter"
+import { ProjectProvider } from "../components/ProjectContext"
+import "../portfolio.css"
 
 export default function Index() {
   return (
-    <main className="min-h-screen scroll-smooth bg-background text-foreground" data-oid="2b8a8dd2a5" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
+    <ProjectProvider>
+    <main className="sol-portfolio min-h-screen bg-background text-accent" data-oid="2b8a8dd2a5">
       <SiteNav />
       <Hero />
       <VideoSection />
@@ -15,5 +18,6 @@ export default function Index() {
       <GraphicSection />
       <ContactFooter />
     </main>
+    </ProjectProvider>
   )
 }

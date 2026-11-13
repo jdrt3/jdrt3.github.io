@@ -1,24 +1,28 @@
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUp, ArrowUpRight } from "lucide-react"
+import { SunMark } from "./SunMark"
 
 export function ContactFooter() {
   return (
-    <footer id="contact" className="relative overflow-hidden bg-accent text-accent-foreground" data-oid="0c5f8b5963" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
-      <div className="pointer-events-none absolute -bottom-40 left-1/3 h-[500px] w-[700px] rounded-full bg-accent-foreground/10 blur-[160px]" data-oid="330c22b598" />
-      <div className="relative mx-auto max-w-[1600px] px-ds-xl py-ds-3xl" data-oid="a045cc8223">
-        <p className="font-label text-label uppercase text-accent-foreground/80" data-oid="76ea57f393">■ End of reel — Fade to contact</p>
-        <h2 className="mt-ds-lg max-w-6xl font-display text-display font-extrabold uppercase text-accent-foreground lg:text-[8rem]" data-oid="cd504cfb1c">Got a project? <span className="text-accent-foreground/60" data-oid="93c9b66c3e">Let's roll.</span></h2>
-        <div className="mt-ds-2xl flex flex-wrap items-center gap-ds-lg" data-oid="6da4bf2ece">
-          <a href="mailto:hello@alexrivera.studio" className="ds-button ds-button-primary inline-flex items-center gap-ds-sm bg-foreground text-accent hover:bg-foreground/90" data-oid="02b099c69b">hello@alexrivera.studio <ArrowUpRight className="h-4 w-4" data-oid="5e098e9926" /></a>
-          <a href="#top" className="ds-button ds-button-secondary border-accent-foreground/50 bg-transparent text-accent-foreground hover:bg-accent-foreground/10 hover:text-accent-foreground" data-oid="8764cf298d">Back to top</a>
+    <footer id="contact" className="relative scroll-mt-ds-2xl overflow-hidden bg-accent text-foreground" data-oid="f8b11e3630" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
+      <div className="pointer-events-none absolute -bottom-1/2 -left-1/4 aspect-square w-3/4 rounded-full border border-foreground/10" data-oid="a045cc8223" />
+      <div className="relative mx-auto max-w-[1920px] px-ds-lg pb-ds-lg pt-ds-2xl md:px-ds-2xl lg:pt-ds-3xl" data-oid="e6875370c1">
+        <div className="flex flex-wrap items-center justify-between gap-ds-lg border-t border-foreground/40 pt-ds-md" data-oid="cd504cfb1c">
+          <p className="type-label uppercase" data-oid="c3275291e8">The next good thing starts here.</p>
+          <p className="type-caption flex items-center gap-ds-sm uppercase" data-oid="02b099c69b"><span className="size-2 rounded-full bg-foreground" aria-hidden="true" data-oid="58e9ddd3cc" />Open to new conversations</p>
         </div>
-
-        <div className="mt-ds-3xl flex items-center justify-between border-t border-accent-foreground/30 pt-ds-lg" data-oid="ca5c7562d5">
-          <p className="font-label text-caption text-accent-foreground/70" data-oid="72468a905a">© 2026 Alex Rivera — Video · Motion · Graphic</p>
-          <ul className="flex gap-ds-lg" data-oid="03dd1d41ed">
-            <li data-oid="3ed1df8a39"><a href="https://vimeo.com" className="font-label text-caption uppercase text-accent-foreground/70 hover:text-accent-foreground" data-oid="377ea4f447">Vimeo</a></li>
-            <li data-oid="26444ec079"><a href="https://instagram.com" className="font-label text-caption uppercase text-accent-foreground/70 hover:text-accent-foreground" data-oid="daa30629b3">Instagram</a></li>
-            <li data-oid="8ff7ef122d"><a href="https://behance.net" className="font-label text-caption uppercase text-accent-foreground/70 hover:text-accent-foreground" data-oid="8db759d349">Behance</a></li>
-          </ul>
+        <div className="grid items-center gap-ds-xl py-ds-2xl lg:grid-cols-12 lg:py-ds-3xl" data-oid="f32e73acce">
+          <SunMark className="pointer-events-none hidden w-3/4 -rotate-12 lg:col-span-3 lg:block" />
+          <div className="lg:col-span-9" data-oid="d309053356">
+            <h2 className="type-heading sm:font-display sm:text-display sm:font-extrabold" data-oid="20c0033f8d">Have a bright idea?<br data-oid="bd51df5876" />Let's give it life.</h2>
+            <p className="type-body mt-ds-xl max-w-xl text-foreground/80" data-oid="f490b9025b">A film, a moving identity, or something we haven't put a name to yet. I'd love to hear what you have in mind.</p>
+            <a href="mailto:hello@alexrivera.studio" className="type-body mt-ds-xl inline-flex max-w-full items-center gap-ds-lg border-b border-foreground/60 pb-ds-md hover:border-foreground sm:font-heading sm:text-heading sm:font-bold" data-oid="3ed1df8a39"><span className="break-all" data-oid="e9e16e2177">hello@alexrivera.studio</span><ArrowUpRight className="size-8 shrink-0" data-oid="d3ea576bdf" /></a>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-ds-lg border-t border-foreground/30 py-ds-lg" data-oid="6f69ccf5bd">
+          <a href="#top" className="flex items-center gap-ds-sm" aria-label="Sol — back to top" data-oid="8a9a116586"><SunMark className="size-7" /><span className="type-heading" data-oid="4fa0f6a70e">sol.</span></a>
+          <p className="type-caption uppercase text-foreground/75" data-oid="cc9b93e93c">© 2026 Sol / Alex Rivera</p>
+          <p className="type-caption hidden uppercase text-foreground/75 xl:block" data-oid="d95a1baa69">Made with intent. And a little soul.</p>
+          <a href="#top" className="type-label flex items-center gap-ds-md uppercase hover:underline" data-oid="524ec1da8e">Back to top <ArrowUp className="size-4" data-oid="7f9c6ae218" /></a>
         </div>
       </div>
     </footer>

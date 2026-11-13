@@ -1,17 +1,36 @@
+import { useState } from "react"
+import { ArrowUpRight, Menu, X } from "lucide-react"
+import { SunMark } from "./SunMark"
+
 export function SiteNav() {
+  const [menuOpen, setMenuOpen] = useState(false)
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-accent/20 bg-foreground/95 backdrop-blur-md" data-oid="77dddddef0" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
-      <div className="mx-auto flex max-w-[1600px] items-center justify-between px-ds-xl py-ds-md" data-oid="36b8b02730">
-        <a href="#top" className="font-display text-xl font-extrabold tracking-tight text-accent" data-oid="2e916f5e11">
-          ALEX RIVERA<span className="text-accent" data-oid="8c2d77157b">.</span>
+    <header className="sticky top-0 z-40 border-b border-accent/20 bg-foreground/95 text-accent backdrop-blur-md" data-oid="d6f9943682" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="element:div|expression:803962ae89ff">
+      <div className="mx-auto flex max-w-[1920px] items-center justify-between gap-ds-lg px-ds-lg py-ds-lg md:px-ds-2xl" data-oid="aefdae2eb7">
+        <a href="#top" className="flex items-center gap-ds-sm" aria-label="Sol — back to top" data-oid="7c7d151341">
+          <SunMark className="size-9" />
+          <span className="type-heading" data-oid="631dbe3207">sol.</span>
         </a>
-        <nav className="flex items-center gap-ds-xl" data-oid="1d0818d483">
-          <a href="#video" className="font-label text-label uppercase text-accent/70 transition-colors hover:text-accent" data-oid="663e542cdd">01 Video</a>
-          <a href="#motion" className="font-label text-label uppercase text-accent/70 transition-colors hover:text-accent" data-oid="f6ef15daf6">02 Motion</a>
-          <a href="#graphic" className="font-label text-label uppercase text-accent/70 transition-colors hover:text-accent" data-oid="d8daaa269a">03 Graphic</a>
-          <a href="#contact" className="ds-button ds-button-primary bg-accent text-accent-foreground hover:bg-accent/90" data-oid="8e32cd1093">Let's talk</a>
+        <p className="type-caption hidden uppercase lg:block" data-oid="e268c73232">Independent mind. Bright ideas.</p>
+        <nav aria-label="Main navigation" className="hidden items-center gap-ds-xl md:flex" data-oid="5b72d8982f">
+          <a href="#video" className="type-label uppercase underline-offset-4 hover:underline" data-oid="672b6b72f0">Video</a>
+          <a href="#motion" className="type-label uppercase underline-offset-4 hover:underline" data-oid="4d938bd143">Motion</a>
+          <a href="#graphic" className="type-label uppercase underline-offset-4 hover:underline" data-oid="a59a693e85">Design</a>
+          <a href="#contact" className="ds-button ds-button-primary rounded-full border-accent bg-accent px-ds-lg py-ds-sm text-foreground hover:bg-accent/90" data-oid="8e72965236">Let's talk <ArrowUpRight className="size-4" data-oid="d8c87fd888" /></a>
         </nav>
+        <button type="button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? "Close navigation" : "Open navigation"} className="ds-button ds-button-secondary border-accent/30 bg-transparent text-accent hover:bg-accent hover:text-foreground md:hidden" data-oid="bc67fbaa2c">
+          {menuOpen ? <X className="size-5" data-oid="36057bb307" /> : <Menu className="size-5" data-oid="fa1a21294e" />}
+        </button>
       </div>
+      {menuOpen && (
+        <nav id="mobile-navigation" aria-label="Mobile navigation" className="flex flex-col gap-ds-lg border-t border-accent/20 px-ds-lg py-ds-lg md:hidden" data-oid="8921a09d9c">
+          <a onClick={() => setMenuOpen(false)} href="#video" className="type-label uppercase" data-oid="82b0e6a26d">01 / Video editing</a>
+          <a onClick={() => setMenuOpen(false)} href="#motion" className="type-label uppercase" data-oid="27b516154e">02 / Motion design</a>
+          <a onClick={() => setMenuOpen(false)} href="#graphic" className="type-label uppercase" data-oid="c3be4399ba">03 / Graphic design</a>
+          <a onClick={() => setMenuOpen(false)} href="#contact" className="type-label uppercase" data-oid="6212dae118">Let's talk ↗</a>
+        </nav>
+      )}
     </header>
   )
 }

@@ -1,62 +1,60 @@
-import { ArrowDownRight } from "lucide-react";
-import { assetPath } from "../lib/assetPath";
+import { ArrowDown, ArrowDownRight, ArrowUpRight } from "lucide-react"
+import { assetPath } from "../lib/assetPath"
+import { SunMark } from "./SunMark"
 
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden bg-accent pt-[120px] text-accent-foreground" data-oid="12a31d000d" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
-      <div className="pointer-events-none absolute -left-40 top-20 h-[600px] w-[600px] rounded-full bg-accent-foreground/10 blur-[140px]" data-oid="d96427c664" />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,var(--accent-foreground)_8%,transparent)_1px,transparent_1px)] bg-[size:120px_100%]" data-oid="1a25e7fd25" />
-
-      <div className="relative mx-auto grid max-w-[1600px] grid-cols-12 gap-ds-lg px-ds-xl pb-ds-3xl pt-ds-2xl" data-oid="86044e35b8">
-        <div className="col-span-12 lg:col-span-7 lg:pt-ds-xl" data-oid="d05e36eaeb">
-          <p className="font-label text-label uppercase text-accent-foreground/80" data-oid="eedab05a6d">● REC — 00:00:00:01 / Portfolio 2026</p>
-          <h1 className="mt-ds-lg font-display text-display font-extrabold uppercase text-accent-foreground lg:text-[9rem]" data-oid="ddb776c692" style={{ fontFamily: "Righteous", fontWeight: "400" }}>
-            Cut.<br data-oid="0e19323c7a" />Move.<br data-oid="9467ef247f" /><span className="text-accent-foreground/60" data-oid="62876c86bb">Shape.</span>
-          </h1>
-          <p className="mt-ds-xl max-w-xl font-body text-body text-accent-foreground/80" data-oid="b7810fd8e4">
-            I'm Alex — a video editor, motion designer and graphic designer. I build stories frame by frame, give them rhythm in motion, and finish them with a visual identity that sticks.
-          </p>
-
-          <ul className="mt-ds-2xl grid max-w-2xl grid-cols-3 border-t border-accent-foreground/30" data-oid="26147b30ed">
-            <li className="border-r border-accent-foreground/30 pr-ds-md pt-ds-md" data-oid="3f8151133a">
-              <a href="#video" className="group block" data-oid="edb81e8539">
-                <span className="block font-label text-caption text-accent-foreground/70" data-oid="8d58bd03c6">01</span>
-                <span className="mt-ds-xs flex items-center gap-ds-xs font-heading text-xl font-bold text-accent-foreground group-hover:underline" data-oid="cb7dd84683">Video Editing <ArrowDownRight className="h-4 w-4" data-oid="c93b334b39" /></span>
-              </a>
-            </li>
-            <li className="border-r border-accent-foreground/30 px-ds-md pt-ds-md" data-oid="f5e245fc57">
-              <a href="#motion" className="group block" data-oid="23fda8a6fb">
-                <span className="block font-label text-caption text-accent-foreground/70" data-oid="ddb6f35d16">02</span>
-                <span className="mt-ds-xs flex items-center gap-ds-xs font-heading text-xl font-bold text-accent-foreground group-hover:underline" data-oid="02f5e9b5bb">Motion Design <ArrowDownRight className="h-4 w-4" data-oid="a988e7ab1b" /></span>
-              </a>
-            </li>
-            <li className="pl-ds-md pt-ds-md" data-oid="9b0d0e3c71">
-              <a href="#graphic" className="group block" data-oid="9b3a420355">
-                <span className="block font-label text-caption text-accent-foreground/70" data-oid="ebf82d2240">03</span>
-                <span className="mt-ds-xs flex items-center gap-ds-xs font-heading text-xl font-bold text-accent-foreground group-hover:underline" data-oid="8f20e9adf8">Graphic Design <ArrowDownRight className="h-4 w-4" data-oid="a9a55a4c17" /></span>
-              </a>
-            </li>
-          </ul>
+    <section id="top" className="scroll-mt-ds-3xl overflow-hidden bg-foreground text-accent" data-oid="49191c5b28" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
+      <div className="mx-auto max-w-[1920px] px-ds-lg pb-ds-xl pt-ds-xl md:px-ds-2xl md:pt-ds-2xl" data-oid="1a25e7fd25">
+        <div className="flex items-center justify-between gap-ds-md" data-oid="509973b011">
+          <p className="type-label flex items-center gap-ds-sm uppercase" data-oid="89d03167dd"><span className="size-2 rounded-full bg-accent" aria-hidden="true" data-oid="7dadbbd4ab" />Alex Rivera / Creative portfolio</p>
+          <p className="type-caption hidden uppercase sm:block" data-oid="1eb258582a">A fresh point of view — 2026</p>
         </div>
-
-        <div className="relative col-span-12 lg:col-span-5" data-oid="3b7d476f5d">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-lg border-4 border-foreground bg-foreground lg:rotate-2" data-oid="205328cf95">
-            <img
-              src={assetPath("mercury-stock/adobe-stock-1231718486-14ad1186ac32.jpg")}
-              alt="Editor working on a video timeline at night"
-              className="h-full w-full object-cover"
-              onError={(event) => {event.currentTarget.hidden = true;}} data-oid="b2bfd9cb68" />
-            
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-accent/80 via-transparent to-transparent" data-oid="234ee4f2b1" />
-            <div className="pointer-events-none absolute inset-ds-md border border-accent-foreground/30" data-oid="c14a60a2f3" />
-            <p className="absolute left-ds-lg top-ds-lg font-label text-caption text-accent-foreground" data-oid="c954854e78">CAM A — 4K / 24FPS</p>
-            <p className="absolute bottom-ds-lg right-ds-lg font-label text-caption text-accent-foreground" data-oid="412eab708c">TC 01:12:44:08</p>
+        <div className="grid grid-cols-1 items-center gap-ds-xl py-ds-xl lg:grid-cols-12 lg:py-ds-2xl" data-oid="b997bfdb18">
+          <div className="lg:col-span-8" data-oid="4d4db62260">
+            <h1 className="type-heading sm:font-display sm:text-display sm:font-extrabold" data-oid="421449ddad">A little soul.<br data-oid="dc90f6e97a" />A lot of impact.</h1>
+            <div className="mt-ds-xl grid gap-ds-lg md:grid-cols-2 md:items-end" data-oid="367ea7b9c6">
+              <p className="type-body max-w-md text-accent/80" data-oid="a6b8d042e2">I'm Alex. I turn raw footage, moving shapes and bold ideas into things that make you feel something.</p>
+              <a href="#video" className="type-label flex w-fit items-center gap-ds-lg border-b border-accent pb-ds-sm uppercase transition-opacity hover:opacity-60 md:justify-self-center" data-oid="edacfbc6f1">Explore the work <ArrowDownRight className="size-6" data-oid="1f1200ed76" /></a>
+            </div>
           </div>
-          <div className="absolute -bottom-ds-lg -left-ds-xl rounded-md bg-foreground px-ds-lg py-ds-md lg:-rotate-3" data-oid="1dab61a4d5">
-            <p className="font-label text-label uppercase text-accent" data-oid="5795c40e95">Available — Q1 2027</p>
+          <div className="relative hidden aspect-square items-center justify-center lg:col-span-4 lg:flex" data-oid="1de44b3b57">
+            <div className="pointer-events-none absolute inset-ds-md rounded-full border border-accent/20" data-oid="6d152a432c" />
+            <div className="pointer-events-none absolute inset-ds-xl rounded-full border border-accent/10" data-oid="34fef0b6ca" />
+            <SunMark className="pointer-events-none w-3/4 -rotate-12 text-accent" />
+            <span className="type-caption absolute right-0 top-0 uppercase" data-oid="799bd63ba3">A brighter<br data-oid="43b5f7dc0d" />perspective.</span>
+            <ArrowDown className="absolute bottom-0 right-0 size-6" aria-hidden="true" data-oid="418aa2e197" />
+          </div>
+        </div>
+        <div className="relative isolate aspect-[16/9] min-h-72 overflow-hidden bg-accent md:aspect-[24/7]" data-oid="124684c0e1">
+          <img src={assetPath("mercury-stock/adobe-stock-279826555-4065eea9bc21.jpg")} alt="Aerial view of ocean waves meeting a rugged coastline" className="absolute inset-0 h-full w-full object-cover grayscale mix-blend-screen" onError={(event) => { event.currentTarget.hidden = true }} data-oid="37f57f3ee7" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-accent/90 via-accent/10 to-transparent" data-oid="8646a13462" />
+          <div className="absolute inset-ds-lg flex flex-col justify-between text-foreground md:inset-ds-xl" data-oid="ee02342fe4">
+            <div className="flex items-start justify-between gap-ds-md" data-oid="9b0d0e3c71">
+              <p className="type-caption uppercase" data-oid="9b3a420355">Ideas without borders.<br data-oid="33bc4171e7" />Stories without limits.</p>
+              <ArrowUpRight className="size-8" aria-hidden="true" data-oid="b8f5528df6" />
+            </div>
+            <div className="flex items-end justify-between gap-ds-lg" data-oid="d14ca3d7a6">
+              <h2 className="type-heading max-w-md" data-oid="7ed7cabe5b">New perspectives.<br data-oid="cb31c75c1a" />By nature.</h2>
+              <p className="type-caption hidden text-right uppercase md:block" data-oid="0c455bbe4f">Visual study No. 001<br data-oid="5da1752ca9" />The coast, from above</p>
+            </div>
+          </div>
+        </div>
+        <div className="flex items-center justify-between gap-ds-md pt-ds-md" data-oid="b274a21b55">
+          <p className="type-caption uppercase" data-oid="a77d57d85b">Video editing · Motion design · Graphic design</p>
+          <p className="type-caption hidden uppercase sm:block" data-oid="4566b1f586">Scroll to discover ↓</p>
+        </div>
+      </div>
+      <div className="border-y border-accent bg-accent text-foreground" data-oid="592c389ace">
+        <div className="mx-auto grid max-w-[1920px] gap-ds-lg px-ds-lg py-ds-lg md:grid-cols-2 md:px-ds-2xl" data-oid="7cc64c15e3">
+          <p className="type-label uppercase" data-oid="259dd539bb">Three disciplines. One point of view.</p>
+          <div className="flex flex-wrap justify-between gap-ds-lg" data-oid="eb33a69666">
+            <a href="#video" className="type-caption uppercase hover:underline" data-oid="c954854e78">01 — The cut ↗</a>
+            <a href="#motion" className="type-caption uppercase hover:underline" data-oid="412eab708c">02 — The movement ↗</a>
+            <a href="#graphic" className="type-caption uppercase hover:underline" data-oid="4d4252b7cc">03 — The identity ↗</a>
           </div>
         </div>
       </div>
-    </section>);
-
+    </section>
+  )
 }

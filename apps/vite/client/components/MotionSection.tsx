@@ -1,115 +1,78 @@
-import { assetPath } from "../lib/assetPath"
+import { ArrowUpRight, MoveUpRight } from "lucide-react"
+import { SunMark } from "./SunMark"
+import { useProject } from "./ProjectContext"
 
 export function MotionSection() {
+  const openProject = useProject()
+
   return (
-    <section id="motion" className="relative overflow-hidden bg-accent py-ds-3xl text-accent-foreground" data-oid="17aeac8324" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
-      <div className="pointer-events-none absolute -right-40 top-1/3 h-[560px] w-[560px] rounded-full bg-accent-foreground/10 blur-[140px]" data-oid="e1920d0a2b" />
-      <div className="relative mx-auto max-w-[1600px] px-ds-xl" data-oid="18dac47a99">
-        <div className="grid grid-cols-12 items-end gap-ds-lg" data-oid="f28e8b53cc">
-          <p className="order-3 col-span-12 font-body text-body text-accent-foreground/80 lg:order-1 lg:col-span-3" data-oid="822bcb6330">Logo reveals, explainer animations, UI motion and title sequences — timing and easing tuned until every frame earns its place.</p>
-          <div className="order-2 col-span-12 lg:col-span-6 lg:text-right" data-oid="02dc9368be">
-            <p className="font-label text-label uppercase text-accent-foreground/80" data-oid="2aedd86063">Segment 02 — Motion Design</p>
-            <h2 className="mt-ds-md font-heading text-[4.5rem] font-bold uppercase leading-none tracking-tight text-accent-foreground" data-oid="2cf857bd88">Everything eases in.</h2>
-          </div>
-          <p className="order-1 col-span-12 font-display text-[12rem] font-extrabold leading-none text-accent-foreground/20 lg:order-3 lg:col-span-3 lg:text-right" data-oid="282343f9f3">02</p>
+    <section id="motion" className="relative scroll-mt-ds-2xl overflow-hidden bg-accent py-ds-2xl text-foreground lg:py-ds-3xl" data-oid="5b3bd3a238" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
+      <div className="pointer-events-none absolute -right-1/4 top-0 aspect-square w-1/2 rounded-full border border-foreground/10" data-oid="fd80f8bf46" />
+      <div className="relative mx-auto max-w-[1920px] px-ds-lg md:px-ds-2xl" data-oid="db23c18355">
+        <div className="flex items-center justify-between border-t border-foreground/40 pt-ds-md" data-oid="dfd98fff43">
+          <p className="type-label uppercase" data-oid="7bbbef9a80">02 / The movement</p>
+          <MoveUpRight className="size-5" aria-hidden="true" data-oid="282343f9f3" />
+        </div>
+        <div className="mt-ds-xl grid items-end gap-ds-lg lg:grid-cols-12" data-oid="df4e0c3088">
+          <h2 className="type-heading sm:font-display sm:text-display sm:font-extrabold lg:col-span-8" data-oid="c2b4287674">Motion design.</h2>
+          <p className="type-body max-w-md text-foreground/80 lg:col-span-4" data-oid="9e63f39c6b">An idea is a good start. Giving it a life of its own? That's where the fun begins. A little rhythm goes a long way.</p>
         </div>
 
-        <div className="relative mt-ds-2xl grid grid-cols-12 gap-ds-lg" data-oid="a9d6c4f244">
-          <div className="relative col-span-12 aspect-[16/10] overflow-hidden rounded-lg border-4 border-foreground bg-foreground lg:col-span-7" data-oid="9e63f39c6b">
-            <img
-              src={assetPath("mercury-stock/adobe-stock-334457515-bbb371b39674.jpg")}
-              alt="Swirling light streaks in long exposure"
-              className="h-full w-full object-cover"
-              onError={(event) => { event.currentTarget.hidden = true }} data-oid="a4c6b7a131"
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-accent/80 to-transparent" data-oid="e62ed7dfa1" />
-            <div className="absolute bottom-ds-xl left-ds-xl" data-oid="b02f6241ad">
-              <p className="font-label text-caption uppercase text-accent-foreground/80" data-oid="aa8b73d9bc">M.01 — Title sequence</p>
-              <h3 className="mt-ds-xs font-heading text-heading font-bold text-accent-foreground" data-oid="1c0223b103">Signal / Noise Festival</h3>
+        <div className="mt-ds-2xl grid grid-cols-1 gap-ds-lg md:grid-cols-3" data-oid="1a471931ec">
+          <article data-oid="b1d2a0e50e">
+            <button type="button" aria-label="View A Brighter Side project" onClick={() => openProject({ title: "A Brighter Side", discipline: "Motion design", format: "Brand motion / Loop system", description: "A sunny motion identity for Sol. A modular sun mark stretches, turns and reassembles into a family of playful transitions and brand moments." })} className="group relative flex aspect-square w-full cursor-pointer items-center justify-center overflow-hidden bg-foreground p-ds-xl text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground" data-oid="52f84f2a99">
+              <span className="type-caption absolute left-ds-lg top-ds-lg uppercase" data-oid="d7cf0606d1">Sol / Brand in motion</span>
+              <span className="pointer-events-none absolute inset-ds-2xl rounded-full border border-accent/20" data-oid="06745f59a6" />
+              <SunMark className="pointer-events-none w-2/3 -rotate-12 transition-transform duration-500 group-hover:rotate-0" />
+              <span className="type-caption absolute bottom-ds-lg left-ds-lg uppercase" data-oid="aa8b73d9bc">Stay on the bright side.</span>
+              <span className="absolute bottom-ds-lg right-ds-lg flex size-10 items-center justify-center rounded-full border border-accent/30" data-oid="1c0223b103"><ArrowUpRight className="size-5" data-oid="136f76c539" /></span>
+            </button>
+            <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="0ca8ff61df">
+              <div data-oid="bdbf614dab"><h3 className="type-heading" data-oid="d51bada6de">A Brighter Side</h3><p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="7ab01d32ca">Brand motion · Concept</p></div>
+              <span className="type-caption pt-ds-sm" data-oid="35581d482f">M—01</span>
             </div>
-          </div>
+          </article>
 
-          <div className="col-span-12 flex flex-col justify-between gap-ds-lg lg:col-span-5 lg:pt-ds-2xl" data-oid="1fa895805f">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-lg border-4 border-foreground bg-foreground lg:-ml-ds-3xl lg:-rotate-2" data-oid="39222bea4d">
-              <img
-                src={assetPath("mercury-stock/adobe-stock-537709762-42d0c6cc98f1.jpg")}
-                alt="Colorful neon light stripes"
-                className="h-full w-full object-cover"
-                onError={(event) => { event.currentTarget.hidden = true }} data-oid="8965fee8b5"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-accent/80 to-transparent" data-oid="527a0ccc4a" />
-              <div className="absolute bottom-ds-lg left-ds-lg" data-oid="3726bd9b78">
-                <p className="font-label text-caption uppercase text-accent-foreground/80" data-oid="cdb9a64a3e">M.02 — Brand loop</p>
-                <h3 className="mt-ds-xs font-heading text-2xl font-bold text-accent-foreground" data-oid="23c66c5787">Prism Bank Identity in Motion</h3>
-              </div>
+          <article className="md:pt-ds-2xl" data-oid="e7576b6eec">
+            <button type="button" aria-label="View On and On project" onClick={() => openProject({ title: "On & On", discipline: "Motion design", format: "Kinetic type / Social loops", description: "An exploration of repetition, scale and expressive typography. This kinetic-type concept turns a simple phrase into a seamless visual rhythm for screens of every size." })} className="group relative flex aspect-square w-full cursor-pointer items-center justify-center overflow-hidden border border-foreground/40 bg-accent p-ds-lg text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground" data-oid="ec3eb862a6">
+              <span className="pointer-events-none absolute inset-0 grid grid-cols-4 opacity-10" aria-hidden="true" data-oid="96a16a61a1"><span className="border-r border-foreground" data-oid="68bbaa7e04" /><span className="border-r border-foreground" data-oid="439b5f1a92" /><span className="border-r border-foreground" data-oid="ea3c9053dc" /><span data-oid="9e42344559" /></span>
+              <span className="type-caption absolute left-ds-lg top-ds-lg uppercase" data-oid="a6e164addc">A study in repetition</span>
+              <span className="type-heading block -rotate-12 text-center sm:font-display sm:text-display sm:font-extrabold md:font-heading md:text-heading md:font-bold xl:font-display xl:text-display xl:font-extrabold" data-oid="527a0ccc4a">on<br data-oid="c3a793d507" />& on.</span>
+              <span className="type-caption absolute bottom-ds-lg left-ds-lg uppercase" data-oid="3726bd9b78">Type. Timing. Repeat.</span>
+              <span className="absolute bottom-ds-lg right-ds-lg flex size-10 items-center justify-center rounded-full bg-foreground text-accent" data-oid="ae00924fed"><ArrowUpRight className="size-5" data-oid="676dedc07b" /></span>
+            </button>
+            <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="655b671974">
+              <div data-oid="11776f4a94"><h3 className="type-heading" data-oid="513cb037f7">On & On</h3><p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="c8a54a97ce">Kinetic typography · Concept</p></div>
+              <span className="type-caption pt-ds-sm" data-oid="e14cda5d4d">M—02</span>
             </div>
+          </article>
 
-            <div className="rounded-lg bg-foreground p-ds-lg" data-oid="6dbe858bd6">
-              <div className="flex items-center justify-between" data-oid="e5d9b15790">
-                <p className="font-label text-caption uppercase text-accent/70" data-oid="baad3ed21f">Graph editor — ease out</p>
-                <p className="font-label text-caption text-accent" data-oid="410b1061ec">cubic-bezier(.16,1,.3,1)</p>
-              </div>
-              <svg viewBox="0 0 400 120" className="mt-ds-md h-28 w-full" aria-hidden="true" data-oid="f9a5b8b911">
-                <path d="M0 115 C 64 115, 120 5, 400 5" fill="none" stroke="var(--accent)" strokeWidth="3" />
-                <line x1="0" y1="115" x2="64" y2="115" stroke="var(--accent)" strokeOpacity="0.4" strokeDasharray="4 4" />
-                <line x1="400" y1="5" x2="120" y2="5" stroke="var(--accent)" strokeOpacity="0.4" strokeDasharray="4 4" />
-                <circle cx="0" cy="115" r="6" fill="var(--accent)" />
-                <circle cx="400" cy="5" r="6" fill="var(--accent)" />
+          <article data-oid="0417f5307f">
+            <button type="button" aria-label="View In Good Orbit project" onClick={() => openProject({ title: "In Good Orbit", discipline: "Motion design", format: "Title sequence / 2D animation", description: "A geometric title-sequence concept where circles become trajectories, orbits become rhythms, and simple forms find unexpected connections. Built for a curious, ever-moving world." })} className="group relative flex aspect-square w-full cursor-pointer items-center justify-center overflow-hidden bg-foreground p-ds-lg text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground" data-oid="cc068e25fd">
+              <span className="type-caption absolute left-ds-lg top-ds-lg uppercase" data-oid="f9a5b8b911">An exercise in connection</span>
+              <svg viewBox="0 0 400 400" className="pointer-events-none w-full" aria-hidden="true" data-oid="d92879d506">
+                <g fill="none" stroke="currentColor" strokeWidth="2">
+                  <circle cx="200" cy="200" r="115" />
+                  <ellipse cx="200" cy="200" rx="155" ry="54" transform="rotate(-40 200 200)" />
+                  <ellipse cx="200" cy="200" rx="155" ry="54" transform="rotate(40 200 200)" />
+                  <ellipse cx="200" cy="200" rx="54" ry="155" />
+                </g>
+                <circle cx="200" cy="200" r="31" fill="currentColor" />
+                <circle cx="313" cy="100" r="11" fill="currentColor" />
+                <circle cx="87" cy="300" r="11" fill="currentColor" />
               </svg>
+              <span className="type-caption absolute bottom-ds-lg left-ds-lg uppercase" data-oid="618b93d8d5">Everything is connected.</span>
+              <span className="absolute bottom-ds-lg right-ds-lg flex size-10 items-center justify-center rounded-full border border-accent/30" data-oid="66ad688c46"><ArrowUpRight className="size-5" data-oid="a60bf5b68d" /></span>
+            </button>
+            <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="a9f6939e7e">
+              <div data-oid="92cc1d0ec3"><h3 className="type-heading" data-oid="06f9d33a1e">In Good Orbit</h3><p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="e78b92e0b3">Title sequence · Concept</p></div>
+              <span className="type-caption pt-ds-sm" data-oid="098b92bfe3">M—03</span>
             </div>
-          </div>
+          </article>
         </div>
-
-        <div className="mt-ds-2xl grid grid-cols-4 border-t border-accent-foreground/30" data-oid="96538cb613">
-          <div className="border-r border-accent-foreground/30 pr-ds-lg pt-ds-lg" data-oid="fca3835933">
-            <p className="font-display text-[3.5rem] font-extrabold leading-none text-accent-foreground" data-oid="e3fa92f53f">120+</p>
-            <p className="mt-ds-sm font-label text-caption uppercase text-accent-foreground/70" data-oid="491398394d">Animated pieces</p>
-          </div>
-          <div className="border-r border-accent-foreground/30 px-ds-lg pt-ds-lg" data-oid="54a6bc22f2">
-            <p className="font-display text-[3.5rem] font-extrabold leading-none text-accent-foreground" data-oid="706c9d3b7e">2D/3D</p>
-            <p className="mt-ds-sm font-label text-caption uppercase text-accent-foreground/70" data-oid="7dc34f9c98">After Effects · Cinema 4D</p>
-          </div>
-          <div className="border-r border-accent-foreground/30 px-ds-lg pt-ds-lg" data-oid="c2c9e7dc49">
-            <p className="font-display text-[3.5rem] font-extrabold leading-none text-accent-foreground" data-oid="3aa4e1da4a">Lottie</p>
-            <p className="mt-ds-sm font-label text-caption uppercase text-accent-foreground/70" data-oid="9a70c9ed2f">UI & product motion</p>
-          </div>
-          <div className="pl-ds-lg pt-ds-lg" data-oid="4ecc677930">
-            <p className="font-display text-[3.5rem] font-extrabold leading-none text-accent-foreground" data-oid="84db186156">60fps</p>
-            <p className="mt-ds-sm font-label text-caption uppercase text-accent-foreground/70" data-oid="08c47935d7">Social-first delivery</p>
-          </div>
-        </div>
-
-        <div className="mt-ds-2xl" data-oid="938f9ad4f4">
-          <div className="flex items-end justify-between border-b border-accent-foreground/30 pb-ds-md" data-oid="6867495e94">
-            <h3 className="font-heading text-heading font-bold uppercase text-accent-foreground" data-oid="ac69c6208c">More motion</h3>
-            <p className="font-label text-caption uppercase text-accent-foreground/70" data-oid="ebcdf01e52">3 projects — placeholders</p>
-          </div>
-          <div className="mt-ds-xl grid grid-cols-1 gap-ds-lg md:grid-cols-3" data-oid="9e9fe594d2">
-            <article className="flex flex-col rounded-lg bg-foreground p-ds-md transition-transform hover:-translate-y-1" data-oid="2f90f47d35">
-              <div className="flex aspect-video items-center justify-center rounded-md border-2 border-dashed border-accent/40 bg-accent/10" data-oid="8b14924b8e">
-                <p className="font-label text-caption uppercase text-accent/70" data-oid="2a94f4c59c">Animation frame — 16:9</p>
-              </div>
-              <p className="mt-ds-md font-label text-caption uppercase text-accent/70" data-oid="f2ef77d43d">M.03 — Explainer</p>
-              <h4 className="mt-ds-xs font-heading text-2xl font-bold text-accent" data-oid="b629c10263">Project title</h4>
-              <p className="mt-ds-sm font-body text-body text-accent/70" data-oid="76858f1ac3">One-line description of the animation, tools and format.</p>
-            </article>
-            <article className="flex flex-col rounded-lg bg-foreground p-ds-md transition-transform hover:-translate-y-1" data-oid="6307d8eb10">
-              <div className="flex aspect-video items-center justify-center rounded-md border-2 border-dashed border-accent/40 bg-accent/10" data-oid="e4f83cf06a">
-                <p className="font-label text-caption uppercase text-accent/70" data-oid="7b7ce34b86">Animation frame — 16:9</p>
-              </div>
-              <p className="mt-ds-md font-label text-caption uppercase text-accent/70" data-oid="80e27ed66f">M.04 — UI motion</p>
-              <h4 className="mt-ds-xs font-heading text-2xl font-bold text-accent" data-oid="0cb94e46f8">Project title</h4>
-              <p className="mt-ds-sm font-body text-body text-accent/70" data-oid="f7ec337bff">One-line description of the animation, tools and format.</p>
-            </article>
-            <article className="flex flex-col rounded-lg bg-foreground p-ds-md transition-transform hover:-translate-y-1" data-oid="0224038643">
-              <div className="flex aspect-video items-center justify-center rounded-md border-2 border-dashed border-accent/40 bg-accent/10" data-oid="67d404ce58">
-                <p className="font-label text-caption uppercase text-accent/70" data-oid="81fe470933">Animation frame — 16:9</p>
-              </div>
-              <p className="mt-ds-md font-label text-caption uppercase text-accent/70" data-oid="5c6739ae09">M.05 — Logo reveal</p>
-              <h4 className="mt-ds-xs font-heading text-2xl font-bold text-accent" data-oid="4c1d03d090">Project title</h4>
-              <p className="mt-ds-sm font-body text-body text-accent/70" data-oid="48e4e68a97">One-line description of the animation, tools and format.</p>
-            </article>
-          </div>
+        <div className="mt-ds-2xl flex flex-wrap items-center justify-between gap-ds-md border-t border-foreground/30 pt-ds-lg" data-oid="9a81a86eca">
+          <p className="type-caption uppercase text-foreground/70" data-oid="97b3a1eac0">Nothing stands still. Especially a good idea.</p>
+          <p className="type-caption uppercase" data-oid="4c4cda2438">After Effects / Illustrator</p>
         </div>
       </div>
     </section>

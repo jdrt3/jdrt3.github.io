@@ -1,0 +1,13 @@
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.sol-portfolio) {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sol-portfolio *,
+  .sol-portfolio *::before,
+  .sol-portfolio *::after {
+    transition-duration: 0s;
+  }
+}
