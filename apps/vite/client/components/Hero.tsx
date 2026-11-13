@@ -1,5 +1,5 @@
-import { ArrowDownRight } from "lucide-react"
-import { assetPath } from "../lib/assetPath"
+import { ArrowDownRight } from "lucide-react";
+import { assetPath } from "../lib/assetPath";
 
 export function Hero() {
   return (
@@ -10,7 +10,7 @@ export function Hero() {
       <div className="relative mx-auto grid max-w-[1600px] grid-cols-12 gap-ds-lg px-ds-xl pb-ds-3xl pt-ds-2xl" data-oid="86044e35b8">
         <div className="col-span-12 lg:col-span-7 lg:pt-ds-xl" data-oid="d05e36eaeb">
           <p className="font-label text-label uppercase text-accent-foreground/80" data-oid="eedab05a6d">● REC — 00:00:00:01 / Portfolio 2026</p>
-          <h1 className="mt-ds-lg font-display text-display font-extrabold uppercase text-accent-foreground lg:text-[9rem]" data-oid="ddb776c692">
+          <h1 className="mt-ds-lg font-display text-display font-extrabold uppercase text-accent-foreground lg:text-[9rem]" data-oid="ddb776c692" style={{ fontFamily: "Righteous", fontWeight: "400" }}>
             Cut.<br data-oid="0e19323c7a" />Move.<br data-oid="9467ef247f" /><span className="text-accent-foreground/60" data-oid="62876c86bb">Shape.</span>
           </h1>
           <p className="mt-ds-xl max-w-xl font-body text-body text-accent-foreground/80" data-oid="b7810fd8e4">
@@ -45,8 +45,8 @@ export function Hero() {
               src={assetPath("mercury-stock/adobe-stock-1231718486-14ad1186ac32.jpg")}
               alt="Editor working on a video timeline at night"
               className="h-full w-full object-cover"
-              onError={(event) => { event.currentTarget.hidden = true }} data-oid="b2bfd9cb68"
-            />
+              onError={(event) => {event.currentTarget.hidden = true;}} data-oid="b2bfd9cb68" />
+            
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-accent/80 via-transparent to-transparent" data-oid="234ee4f2b1" />
             <div className="pointer-events-none absolute inset-ds-md border border-accent-foreground/30" data-oid="c14a60a2f3" />
             <p className="absolute left-ds-lg top-ds-lg font-label text-caption text-accent-foreground" data-oid="c954854e78">CAM A — 4K / 24FPS</p>
@@ -57,6 +57,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-    </section>
-  )
+    </section>);
+
 }
