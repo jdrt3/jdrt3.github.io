@@ -1,0 +1,84 @@
+import { assetPath } from "../lib/assetPath"
+
+export function MotionSection() {
+  return (
+    <section id="motion" className="relative overflow-hidden border-t border-border bg-card py-ds-3xl" data-oid="17aeac8324" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
+      <div className="pointer-events-none absolute -right-40 top-1/3 h-[560px] w-[560px] rounded-full bg-secondary/10 blur-[140px]" data-oid="e1920d0a2b" />
+      <div className="relative mx-auto max-w-[1600px] px-ds-xl" data-oid="18dac47a99">
+        <div className="grid grid-cols-12 items-end gap-ds-lg" data-oid="f28e8b53cc">
+          <p className="order-3 col-span-12 font-body text-body text-muted-foreground lg:order-1 lg:col-span-3" data-oid="822bcb6330">Logo reveals, explainer animations, UI motion and title sequences — timing and easing tuned until every frame earns its place.</p>
+          <div className="order-2 col-span-12 lg:col-span-6 lg:text-right" data-oid="02dc9368be">
+            <p className="font-label text-label uppercase text-secondary" data-oid="2aedd86063">Segment 02 — Motion Design</p>
+            <h2 className="mt-ds-md font-heading text-[4.5rem] font-bold uppercase leading-none tracking-tight text-foreground" data-oid="2cf857bd88">Everything eases in.</h2>
+          </div>
+          <p className="order-1 col-span-12 font-display text-[12rem] font-extrabold leading-none text-secondary/15 lg:order-3 lg:col-span-3 lg:text-right" data-oid="282343f9f3">02</p>
+        </div>
+
+        <div className="relative mt-ds-2xl grid grid-cols-12 gap-ds-lg" data-oid="a9d6c4f244">
+          <div className="relative col-span-12 aspect-[16/10] overflow-hidden rounded-lg border border-border bg-background lg:col-span-7" data-oid="9e63f39c6b">
+            <img
+              src={assetPath("mercury-stock/adobe-stock-334457515-bbb371b39674.jpg")}
+              alt="Swirling light streaks in long exposure"
+              className="h-full w-full object-cover"
+              onError={(event) => { event.currentTarget.hidden = true }} data-oid="a4c6b7a131"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-background/70 to-transparent" data-oid="e62ed7dfa1" />
+            <div className="absolute bottom-ds-xl left-ds-xl" data-oid="b02f6241ad">
+              <p className="font-label text-caption uppercase text-secondary" data-oid="aa8b73d9bc">M.01 — Title sequence</p>
+              <h3 className="mt-ds-xs font-heading text-heading font-bold text-foreground" data-oid="1c0223b103">Signal / Noise Festival</h3>
+            </div>
+          </div>
+
+          <div className="col-span-12 flex flex-col justify-between gap-ds-lg lg:col-span-5 lg:pt-ds-2xl" data-oid="1fa895805f">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-border bg-background lg:-ml-ds-3xl lg:-rotate-2" data-oid="39222bea4d">
+              <img
+                src={assetPath("mercury-stock/adobe-stock-537709762-42d0c6cc98f1.jpg")}
+                alt="Colorful neon light stripes"
+                className="h-full w-full object-cover"
+                onError={(event) => { event.currentTarget.hidden = true }} data-oid="8965fee8b5"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" data-oid="527a0ccc4a" />
+              <div className="absolute bottom-ds-lg left-ds-lg" data-oid="3726bd9b78">
+                <p className="font-label text-caption uppercase text-secondary" data-oid="cdb9a64a3e">M.02 — Brand loop</p>
+                <h3 className="mt-ds-xs font-heading text-2xl font-bold text-foreground" data-oid="23c66c5787">Prism Bank Identity in Motion</h3>
+              </div>
+            </div>
+
+            <div className="rounded-lg border border-border bg-background p-ds-lg" data-oid="6dbe858bd6">
+              <div className="flex items-center justify-between" data-oid="e5d9b15790">
+                <p className="font-label text-caption uppercase text-muted-foreground" data-oid="baad3ed21f">Graph editor — ease out</p>
+                <p className="font-label text-caption text-secondary" data-oid="410b1061ec">cubic-bezier(.16,1,.3,1)</p>
+              </div>
+              <svg viewBox="0 0 400 120" className="mt-ds-md h-28 w-full" aria-hidden="true" data-oid="f9a5b8b911">
+                <path d="M0 115 C 64 115, 120 5, 400 5" fill="none" stroke="var(--secondary)" strokeWidth="3" />
+                <line x1="0" y1="115" x2="64" y2="115" stroke="var(--muted-foreground)" strokeDasharray="4 4" />
+                <line x1="400" y1="5" x2="120" y2="5" stroke="var(--muted-foreground)" strokeDasharray="4 4" />
+                <circle cx="0" cy="115" r="6" fill="var(--secondary)" />
+                <circle cx="400" cy="5" r="6" fill="var(--secondary)" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-ds-2xl grid grid-cols-4 border-t border-border" data-oid="96538cb613">
+          <div className="border-r border-border pr-ds-lg pt-ds-lg" data-oid="fca3835933">
+            <p className="font-display text-[3.5rem] font-extrabold leading-none text-secondary" data-oid="e3fa92f53f">120+</p>
+            <p className="mt-ds-sm font-label text-caption uppercase text-muted-foreground" data-oid="491398394d">Animated pieces</p>
+          </div>
+          <div className="border-r border-border px-ds-lg pt-ds-lg" data-oid="54a6bc22f2">
+            <p className="font-display text-[3.5rem] font-extrabold leading-none text-foreground" data-oid="706c9d3b7e">2D/3D</p>
+            <p className="mt-ds-sm font-label text-caption uppercase text-muted-foreground" data-oid="7dc34f9c98">After Effects · Cinema 4D</p>
+          </div>
+          <div className="border-r border-border px-ds-lg pt-ds-lg" data-oid="c2c9e7dc49">
+            <p className="font-display text-[3.5rem] font-extrabold leading-none text-foreground" data-oid="3aa4e1da4a">Lottie</p>
+            <p className="mt-ds-sm font-label text-caption uppercase text-muted-foreground" data-oid="9a70c9ed2f">UI & product motion</p>
+          </div>
+          <div className="pl-ds-lg pt-ds-lg" data-oid="4ecc677930">
+            <p className="font-display text-[3.5rem] font-extrabold leading-none text-foreground" data-oid="84db186156">60fps</p>
+            <p className="mt-ds-sm font-label text-caption uppercase text-muted-foreground" data-oid="08c47935d7">Social-first delivery</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
