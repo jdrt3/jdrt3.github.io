@@ -49,7 +49,7 @@ export function VerticalReelsCarousel() {
             </div>
           </div>
           <div className="px-ds-sm pt-ds-lg" data-oid="118f03a3fe">
-            <p className="type-caption mb-ds-sm uppercase text-accent/60" data-oid="7c6e3524e8">Vertical edit / 01</p>
+            <p className="type-caption mb-ds-sm uppercase text-accent/60" data-oid="7c6e3524e8">{"Vertical edit / Burnning concept"}</p>
             <h4 id="reel-01-title" className="type-heading text-accent" data-oid="8148048ded" style={{ whiteSpace: "pre-wrap" }}>{"RedBull Case \nStudy"}</h4>
           </div>
         </article>
@@ -72,8 +72,8 @@ export function VerticalReelsCarousel() {
             </div>
           </div>
           <div className="px-ds-sm pt-ds-lg" data-oid="68a72bf713">
-            <p className="type-caption mb-ds-sm uppercase text-accent/60" data-oid="ad7b78e3bc">Vertical edit / 02</p>
-            <h4 id="reel-02-title" className="type-heading text-accent" data-oid="c37f2d1028">{"Crustie Boy Storefront"}</h4>
+            <p className="type-caption mb-ds-sm uppercase text-accent/60" data-oid="ad7b78e3bc">{"Vertical edit / crustie boy"}</p>
+            <h4 id="reel-02-title" className="type-heading text-accent" data-oid="c37f2d1028" style={{ whiteSpace: "pre-wrap" }}>{"Storefront\nReveal"}</h4>
           </div>
         </article>
 
@@ -95,8 +95,8 @@ export function VerticalReelsCarousel() {
             </div>
           </div>
           <div className="px-ds-sm pt-ds-lg" data-oid="1b75be76ce">
-            <p className="type-caption mb-ds-sm uppercase text-accent/60" data-oid="c9e17a15cd">Vertical edit / 03</p>
-            <h4 id="reel-03-title" className="type-heading text-accent" data-oid="22a498428c">{"Fullport University Promo"}</h4>
+            <p className="type-caption mb-ds-sm uppercase text-accent/60" data-oid="c9e17a15cd">{"Vertical edit / fullport university"}</p>
+            <h4 id="reel-03-title" className="type-heading text-accent" data-oid="22a498428c">{"Swing Trading Promo"}</h4>
           </div>
         </article>
 
@@ -118,8 +118,8 @@ export function VerticalReelsCarousel() {
             </div>
           </div>
           <div className="px-ds-sm pt-ds-lg" data-oid="b6c5d6feaf">
-            <p className="type-caption mb-ds-sm uppercase text-accent/60" data-oid="0c0f884420">Vertical edit / 04</p>
-            <h4 id="reel-04-title" className="type-heading text-accent" data-oid="a537582e71">{"\"Adjustment\" by THORN Promo"}</h4>
+            <p className="type-caption mb-ds-sm uppercase text-accent/60" data-oid="0c0f884420">{"Vertical edit / THORN"}</p>
+            <h4 id="reel-04-title" className="type-heading text-accent" data-oid="a537582e71">{"\"Adjustment\" Song Promo"}</h4>
           </div>
         </article>
 
