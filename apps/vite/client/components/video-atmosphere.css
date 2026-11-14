@@ -1,63 +1,26 @@
-/* Capture the palette before Video Editing's existing white-accent override. */
+/* Capture the dark canvas before Video Editing's white-accent override. */
 :root {
-  --video-oil-cobalt: var(--accent);
   --video-oil-ink: var(--background);
 }
 
 .video-oil-atmosphere {
   contain: strict;
   isolation: isolate;
-  /* Fade into the original black canvas at the segment boundaries. */
-  mask-image: linear-gradient(transparent, currentColor 8% 92%, transparent);
+  /* The liquid spans the whole segment, fading only at its boundaries. */
+  mask-image: linear-gradient(transparent, currentColor 6% 94%, transparent);
 }
 
-.video-oil-ribbons {
-  inset: -28% -32%;
-  opacity: 0.42;
-  background: repeating-radial-gradient(
-    ellipse at 22% 43%,
-    transparent 0% 10%,
-    var(--video-oil-ink) 12%,
-    var(--video-oil-cobalt) 13.3%,
-    var(--destructive) 14.4%,
-    var(--primary) 15.1%,
-    var(--secondary) 15.9%,
-    var(--success) 16.8%,
-    var(--video-oil-cobalt) 18%,
-    var(--video-oil-ink) 20%,
-    transparent 25% 34%
-  );
-  filter: blur(var(--ds-space-md));
-  transform: translate3d(-2%, 1%, 0) rotate(-14deg) scale(1.03, 1.12);
-  animation: video-oil-flow 14s ease-in-out infinite alternate;
-}
-
-.video-oil-sheen {
-  inset: -35% -25%;
-  opacity: 0.24;
-  background: conic-gradient(
-    from 35deg at 63% 57%,
-    transparent 0deg 60deg,
-    var(--video-oil-cobalt) 80deg,
-    var(--destructive) 96deg,
-    var(--primary) 108deg,
-    var(--secondary) 121deg,
-    var(--success) 137deg,
-    var(--video-oil-ink) 158deg 235deg,
-    var(--video-oil-cobalt) 256deg,
-    var(--destructive) 270deg,
-    transparent 297deg 360deg
-  );
-  mask-image: radial-gradient(ellipse at 65% 50%, transparent 15%, currentColor 35% 50%, transparent 69%);
-  filter: blur(var(--ds-space-lg));
-  transform: rotate(12deg) scale(1.1, 0.95);
-  animation: video-oil-refraction 19s ease-in-out infinite alternate;
+.video-oil-liquid {
+  display: block;
+  opacity: 0.72;
+  /* The small procedural buffer is smoothly upscaled, never pixelated. */
+  image-rendering: auto;
 }
 
 .video-oil-shade {
   background:
-    radial-gradient(ellipse at 49% 40%, color-mix(in srgb, var(--video-oil-ink) 75%, transparent), transparent 80%),
-    linear-gradient(var(--video-oil-ink), transparent 17% 80%, var(--video-oil-ink));
+    radial-gradient(ellipse at 50% 45%, transparent 22%, color-mix(in srgb, var(--video-oil-ink) 38%, transparent)),
+    linear-gradient(var(--video-oil-ink), transparent 14% 86%, var(--video-oil-ink));
 }
 
 .video-oil-grain {
@@ -68,22 +31,8 @@
   animation: video-film-grain 0.8s steps(1, end) infinite;
 }
 
-.video-oil-atmosphere[data-active="false"] .video-oil-ribbons,
-.video-oil-atmosphere[data-active="false"] .video-oil-sheen,
 .video-oil-atmosphere[data-active="false"] .video-oil-grain {
   animation-play-state: paused;
-}
-
-@keyframes video-oil-flow {
-  0% { transform: translate3d(-2%, 1%, 0) rotate(-14deg) scale(1.03, 1.12); }
-  50% { transform: translate3d(3%, -3%, 0) rotate(-6deg) scale(1.12, 0.98); }
-  100% { transform: translate3d(-1%, 4%, 0) rotate(4deg) scale(1.02, 1.1); }
-}
-
-@keyframes video-oil-refraction {
-  0% { transform: translate3d(0, 0, 0) rotate(12deg) scale(1.1, 0.95); }
-  50% { transform: translate3d(-4%, 3%, 0) rotate(-4deg) scale(0.98, 1.12); }
-  100% { transform: translate3d(3%, -2%, 0) rotate(-16deg) scale(1.12, 1.04); }
 }
 
 @keyframes video-film-grain {
@@ -95,8 +44,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .video-oil-ribbons,
-  .video-oil-sheen,
   .video-oil-grain {
     animation: none;
   }

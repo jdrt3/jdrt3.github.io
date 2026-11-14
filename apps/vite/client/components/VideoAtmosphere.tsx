@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useLiquidOil } from "./useLiquidOil";
 import "./video-atmosphere.css";
 
-/** Decorative only: composited gradient motion and a small, cached grain tile. */
+/** Decorative only: a fluid thin-film surface and a small, cached grain tile. */
 export function VideoAtmosphere() {
   const surfaceRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const [active, setActive] = useState(false);
   const [grain, setGrain] = useState<string>();
+
+  useLiquidOil(canvasRef, active);
 
   useEffect(() => {
     const tile = document.createElement("canvas");
@@ -47,8 +51,7 @@ export function VideoAtmosphere() {
       className="video-oil-atmosphere pointer-events-none absolute inset-0 overflow-hidden"
       style={{ "--video-grain-texture": grain } as CSSProperties} data-oid="61ee89a21f" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-style-dynamic="--video-grain-texture"
     >
-      <div className="video-oil-ribbons pointer-events-none absolute" data-oid="a97b08f02c" />
-      <div className="video-oil-sheen pointer-events-none absolute" data-oid="867ce0228b" />
+      <canvas ref={canvasRef} className="video-oil-liquid pointer-events-none absolute inset-0 h-full w-full" data-oid="a49f521783" />
       <div className="video-oil-shade pointer-events-none absolute inset-0" data-oid="5c8b0dd6b0" />
       <div className="video-oil-grain pointer-events-none absolute inset-0" data-oid="305347c861" />
     </div>
