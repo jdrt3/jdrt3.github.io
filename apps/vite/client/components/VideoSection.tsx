@@ -56,7 +56,7 @@ export function VideoSection() {
                 className="block h-full w-full border-0" data-oid="bc2ff6706d" />
             </div>
             <div className="mt-ds-lg flex items-start justify-between gap-ds-sm" data-oid="bbdb26d599">
-              <div data-oid="1386bd26de"><h3 className="type-heading" data-oid="238f0dce70">{"LIVE SESSION PODCAST EP. 1"}</h3><p className="type-caption mt-ds-sm uppercase text-accent/65" data-oid="8195bac8eb">Click to play</p></div>
+              <div data-oid="1386bd26de"><h3 className="type-heading" data-oid="238f0dce70">{"Live Session Podcast EP. 1"}</h3><p className="type-caption mt-ds-sm uppercase text-accent/65" data-oid="8195bac8eb">Click to play</p></div>
               <span className="type-caption shrink-0 pt-ds-sm" data-oid="51448ef793">V—02</span>
             </div>
           </article>

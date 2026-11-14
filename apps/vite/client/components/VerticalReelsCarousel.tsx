@@ -1,15 +1,15 @@
-import { ArrowLeft, ArrowRight, Film, MousePointer2 } from "lucide-react"
-import { useProjectCarousel } from "./useProjectCarousel"
+import { ArrowLeft, ArrowRight, Film, MousePointer2 } from "lucide-react";
+import { useProjectCarousel } from "./useProjectCarousel";
 
 export function VerticalReelsCarousel() {
-  const carousel = useProjectCarousel()
+  const carousel = useProjectCarousel();
 
   return (
     <section aria-labelledby="vertical-reels-title" className="mt-ds-2xl border-t border-accent/25 pt-ds-xl" data-oid="db2ae0f2dc" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
       <div className="flex flex-wrap items-end justify-between gap-ds-lg" data-oid="3b48449400">
         <div data-oid="82e3398de9">
           <p className="type-caption mb-ds-sm uppercase text-accent/65" data-oid="d036581b74">The short-form collection</p>
-          <h3 id="vertical-reels-title" className="type-heading text-accent" data-oid="94ffadaa29">Vertical reels.</h3>
+          <h3 id="vertical-reels-title" className="type-heading text-accent" data-oid="94ffadaa29">{"VERTICAL REELS"}</h3>
           <p className="type-body mt-ds-sm max-w-xl text-accent/75" data-oid="d104c253c6">Small screen. Full story. A collection of vertical edits, ready when you are.</p>
         </div>
         <div className="flex items-center gap-ds-lg" data-oid="babf4976de">
@@ -44,13 +44,13 @@ export function VerticalReelsCarousel() {
                 loading="lazy"
                 allow="fullscreen; encrypted-media; picture-in-picture"
                 allowFullScreen
-                className="block h-full w-full border-0" data-oid="f5f8653514"
-              />
+                className="block h-full w-full border-0" data-oid="f5f8653514" />
+              
             </div>
           </div>
           <div className="px-ds-sm pt-ds-lg" data-oid="118f03a3fe">
             <p className="type-caption mb-ds-sm uppercase text-accent/60" data-oid="7c6e3524e8">Vertical edit / 01</p>
-            <h4 id="reel-01-title" className="type-heading text-accent" data-oid="8148048ded">Reel 01</h4>
+            <h4 id="reel-01-title" className="type-heading text-accent" data-oid="8148048ded" style={{ whiteSpace: "pre-wrap" }}>{"RedBull Case \nStudy"}</h4>
           </div>
         </article>
 
@@ -67,13 +67,13 @@ export function VerticalReelsCarousel() {
                 loading="lazy"
                 allow="fullscreen; encrypted-media; picture-in-picture"
                 allowFullScreen
-                className="block h-full w-full border-0" data-oid="7867f2dab5"
-              />
+                className="block h-full w-full border-0" data-oid="7867f2dab5" />
+              
             </div>
           </div>
           <div className="px-ds-sm pt-ds-lg" data-oid="68a72bf713">
             <p className="type-caption mb-ds-sm uppercase text-accent/60" data-oid="ad7b78e3bc">Vertical edit / 02</p>
-            <h4 id="reel-02-title" className="type-heading text-accent" data-oid="c37f2d1028">Reel 02</h4>
+            <h4 id="reel-02-title" className="type-heading text-accent" data-oid="c37f2d1028">{"Crustie Boy Storefront"}</h4>
           </div>
         </article>
 
@@ -90,13 +90,13 @@ export function VerticalReelsCarousel() {
                 loading="lazy"
                 allow="fullscreen; encrypted-media; picture-in-picture"
                 allowFullScreen
-                className="block h-full w-full border-0" data-oid="a9f198132f"
-              />
+                className="block h-full w-full border-0" data-oid="a9f198132f" />
+              
             </div>
           </div>
           <div className="px-ds-sm pt-ds-lg" data-oid="1b75be76ce">
             <p className="type-caption mb-ds-sm uppercase text-accent/60" data-oid="c9e17a15cd">Vertical edit / 03</p>
-            <h4 id="reel-03-title" className="type-heading text-accent" data-oid="22a498428c">Reel 03</h4>
+            <h4 id="reel-03-title" className="type-heading text-accent" data-oid="22a498428c">{"Fullport University Promo"}</h4>
           </div>
         </article>
 
@@ -113,13 +113,13 @@ export function VerticalReelsCarousel() {
                 loading="lazy"
                 allow="fullscreen; encrypted-media; picture-in-picture"
                 allowFullScreen
-                className="block h-full w-full border-0" data-oid="069c561132"
-              />
+                className="block h-full w-full border-0" data-oid="069c561132" />
+              
             </div>
           </div>
           <div className="px-ds-sm pt-ds-lg" data-oid="b6c5d6feaf">
             <p className="type-caption mb-ds-sm uppercase text-accent/60" data-oid="0c0f884420">Vertical edit / 04</p>
-            <h4 id="reel-04-title" className="type-heading text-accent" data-oid="a537582e71">Reel 04</h4>
+            <h4 id="reel-04-title" className="type-heading text-accent" data-oid="a537582e71">{"\"Adjustment\" by THORN Promo"}</h4>
           </div>
         </article>
 
@@ -168,6 +168,6 @@ export function VerticalReelsCarousel() {
         <p id="reels-playback-note" className="type-caption max-w-xl text-accent/65" data-oid="eedcb4f71c">Click a preview to play. Use the player controls to adjust sound, seek, or watch fullscreen.</p>
         <p className="type-caption uppercase text-accent/60" data-oid="5ea4ab156d">Swipe, scroll, or use the arrows</p>
       </div>
-    </section>
-  )
+    </section>);
+
 }
