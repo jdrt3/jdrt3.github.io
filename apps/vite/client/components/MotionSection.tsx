@@ -22,7 +22,7 @@ export function MotionSection() {
         </div>
 
         <div className="mt-ds-xl flex items-center justify-between gap-ds-md" data-oid="6ce9949922">
-          <p className="type-caption uppercase text-foreground/80" data-oid="c589ee1ade">03 projects / Scroll to explore</p>
+          <p className="type-caption uppercase text-foreground/80" data-oid="c589ee1ade">04 projects / Scroll to explore</p>
           <div className="flex gap-ds-sm" data-oid="c93105130e">
             <button type="button" aria-label="Previous motion design projects" aria-controls="motion-projects" disabled={!carousel.canGoBack} onClick={() => carousel.move(-1)} className="ds-button ds-button-secondary size-12 shrink-0 rounded-full border-foreground/50 bg-transparent p-ds-sm text-foreground hover:border-foreground hover:bg-foreground hover:text-accent focus-visible:outline-foreground" data-oid="b02f6241ad"><ArrowLeft className="size-5" aria-hidden="true" data-oid="789feed8d0" /></button>
             <button type="button" aria-label="Next motion design projects" aria-controls="motion-projects" disabled={!carousel.canGoForward} onClick={() => carousel.move(1)} className="ds-button ds-button-secondary size-12 shrink-0 rounded-full border-foreground/50 bg-transparent p-ds-sm text-foreground hover:border-foreground hover:bg-foreground hover:text-accent focus-visible:outline-foreground" data-oid="6937cd239d"><ArrowRight className="size-5" aria-hidden="true" data-oid="d63ed2cd8b" /></button>
@@ -54,6 +54,29 @@ export function MotionSection() {
             </div>
           </article>
 
+          <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="3614eae1fc">
+            <div className="relative w-full overflow-hidden rounded-[calc(var(--radius-xl)*4)] bg-transparent" data-oid="3ddd55c6d2">
+              <video
+                src={assetPath("mercury-assets/urn_aaid_sc_AP_ec0013bc-61be-4fb6-ae38-f90c4ae995be-291026_CrustieBoy_Halloween_draft3.mp4")}
+                aria-label="CrustieBoy Halloween — Motion Study 03"
+                autoPlay
+                muted
+                loop
+                controls
+                playsInline
+                preload="auto"
+                className="block h-auto w-full" data-oid="59c4e974b9"
+              />
+            </div>
+            <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="19882bde63">
+              <div data-oid="0373d2e33f">
+                <h3 className="type-heading" data-oid="e8d2a79a01">CrustieBoy Halloween</h3>
+                <p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="8770d69488">Looping · Starts muted</p>
+              </div>
+              <span className="type-caption pt-ds-sm" data-oid="8dead49c4a">M—03</span>
+            </div>
+          </article>
+
           <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="0417f5307f">
             <button type="button" aria-label="View In Good Orbit project" onClick={() => openProject({ title: "In Good Orbit", discipline: "Motion design", format: "Title sequence / 2D animation", description: "A geometric title-sequence concept where circles become trajectories, orbits become rhythms, and simple forms find unexpected connections. Built for a curious, ever-moving world." })} className="group relative flex aspect-square w-full cursor-pointer items-center justify-center overflow-hidden rounded-[calc(var(--radius-xl)*4)] bg-foreground p-ds-lg text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground" data-oid="cc068e25fd">
               <span className="type-caption absolute left-ds-lg top-ds-lg uppercase" data-oid="f9a5b8b911">An exercise in connection</span>
@@ -73,7 +96,7 @@ export function MotionSection() {
             </button>
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="a9f6939e7e">
               <div data-oid="92cc1d0ec3"><h3 className="type-heading" data-oid="06f9d33a1e">In Good Orbit</h3><p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="e78b92e0b3">Title sequence · Concept</p></div>
-              <span className="type-caption pt-ds-sm" data-oid="098b92bfe3">M—03</span>
+              <span className="type-caption pt-ds-sm" data-oid="098b92bfe3">M—04</span>
             </div>
           </article>
         </div>
