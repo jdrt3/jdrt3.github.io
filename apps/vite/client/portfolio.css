@@ -2,12 +2,34 @@
   scrollbar-width: none;
   scroll-snap-type: none;
   scroll-behavior: auto;
-  --carousel-fade-width: min(var(--ds-space-2xl), 8%);
+  --carousel-fade-width: min(calc(var(--ds-space-3xl) * 2), 20%);
+  --carousel-fade-left: min(var(--carousel-scroll-left, 0px), var(--carousel-fade-width));
+  --carousel-fade-right: min(var(--carousel-scroll-right, 0px), var(--carousel-fade-width));
+  /* A wider, eased alpha ramp flattens at both ends instead of leaving
+     the visible seam produced by a short, straight linear fade. */
   --carousel-edge-mask: linear-gradient(
     to right,
     transparent 0%,
-    currentColor min(var(--carousel-scroll-left, 0px), var(--carousel-fade-width)),
-    currentColor calc(100% - min(var(--carousel-scroll-right, 0px), var(--carousel-fade-width))),
+    color-mix(in srgb, currentColor 0.86%, transparent) calc(var(--carousel-fade-left) * 0.1),
+    color-mix(in srgb, currentColor 5.79%, transparent) calc(var(--carousel-fade-left) * 0.2),
+    color-mix(in srgb, currentColor 16.31%, transparent) calc(var(--carousel-fade-left) * 0.3),
+    color-mix(in srgb, currentColor 31.74%, transparent) calc(var(--carousel-fade-left) * 0.4),
+    color-mix(in srgb, currentColor 50%, transparent) calc(var(--carousel-fade-left) * 0.5),
+    color-mix(in srgb, currentColor 68.26%, transparent) calc(var(--carousel-fade-left) * 0.6),
+    color-mix(in srgb, currentColor 83.69%, transparent) calc(var(--carousel-fade-left) * 0.7),
+    color-mix(in srgb, currentColor 94.21%, transparent) calc(var(--carousel-fade-left) * 0.8),
+    color-mix(in srgb, currentColor 99.14%, transparent) calc(var(--carousel-fade-left) * 0.9),
+    currentColor var(--carousel-fade-left),
+    currentColor calc(100% - var(--carousel-fade-right)),
+    color-mix(in srgb, currentColor 99.14%, transparent) calc(100% - var(--carousel-fade-right) * 0.9),
+    color-mix(in srgb, currentColor 94.21%, transparent) calc(100% - var(--carousel-fade-right) * 0.8),
+    color-mix(in srgb, currentColor 83.69%, transparent) calc(100% - var(--carousel-fade-right) * 0.7),
+    color-mix(in srgb, currentColor 68.26%, transparent) calc(100% - var(--carousel-fade-right) * 0.6),
+    color-mix(in srgb, currentColor 50%, transparent) calc(100% - var(--carousel-fade-right) * 0.5),
+    color-mix(in srgb, currentColor 31.74%, transparent) calc(100% - var(--carousel-fade-right) * 0.4),
+    color-mix(in srgb, currentColor 16.31%, transparent) calc(100% - var(--carousel-fade-right) * 0.3),
+    color-mix(in srgb, currentColor 5.79%, transparent) calc(100% - var(--carousel-fade-right) * 0.2),
+    color-mix(in srgb, currentColor 0.86%, transparent) calc(100% - var(--carousel-fade-right) * 0.1),
     transparent 100%
   );
   /* Alpha-only masking blends into any section, without a blocking overlay. */
