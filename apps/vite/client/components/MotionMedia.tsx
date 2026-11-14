@@ -10,8 +10,8 @@ type MotionMediaProps = {
 
 // Every motion piece owns its ratio; never apply a shared square or reel crop.
 // Direct uploads report their intrinsic dimensions. Cross-origin Drive players
-// cannot expose those dimensions, so their viewport uses the supplied preview
-// ratio while Drive fits the complete, uncropped source inside its player.
+// cannot expose those dimensions, so each Drive item must supply its source
+// ratio so the player viewport matches the piece rather than a landscape card.
 export function MotionMedia({ kind, src, title, describedBy, aspectRatio }: MotionMediaProps) {
   const [intrinsicRatio, setIntrinsicRatio] = useState<number | null>(null);
 
@@ -23,8 +23,8 @@ export function MotionMedia({ kind, src, title, describedBy, aspectRatio }: Moti
 
   return (
     <div
-      className="w-full overflow-hidden rounded-[calc(var(--radius-xl)*4)] bg-background"
-      style={{ aspectRatio: ratio }} data-oid="e42e9d8681" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="expression:c52bccb02779|expression:a9427bc65cee|expression:04dd7ee1ae77" data-oid-style-dynamic="aspectRatio"
+      className="relative w-full overflow-hidden rounded-[calc(var(--radius-xl)*4)] bg-background"
+      style={{ aspectRatio: ratio }} data-oid="e42e9d8681" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="expression:3eb7c67bb9fc|expression:ed5acd8c2e2a|expression:a6516d8d32a5" data-oid-style-dynamic="aspectRatio"
     >
       {kind === "drive" && (
         <iframe
@@ -34,7 +34,7 @@ export function MotionMedia({ kind, src, title, describedBy, aspectRatio }: Moti
           loading="lazy"
           allow="fullscreen; encrypted-media; picture-in-picture"
           allowFullScreen
-          className="block h-full w-full border-0" data-oid="6e9ac63a6c"
+          className="absolute inset-0 block h-full w-full border-0" data-oid="6e9ac63a6c"
         />
       )}
       {kind === "video" && (

@@ -28,13 +28,13 @@ export function MotionSection() {
           </div>
         </div>
         <div id="motion-projects" ref={carousel.trackRef} onScroll={carousel.onScroll} onKeyDown={carousel.onKeyDown} tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Motion design projects. Scroll horizontally or use the left and right arrow keys." className="sol-project-carousel mt-ds-lg flex snap-x snap-mandatory items-start gap-ds-lg overflow-x-auto overscroll-x-contain py-ds-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground" data-oid="1a471931ec">
-          <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="b1d2a0e50e">
+          <article className="w-3/4 min-w-0 max-w-sm shrink-0 snap-start md:w-1/4" data-oid="b1d2a0e50e">
             <MotionMedia
               kind="drive"
               src="https://drive.google.com/file/d/1cUuOQAD8ug7cvq53okz3mMiiznHfyWG8/preview"
               title="Motion Study 01 — click-to-play Google Drive video preview"
               describedBy="motion-01-fallback"
-              aspectRatio={16 / 9}
+              aspectRatio={9 / 16}
             />
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="0ca8ff61df">
               <div data-oid="bdbf614dab"><h3 className="type-heading" data-oid="d51bada6de">Motion Study 01</h3><p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="7ab01d32ca">Google Drive · Click to play</p></div>
