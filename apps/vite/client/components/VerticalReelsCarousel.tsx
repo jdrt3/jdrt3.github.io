@@ -15,10 +15,10 @@ export function VerticalReelsCarousel() {
         <div className="flex items-center gap-ds-lg" data-oid="babf4976de">
           <p className="type-caption hidden text-right uppercase sm:block" data-oid="447944ad27" style={{ color: "#ffffff" }}>05 ready to watch<br data-oid="e5f4306330" />01 coming soon</p>
           <div className="flex shrink-0 gap-ds-sm" data-oid="1e6b4535c3">
-            <button type="button" aria-label="Previous vertical reels" aria-controls="vertical-reels" disabled={!carousel.canGoBack} onClick={() => carousel.move(-1)} className="ds-button ds-button-secondary size-12 shrink-0 rounded-full border-accent/40 bg-transparent p-ds-sm text-accent hover:border-accent hover:bg-accent hover:text-foreground focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-30" data-oid="bd8562fbb3">
+            <button type="button" aria-label="Previous vertical reels" aria-controls="vertical-reels" disabled={!carousel.canGoBack} onClick={() => carousel.move(-1)} className="ds-button ds-button-secondary size-12 shrink-0 rounded-full border-accent/40 bg-transparent p-ds-sm text-accent hover:border-accent hover:bg-accent hover:text-background focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-30" data-oid="bd8562fbb3">
               <ArrowLeft className="size-5" aria-hidden="true" data-oid="3ddda9a55d" />
             </button>
-            <button type="button" aria-label="Next vertical reels" aria-controls="vertical-reels" disabled={!carousel.canGoForward} onClick={() => carousel.move(1)} className="ds-button ds-button-secondary size-12 shrink-0 rounded-full border-accent/40 bg-transparent p-ds-sm text-accent hover:border-accent hover:bg-accent hover:text-foreground focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-30" data-oid="a406f7fe02">
+            <button type="button" aria-label="Next vertical reels" aria-controls="vertical-reels" disabled={!carousel.canGoForward} onClick={() => carousel.move(1)} className="ds-button ds-button-secondary size-12 shrink-0 rounded-full border-accent/40 bg-transparent p-ds-sm text-accent hover:border-accent hover:bg-accent hover:text-background focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-30" data-oid="a406f7fe02">
               <ArrowRight className="size-5" aria-hidden="true" data-oid="d29911fdf1" />
             </button>
           </div>
