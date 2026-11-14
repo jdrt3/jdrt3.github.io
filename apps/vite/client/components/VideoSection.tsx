@@ -1,12 +1,12 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, Film } from "lucide-react"
-import { assetPath } from "../lib/assetPath"
-import { useProject } from "./ProjectContext"
-import { useProjectCarousel } from "./useProjectCarousel"
-import { VerticalReelsCarousel } from "./VerticalReelsCarousel"
+import { ArrowLeft, ArrowRight, ArrowUpRight, Film } from "lucide-react";
+import { assetPath } from "../lib/assetPath";
+import { useProject } from "./ProjectContext";
+import { useProjectCarousel } from "./useProjectCarousel";
+import { VerticalReelsCarousel } from "./VerticalReelsCarousel";
 
 export function VideoSection() {
-  const openProject = useProject()
-  const carousel = useProjectCarousel()
+  const openProject = useProject();
+  const carousel = useProjectCarousel();
 
   return (
     <section id="video" className="scroll-mt-ds-2xl bg-foreground py-ds-2xl text-accent lg:py-ds-3xl" data-oid="fb968237ac" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
@@ -37,11 +37,11 @@ export function VideoSection() {
                 loading="lazy"
                 allow="fullscreen; encrypted-media; picture-in-picture"
                 allowFullScreen
-                className="block h-full w-full border-0" data-oid="252236d868"
-              />
+                className="block h-full w-full border-0" data-oid="252236d868" />
+              
             </div>
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="0692d19728">
-              <div data-oid="9ac12aa833"><h3 className="type-heading" data-oid="d121e743f6">Video 01</h3><p className="type-caption mt-ds-sm uppercase text-accent/65" data-oid="b566a366e3">Google Drive · Click to play</p></div>
+              <div data-oid="9ac12aa833"><h3 className="type-heading" data-oid="d121e743f6">{"\"Eyes Open\" Music Video"}</h3><p className="type-caption mt-ds-sm uppercase text-accent/65" data-oid="b566a366e3">Google Drive · Click to play</p></div>
               <span className="type-caption pt-ds-sm" data-oid="27ddb46f4a">V—01</span>
             </div>
             <a id="main-video-01-fallback" href="https://drive.google.com/file/d/1e4wBIolycVUZiJWxzBwB796-RpQBVDSK/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="Open Video 01 in Google Drive (new tab)" className="type-caption mt-ds-md inline-flex items-center gap-ds-sm rounded-full border border-accent/25 px-ds-md py-ds-sm text-accent transition-colors hover:border-accent hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="bcc8991a25">Open in Drive<ArrowUpRight className="size-4" aria-hidden="true" data-oid="c7a18091c4" /></a>
@@ -49,7 +49,7 @@ export function VideoSection() {
 
           <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="622eab2c0d">
             <button type="button" aria-label="View The Long Way Home project" onClick={() => openProject({ title: "The Long Way Home", discipline: "Video editing", format: "Travel film / 16:9", description: "An open-road travel concept told through sweeping landscapes and small, human moments. A rhythmic edit that makes the journey feel as meaningful as the destination." })} className="group relative isolate block aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-[calc(var(--radius-xl)*4)] bg-accent text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="df703b7350">
-              <img src={assetPath("mercury-stock/adobe-stock-309551541-4a30ff67909f.jpg")} alt="A winding mountain road through the Dolomites" className="h-full w-full object-cover grayscale mix-blend-screen transition-transform duration-500 group-hover:scale-105" onError={(event) => { event.currentTarget.hidden = true }} data-oid="9052e6a3e3" />
+              <img src={assetPath("mercury-stock/adobe-stock-309551541-4a30ff67909f.jpg")} alt="A winding mountain road through the Dolomites" className="h-full w-full object-cover grayscale mix-blend-screen transition-transform duration-500 group-hover:scale-105" onError={(event) => {event.currentTarget.hidden = true;}} data-oid="9052e6a3e3" />
               <span className="type-caption absolute left-ds-lg top-ds-lg border border-foreground/60 bg-accent/50 px-ds-sm py-ds-xs uppercase" data-oid="f5be9e9a3d">Travel / Concept</span>
               <span className="absolute bottom-ds-lg right-ds-lg flex size-10 items-center justify-center rounded-full bg-foreground text-accent transition-transform group-hover:-translate-y-1" data-oid="1c85a79e02"><ArrowUpRight className="size-5" data-oid="c4a80c949a" /></span>
             </button>
@@ -61,7 +61,7 @@ export function VideoSection() {
 
           <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="bfe49a584c">
             <button type="button" aria-label="View City in Blue project" onClick={() => openProject({ title: "City in Blue", discipline: "Video editing", format: "Brand film / 16:9 + 9:16", description: "A visual love letter to urban geometry. This brand-film concept pairs architectural detail with precise cuts, layered sound and an unmistakably blue point of view." })} className="group relative isolate block aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-[calc(var(--radius-xl)*4)] bg-accent text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="06a73bac50">
-              <img src={assetPath("mercury-stock/adobe-stock-266747790-efcc491ac1ef.jpg")} alt="Sculptural lines of a contemporary office building" className="h-full w-full object-cover grayscale mix-blend-screen transition-transform duration-500 group-hover:scale-105" onError={(event) => { event.currentTarget.hidden = true }} data-oid="8fdd70f68d" />
+              <img src={assetPath("mercury-stock/adobe-stock-266747790-efcc491ac1ef.jpg")} alt="Sculptural lines of a contemporary office building" className="h-full w-full object-cover grayscale mix-blend-screen transition-transform duration-500 group-hover:scale-105" onError={(event) => {event.currentTarget.hidden = true;}} data-oid="8fdd70f68d" />
               <span className="type-caption absolute left-ds-lg top-ds-lg border border-foreground/60 bg-accent/50 px-ds-sm py-ds-xs uppercase" data-oid="a4d5eae063">Brand film / Concept</span>
               <span className="absolute bottom-ds-lg right-ds-lg flex size-10 items-center justify-center rounded-full bg-foreground text-accent transition-transform group-hover:-translate-y-1" data-oid="070a4b55fc"><ArrowUpRight className="size-5" data-oid="77c61e1c4e" /></span>
             </button>
@@ -77,6 +77,6 @@ export function VideoSection() {
           <p className="type-caption uppercase" data-oid="67fffa7928">Premiere Pro / DaVinci Resolve</p>
         </div>
       </div>
-    </section>
-  )
+    </section>);
+
 }
