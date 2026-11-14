@@ -1,9 +1,9 @@
-import { useState } from "react"
-import { ArrowUpRight, Menu, X } from "lucide-react"
-import { SunMark } from "./SunMark"
+import { useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { SunMark } from "./SunMark";
 
 export function SiteNav() {
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-40 border-b border-accent/20 bg-foreground/95 text-accent backdrop-blur-md" data-oid="d6f9943682" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="element:div|expression:3878a077ba68">
@@ -12,7 +12,7 @@ export function SiteNav() {
           <SunMark className="size-9" />
           <span className="type-heading" data-oid="631dbe3207">sol.</span>
         </a>
-        <p className="type-caption hidden uppercase lg:block" data-oid="e268c73232">Independent mind. Bright ideas.</p>
+        <p className="type-caption hidden uppercase lg:block" data-oid="e268c73232" style={{ fontStyle: "italic" }}>{"\"And he saw that it was good\""}</p>
         <nav aria-label="Main navigation" className="hidden items-center gap-ds-xl md:flex" data-oid="5b72d8982f">
           <a href="#video" className="type-label uppercase underline-offset-4 hover:underline" data-oid="672b6b72f0">Video</a>
           <a href="#motion" className="type-label uppercase underline-offset-4 hover:underline" data-oid="4d938bd143">Motion</a>
@@ -23,14 +23,14 @@ export function SiteNav() {
           {menuOpen ? <X className="size-5" data-oid="36057bb307" /> : <Menu className="size-5" data-oid="fa1a21294e" />}
         </button>
       </div>
-      {menuOpen && (
-        <nav id="mobile-navigation" aria-label="Mobile navigation" className="flex flex-col gap-ds-lg border-t border-accent/20 px-ds-lg py-ds-lg md:hidden" data-oid="8921a09d9c">
+      {menuOpen &&
+      <nav id="mobile-navigation" aria-label="Mobile navigation" className="flex flex-col gap-ds-lg border-t border-accent/20 px-ds-lg py-ds-lg md:hidden" data-oid="8921a09d9c">
           <a onClick={() => setMenuOpen(false)} href="#video" className="type-label uppercase" data-oid="82b0e6a26d">01 / Video editing</a>
           <a onClick={() => setMenuOpen(false)} href="#motion" className="type-label uppercase" data-oid="27b516154e">02 / Motion design</a>
           <a onClick={() => setMenuOpen(false)} href="#graphic" className="type-label uppercase" data-oid="c3be4399ba">03 / Graphic design</a>
           <a onClick={() => setMenuOpen(false)} href="#contact" className="type-label uppercase" data-oid="6212dae118">Let's talk ↗</a>
         </nav>
-      )}
-    </header>
-  )
+      }
+    </header>);
+
 }
