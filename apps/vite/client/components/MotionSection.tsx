@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, MoveUpRight } from "lucide-react";
-import { SunMark } from "./SunMark";
+import { MotionMedia } from "./MotionMedia";
 import { useProject } from "./ProjectContext";
 import { useProjectCarousel } from "./useProjectCarousel";
 
@@ -29,17 +29,18 @@ export function MotionSection() {
         </div>
         <div id="motion-projects" ref={carousel.trackRef} onScroll={carousel.onScroll} onKeyDown={carousel.onKeyDown} tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Motion design projects. Scroll horizontally or use the left and right arrow keys." className="sol-project-carousel mt-ds-lg flex snap-x snap-mandatory items-start gap-ds-lg overflow-x-auto overscroll-x-contain py-ds-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground" data-oid="1a471931ec">
           <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="b1d2a0e50e">
-            <button type="button" aria-label="View A Brighter Side project" onClick={() => openProject({ title: "A Brighter Side", discipline: "Motion design", format: "Brand motion / Loop system", description: "A sunny motion identity for Sol. A modular sun mark stretches, turns and reassembles into a family of playful transitions and brand moments." })} className="group relative flex aspect-square w-full cursor-pointer items-center justify-center overflow-hidden rounded-[calc(var(--radius-xl)*4)] bg-foreground p-ds-xl text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground" data-oid="52f84f2a99">
-              <span className="type-caption absolute left-ds-lg top-ds-lg uppercase" data-oid="d7cf0606d1">Sol / Brand in motion</span>
-              <span className="pointer-events-none absolute inset-ds-2xl rounded-full border border-accent/20" data-oid="06745f59a6" />
-              <SunMark className="pointer-events-none w-2/3 -rotate-12 transition-transform duration-500 group-hover:rotate-0" />
-              <span className="type-caption absolute bottom-ds-lg left-ds-lg uppercase" data-oid="aa8b73d9bc">Stay on the bright side.</span>
-              <span className="absolute bottom-ds-lg right-ds-lg flex size-10 items-center justify-center rounded-full border border-accent/30" data-oid="1c0223b103"><ArrowUpRight className="size-5" data-oid="136f76c539" /></span>
-            </button>
+            <MotionMedia
+              kind="drive"
+              src="https://drive.google.com/file/d/1cUuOQAD8ug7cvq53okz3mMiiznHfyWG8/preview"
+              title="Motion Study 01 — click-to-play Google Drive video preview"
+              describedBy="motion-01-fallback"
+              aspectRatio={16 / 9}
+            />
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="0ca8ff61df">
-              <div data-oid="bdbf614dab"><h3 className="type-heading" data-oid="d51bada6de">A Brighter Side</h3><p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="7ab01d32ca">Brand motion · Concept</p></div>
+              <div data-oid="bdbf614dab"><h3 className="type-heading" data-oid="d51bada6de">Motion Study 01</h3><p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="7ab01d32ca">Google Drive · Click to play</p></div>
               <span className="type-caption pt-ds-sm" data-oid="35581d482f">M—01</span>
             </div>
+            <a id="motion-01-fallback" href="https://drive.google.com/file/d/1cUuOQAD8ug7cvq53okz3mMiiznHfyWG8/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="Open Motion Study 01 in Google Drive (new tab)" className="type-caption mt-ds-md inline-flex items-center gap-ds-sm rounded-full border border-foreground/30 px-ds-md py-ds-sm text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground" data-oid="624602b09c">Open in Drive<ArrowUpRight className="size-4" aria-hidden="true" data-oid="ee9b3bbd53" /></a>
           </article>
 
           <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="e7576b6eec">
