@@ -21,12 +21,22 @@ export function VerticalReelsCarousel() {
         </div>
       </div>
 
-      <div id="vertical-reels" ref={carousel.trackRef} onScroll={carousel.onScroll} onKeyDown={carousel.onKeyDown} tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Six vertical reel placeholders. Scroll horizontally or use the left and right arrow keys." className="sol-project-carousel mt-ds-lg flex snap-x snap-mandatory items-start gap-ds-lg overflow-x-auto overscroll-x-contain py-ds-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="72dde091cf">
-        <article className="relative flex aspect-[9/16] min-w-0 shrink-0 basis-[72%] snap-start flex-col items-center justify-center overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-accent/30 bg-accent/5 p-ds-lg sm:basis-[40%] lg:basis-[23%]" data-oid="b8afe9beba">
-          <span className="type-caption absolute left-ds-lg top-ds-lg uppercase text-accent/65" data-oid="ce48dba799">9:16</span>
-          <Film className="size-8 text-accent/40" aria-hidden="true" data-oid="d7b079322f" />
-          <h4 className="type-heading mt-ds-md text-accent" data-oid="de525ea377">Reel 01</h4>
-          <p className="type-caption absolute bottom-ds-xl uppercase text-accent/65" data-oid="a893fcf503">Video placeholder</p>
+      <div id="vertical-reels" ref={carousel.trackRef} onScroll={carousel.onScroll} onKeyDown={carousel.onKeyDown} tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Six vertical reels. Scroll horizontally or use the left and right arrow keys." className="sol-project-carousel mt-ds-lg flex snap-x snap-mandatory items-start gap-ds-lg overflow-x-auto overscroll-x-contain py-ds-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="72dde091cf">
+        <article className="min-w-0 shrink-0 basis-[72%] snap-start sm:basis-[40%] lg:basis-[23%]" data-oid="b8afe9beba">
+          <div className="aspect-[9/16] overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-accent/30 bg-accent/5" data-oid="ce48dba799">
+            <iframe
+              src="https://drive.google.com/file/d/1sQ3moJN8J14cz1f8xh9vmCuovrxKLQq9/preview"
+              title="Reel 01 — vertical video preview"
+              loading="lazy"
+              allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+              allowFullScreen
+              className="block h-full w-full border-0" data-oid="bf41457bae"
+            />
+          </div>
+          <div className="mt-ds-md flex flex-wrap items-center justify-between gap-ds-sm" data-oid="cf6150bc1f">
+            <h4 className="type-label text-accent" data-oid="de525ea377">Reel 01</h4>
+            <a href="https://drive.google.com/file/d/1sQ3moJN8J14cz1f8xh9vmCuovrxKLQq9/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="Open Reel 01 in Google Drive (new tab)" className="type-caption text-accent underline underline-offset-4 hover:text-accent/75" data-oid="a1bff2d65b">Open in Drive</a>
+          </div>
         </article>
         <article className="relative flex aspect-[9/16] min-w-0 shrink-0 basis-[72%] snap-start flex-col items-center justify-center overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-accent/30 bg-accent/5 p-ds-lg sm:basis-[40%] lg:basis-[23%]" data-oid="9ea4a39c7b">
           <span className="type-caption absolute left-ds-lg top-ds-lg uppercase text-accent/65" data-oid="037ec8f119">9:16</span>
