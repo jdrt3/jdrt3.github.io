@@ -32,8 +32,7 @@ export function VideoSection() {
             <div className="aspect-[16/10] w-full overflow-hidden rounded-[calc(var(--radius-xl)*4)] bg-accent" data-oid="311f71d547">
               <iframe
                 src="https://drive.google.com/file/d/1e4wBIolycVUZiJWxzBwB796-RpQBVDSK/preview"
-                title="Video 01 — click-to-play Google Drive video preview"
-                aria-describedby="main-video-01-fallback"
+                title="Video 01 — click to play"
                 loading="lazy"
                 allow="fullscreen; encrypted-media; picture-in-picture"
                 allowFullScreen
@@ -41,28 +40,25 @@ export function VideoSection() {
               
             </div>
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="0692d19728">
-              <div data-oid="9ac12aa833"><h3 className="type-heading" data-oid="d121e743f6">{"\"Eyes Open\" Music Video"}</h3><p className="type-caption mt-ds-sm uppercase text-accent/65" data-oid="b566a366e3">Google Drive · Click to play</p></div>
+              <div data-oid="9ac12aa833"><h3 className="type-heading" data-oid="d121e743f6">{"\"Eyes Open\" Music Video"}</h3><p className="type-caption mt-ds-sm uppercase text-accent/65" data-oid="b566a366e3">Click to play</p></div>
               <span className="type-caption pt-ds-sm" data-oid="27ddb46f4a">V—01</span>
             </div>
-            <a id="main-video-01-fallback" href="https://drive.google.com/file/d/1e4wBIolycVUZiJWxzBwB796-RpQBVDSK/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="Open Video 01 in Google Drive (new tab)" className="type-caption mt-ds-md inline-flex items-center gap-ds-sm rounded-full border border-accent/25 px-ds-md py-ds-sm text-accent transition-colors hover:border-accent hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="bcc8991a25">Open in Drive<ArrowUpRight className="size-4" aria-hidden="true" data-oid="c7a18091c4" /></a>
           </article>
 
           <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="622eab2c0d">
             <div className="aspect-[16/10] w-full overflow-hidden rounded-[calc(var(--radius-xl)*4)] bg-accent" data-oid="df703b7350">
               <iframe
                 src="https://drive.google.com/file/d/1z-tqoaxA8rPoPuf4YlDF7f5ICmmjhAZQ/preview"
-                title="Video 02 — click-to-play Google Drive video preview"
-                aria-describedby="main-video-02-fallback"
+                title="Video 02 — click to play"
                 loading="lazy"
                 allow="fullscreen; encrypted-media; picture-in-picture"
                 allowFullScreen
                 className="block h-full w-full border-0" data-oid="bc2ff6706d" />
             </div>
             <div className="mt-ds-lg flex items-start justify-between gap-ds-sm" data-oid="bbdb26d599">
-              <div data-oid="1386bd26de"><h3 className="type-heading" data-oid="238f0dce70">{"LIVE SESSION PODCAST EP. 1"}</h3><p className="type-caption mt-ds-sm uppercase text-accent/65" data-oid="8195bac8eb">Google Drive · Click to play</p></div>
+              <div data-oid="1386bd26de"><h3 className="type-heading" data-oid="238f0dce70">{"LIVE SESSION PODCAST EP. 1"}</h3><p className="type-caption mt-ds-sm uppercase text-accent/65" data-oid="8195bac8eb">Click to play</p></div>
               <span className="type-caption shrink-0 pt-ds-sm" data-oid="51448ef793">V—02</span>
             </div>
-            <a id="main-video-02-fallback" href="https://drive.google.com/file/d/1z-tqoaxA8rPoPuf4YlDF7f5ICmmjhAZQ/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="Open Video 02 in Google Drive (new tab)" className="type-caption mt-ds-md inline-flex items-center gap-ds-sm rounded-full border border-accent/25 px-ds-md py-ds-sm text-accent transition-colors hover:border-accent hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="44cbefc602">Open in Drive<ArrowUpRight className="size-4" aria-hidden="true" data-oid="3cc1ca3250" /></a>
           </article>
 
           <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="bfe49a584c">

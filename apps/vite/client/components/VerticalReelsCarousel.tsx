@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, Film, MousePointer2 } from "lucide-react"
+import { ArrowLeft, ArrowRight, Film, MousePointer2 } from "lucide-react"
 import { useProjectCarousel } from "./useProjectCarousel"
 
 export function VerticalReelsCarousel() {
@@ -35,13 +35,12 @@ export function VerticalReelsCarousel() {
           <div className="overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-accent/20 bg-accent/5 p-ds-sm shadow-lg shadow-accent/5" data-oid="f101e2b304">
             <div className="flex items-center justify-between gap-ds-sm px-ds-md pb-ds-sm pt-ds-xs" data-oid="235c5974f8">
               <span className="type-caption text-accent" data-oid="3aba75abc7">R / 01</span>
-              <span className="type-caption uppercase text-accent/65" data-oid="a951452758">Google Drive · 9:16</span>
+              <span className="type-caption uppercase text-accent/65" data-oid="a951452758">Vertical film · 9:16</span>
             </div>
             <div className="aspect-[9/16] overflow-hidden rounded-[calc(var(--radius-xl)*3)] bg-accent/10" data-oid="df23c6e494">
               <iframe
                 src="https://drive.google.com/file/d/1sQ3moJN8J14cz1f8xh9vmCuovrxKLQq9/preview"
-                title="Reel 01 — click-to-play Google Drive video preview"
-                aria-describedby="reel-01-fallback"
+                title="Reel 01 — click to play"
                 loading="lazy"
                 allow="fullscreen; encrypted-media; picture-in-picture"
                 allowFullScreen
@@ -52,7 +51,6 @@ export function VerticalReelsCarousel() {
           <div className="px-ds-sm pt-ds-lg" data-oid="118f03a3fe">
             <p className="type-caption mb-ds-sm uppercase text-accent/60" data-oid="7c6e3524e8">Vertical edit / 01</p>
             <h4 id="reel-01-title" className="type-heading text-accent" data-oid="8148048ded">Reel 01</h4>
-            <a id="reel-01-fallback" href="https://drive.google.com/file/d/1sQ3moJN8J14cz1f8xh9vmCuovrxKLQq9/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="Open Reel 01 in Google Drive (new tab)" className="type-caption mt-ds-md inline-flex items-center gap-ds-sm rounded-full border border-accent/25 px-ds-md py-ds-sm text-accent transition-colors hover:border-accent hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="2efcafe8ff">Open in Drive<ArrowUpRight className="size-4" aria-hidden="true" data-oid="8d737b5b06" /></a>
           </div>
         </article>
 
@@ -60,13 +58,12 @@ export function VerticalReelsCarousel() {
           <div className="overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-accent/20 bg-accent/5 p-ds-sm shadow-lg shadow-accent/5" data-oid="098ef019c8">
             <div className="flex items-center justify-between gap-ds-sm px-ds-md pb-ds-sm pt-ds-xs" data-oid="809e265a40">
               <span className="type-caption text-accent" data-oid="35430f49aa">R / 02</span>
-              <span className="type-caption uppercase text-accent/65" data-oid="ddab22e4bf">Google Drive · 9:16</span>
+              <span className="type-caption uppercase text-accent/65" data-oid="ddab22e4bf">Vertical film · 9:16</span>
             </div>
             <div className="aspect-[9/16] overflow-hidden rounded-[calc(var(--radius-xl)*3)] bg-accent/10" data-oid="670d562981">
               <iframe
                 src="https://drive.google.com/file/d/1BMawbAQWUw4RVPun2lDQ8iuHEHbZB_t9/preview"
-                title="Reel 02 — click-to-play Google Drive video preview"
-                aria-describedby="reel-02-fallback"
+                title="Reel 02 — click to play"
                 loading="lazy"
                 allow="fullscreen; encrypted-media; picture-in-picture"
                 allowFullScreen
@@ -77,7 +74,6 @@ export function VerticalReelsCarousel() {
           <div className="px-ds-sm pt-ds-lg" data-oid="68a72bf713">
             <p className="type-caption mb-ds-sm uppercase text-accent/60" data-oid="ad7b78e3bc">Vertical edit / 02</p>
             <h4 id="reel-02-title" className="type-heading text-accent" data-oid="c37f2d1028">Reel 02</h4>
-            <a id="reel-02-fallback" href="https://drive.google.com/file/d/1BMawbAQWUw4RVPun2lDQ8iuHEHbZB_t9/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="Open Reel 02 in Google Drive (new tab)" className="type-caption mt-ds-md inline-flex items-center gap-ds-sm rounded-full border border-accent/25 px-ds-md py-ds-sm text-accent transition-colors hover:border-accent hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="0298b916df">Open in Drive<ArrowUpRight className="size-4" aria-hidden="true" data-oid="4574e0b89a" /></a>
           </div>
         </article>
 
@@ -85,13 +81,12 @@ export function VerticalReelsCarousel() {
           <div className="overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-accent/20 bg-accent/5 p-ds-sm shadow-lg shadow-accent/5" data-oid="921cf351a2">
             <div className="flex items-center justify-between gap-ds-sm px-ds-md pb-ds-sm pt-ds-xs" data-oid="dc1a3a30f5">
               <span className="type-caption text-accent" data-oid="2428be3be5">R / 03</span>
-              <span className="type-caption uppercase text-accent/65" data-oid="6c72b0b85d">Google Drive · 9:16</span>
+              <span className="type-caption uppercase text-accent/65" data-oid="6c72b0b85d">Vertical film · 9:16</span>
             </div>
             <div className="aspect-[9/16] overflow-hidden rounded-[calc(var(--radius-xl)*3)] bg-accent/10" data-oid="2f9333e040">
               <iframe
                 src="https://drive.google.com/file/d/1il8THsjP64vAWH03gktLsV0jHKunX9I9/preview"
-                title="Reel 03 — click-to-play Google Drive video preview"
-                aria-describedby="reel-03-fallback"
+                title="Reel 03 — click to play"
                 loading="lazy"
                 allow="fullscreen; encrypted-media; picture-in-picture"
                 allowFullScreen
@@ -102,7 +97,6 @@ export function VerticalReelsCarousel() {
           <div className="px-ds-sm pt-ds-lg" data-oid="1b75be76ce">
             <p className="type-caption mb-ds-sm uppercase text-accent/60" data-oid="c9e17a15cd">Vertical edit / 03</p>
             <h4 id="reel-03-title" className="type-heading text-accent" data-oid="22a498428c">Reel 03</h4>
-            <a id="reel-03-fallback" href="https://drive.google.com/file/d/1il8THsjP64vAWH03gktLsV0jHKunX9I9/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="Open Reel 03 in Google Drive (new tab)" className="type-caption mt-ds-md inline-flex items-center gap-ds-sm rounded-full border border-accent/25 px-ds-md py-ds-sm text-accent transition-colors hover:border-accent hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="bec7c0c793">Open in Drive<ArrowUpRight className="size-4" aria-hidden="true" data-oid="8882cc088a" /></a>
           </div>
         </article>
 
@@ -110,13 +104,12 @@ export function VerticalReelsCarousel() {
           <div className="overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-accent/20 bg-accent/5 p-ds-sm shadow-lg shadow-accent/5" data-oid="6d2bba3c9c">
             <div className="flex items-center justify-between gap-ds-sm px-ds-md pb-ds-sm pt-ds-xs" data-oid="6bcde5a4c7">
               <span className="type-caption text-accent" data-oid="407ffdd36e">R / 04</span>
-              <span className="type-caption uppercase text-accent/65" data-oid="f6cef23ed4">Google Drive · 9:16</span>
+              <span className="type-caption uppercase text-accent/65" data-oid="f6cef23ed4">Vertical film · 9:16</span>
             </div>
             <div className="aspect-[9/16] overflow-hidden rounded-[calc(var(--radius-xl)*3)] bg-accent/10" data-oid="d42a8ba2a8">
               <iframe
                 src="https://drive.google.com/file/d/1eDAWGDgFBvgJJlwKuKZJznpvdnWWRhSM/preview"
-                title="Reel 04 — click-to-play Google Drive video preview"
-                aria-describedby="reel-04-fallback"
+                title="Reel 04 — click to play"
                 loading="lazy"
                 allow="fullscreen; encrypted-media; picture-in-picture"
                 allowFullScreen
@@ -127,7 +120,6 @@ export function VerticalReelsCarousel() {
           <div className="px-ds-sm pt-ds-lg" data-oid="b6c5d6feaf">
             <p className="type-caption mb-ds-sm uppercase text-accent/60" data-oid="0c0f884420">Vertical edit / 04</p>
             <h4 id="reel-04-title" className="type-heading text-accent" data-oid="a537582e71">Reel 04</h4>
-            <a id="reel-04-fallback" href="https://drive.google.com/file/d/1eDAWGDgFBvgJJlwKuKZJznpvdnWWRhSM/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="Open Reel 04 in Google Drive (new tab)" className="type-caption mt-ds-md inline-flex items-center gap-ds-sm rounded-full border border-accent/25 px-ds-md py-ds-sm text-accent transition-colors hover:border-accent hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="111c5ffd03">Open in Drive<ArrowUpRight className="size-4" aria-hidden="true" data-oid="ab2e10bd4b" /></a>
           </div>
         </article>
 
@@ -173,7 +165,7 @@ export function VerticalReelsCarousel() {
       </div>
 
       <div className="mt-ds-md flex flex-wrap items-start justify-between gap-ds-sm border-t border-accent/20 pt-ds-md" data-oid="206d147130">
-        <p id="reels-playback-note" className="type-caption max-w-xl text-accent/65" data-oid="eedcb4f71c">Videos play on click with Google Drive’s own preview and playback controls. If a preview doesn’t load, use its Open in Drive link.</p>
+        <p id="reels-playback-note" className="type-caption max-w-xl text-accent/65" data-oid="eedcb4f71c">Click a preview to play. Use the player controls to adjust sound, seek, or watch fullscreen.</p>
         <p className="type-caption uppercase text-accent/60" data-oid="5ea4ab156d">Swipe, scroll, or use the arrows</p>
       </div>
     </section>
