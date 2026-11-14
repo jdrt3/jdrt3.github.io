@@ -9,8 +9,17 @@ export function useProjectCarousel() {
   const updateControls = useCallback(() => {
     const track = trackRef.current
     if (!track) return
-    setCanGoBack(track.scrollLeft > 2)
-    setCanGoForward(track.scrollLeft < track.scrollWidth - track.clientWidth - 2)
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth)
+    const left = Math.max(0, Math.min(maxScroll, track.scrollLeft))
+    const remaining = maxScroll - left
+
+    // Runtime geometry drives the viewport mask, so the fade grows naturally
+    // as a card leaves an edge and disappears as the end card comes into view.
+    // Masking reveals the actual section background, including its animation.
+    track.style.setProperty("--carousel-scroll-left", `${left}px`)
+    track.style.setProperty("--carousel-scroll-right", `${remaining}px`)
+    setCanGoBack(left > 2)
+    setCanGoForward(remaining > 2)
   }, [])
 
   useEffect(() => {

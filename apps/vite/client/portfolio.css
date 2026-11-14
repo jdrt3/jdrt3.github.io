@@ -2,6 +2,22 @@
   scrollbar-width: none;
   scroll-snap-type: none;
   scroll-behavior: auto;
+  --carousel-fade-width: min(var(--ds-space-2xl), 8%);
+  --carousel-edge-mask: linear-gradient(
+    to right,
+    transparent 0%,
+    currentColor min(var(--carousel-scroll-left, 0px), var(--carousel-fade-width)),
+    currentColor calc(100% - min(var(--carousel-scroll-right, 0px), var(--carousel-fade-width))),
+    transparent 100%
+  );
+  /* Alpha-only masking blends into any section, without a blocking overlay. */
+  -webkit-mask-image: var(--carousel-edge-mask);
+  mask-image: var(--carousel-edge-mask);
+  mask-mode: alpha;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 
 .sol-portfolio .sol-project-carousel::-webkit-scrollbar {
