@@ -1,9 +1,9 @@
-import { ArrowUp, ArrowUpRight } from "lucide-react"
-import { SunMark } from "./SunMark"
+import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { SunMark } from "./SunMark";
 
 export function ContactFooter() {
   return (
-    <footer id="contact" className="relative scroll-mt-ds-2xl overflow-hidden bg-accent text-foreground" data-oid="f8b11e3630" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
+    <footer id="contact" className="relative scroll-mt-ds-2xl overflow-hidden bg-accent text-foreground" data-oid="f8b11e3630" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" style={{ backgroundColor: "#0030f7" }}>
       <div className="pointer-events-none absolute -bottom-1/2 -left-1/4 aspect-square w-3/4 rounded-full border border-foreground/10" data-oid="a045cc8223" />
       <div className="relative mx-auto max-w-[1920px] px-ds-lg pb-ds-lg pt-ds-2xl md:px-ds-2xl lg:pt-ds-3xl" data-oid="e6875370c1">
         <div className="flex flex-wrap items-center justify-between gap-ds-lg border-t border-foreground/40 pt-ds-md" data-oid="cd504cfb1c">
@@ -25,6 +25,6 @@ export function ContactFooter() {
           <a href="#top" className="type-label flex items-center gap-ds-md uppercase hover:underline" data-oid="524ec1da8e">Back to top <ArrowUp className="size-4" data-oid="7f9c6ae218" /></a>
         </div>
       </div>
-    </footer>
-  )
+    </footer>);
+
 }
