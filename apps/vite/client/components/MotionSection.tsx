@@ -34,10 +34,10 @@ export function MotionSection() {
             <MotionMedia
               kind="video"
               src={assetPath("mercury-assets/urn_aaid_sc_AP_6c304dd7-e3c1-4fed-a162-7b34072f687d-170826_crustieboy_motiongraphic1.mp4")}
-              title="Motion Study 01"
-            />
+              title="Motion Study 01" />
+            
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="0ca8ff61df">
-              <div data-oid="bdbf614dab"><h3 className="type-heading" data-oid="d51bada6de">Motion Study 01</h3><p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="7ab01d32ca">Looping · Starts muted</p></div>
+              <div data-oid="bdbf614dab"><h3 className="type-heading" data-oid="d51bada6de">{"Crustie Boy \"Make it Fizzy\""}</h3><p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="7ab01d32ca">Looping · Starts muted</p></div>
               <span className="type-caption pt-ds-sm" data-oid="35581d482f">M—01</span>
             </div>
           </article>
@@ -46,10 +46,10 @@ export function MotionSection() {
             <MotionMedia
               kind="video"
               src={assetPath("mercury-assets/urn_aaid_sc_AP_b2e92d74-5936-4c21-8c53-7a859fb83eb4-burnningconcept_dofanndraft4.mp4")}
-              title="Motion Study 02"
-            />
+              title="Motion Study 02" />
+            
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="655b671974">
-              <div data-oid="11776f4a94"><h3 className="type-heading" data-oid="513cb037f7">Motion Study 02</h3><p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="c8a54a97ce">Looping · Starts muted</p></div>
+              <div data-oid="11776f4a94"><h3 className="type-heading" data-oid="513cb037f7">{"Dofann Cheese Motion Logo"}</h3><p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="c8a54a97ce">Looping · Starts muted</p></div>
               <span className="type-caption pt-ds-sm" data-oid="e14cda5d4d">M—02</span>
             </div>
           </article>
@@ -65,12 +65,12 @@ export function MotionSection() {
                 controls
                 playsInline
                 preload="auto"
-                className="block h-auto w-full" data-oid="59c4e974b9"
-              />
+                className="block h-auto w-full" data-oid="59c4e974b9" />
+              
             </div>
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="19882bde63">
               <div data-oid="0373d2e33f">
-                <h3 className="type-heading" data-oid="e8d2a79a01">CrustieBoy Halloween</h3>
+                <h3 className="type-heading" data-oid="e8d2a79a01">{"Bad Boy Pepperoni Promo"}</h3>
                 <p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="8770d69488">Looping · Starts muted</p>
               </div>
               <span className="type-caption pt-ds-sm" data-oid="8dead49c4a">M—03</span>
