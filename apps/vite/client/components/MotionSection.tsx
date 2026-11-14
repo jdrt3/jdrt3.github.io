@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, MoveUpRight } from "lucide-react";
+import { assetPath } from "../lib/assetPath";
 import { MotionMedia } from "./MotionMedia";
 import { useProject } from "./ProjectContext";
 import { useProjectCarousel } from "./useProjectCarousel";
@@ -28,29 +29,27 @@ export function MotionSection() {
           </div>
         </div>
         <div id="motion-projects" ref={carousel.trackRef} onScroll={carousel.onScroll} onKeyDown={carousel.onKeyDown} tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Motion design projects. Scroll horizontally or use the left and right arrow keys." className="sol-project-carousel mt-ds-lg flex snap-x snap-mandatory items-start gap-ds-lg overflow-x-auto overscroll-x-contain py-ds-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground" data-oid="1a471931ec">
-          {/* Match the square pieces' height while keeping this player at 9:16. */}
+          {/* Native videos use their intrinsic dimensions, without forced frames. */}
           <article className="min-w-0 shrink-0 basis-[48.375%] snap-start md:basis-[25.3125%]" data-oid="b1d2a0e50e">
             <MotionMedia
-              kind="drive"
-              src="https://drive.google.com/file/d/1cUuOQAD8ug7cvq53okz3mMiiznHfyWG8/preview"
-              title="Motion Study 01 — click to play"
-              aspectRatio={9 / 16}
+              kind="video"
+              src={assetPath("mercury-assets/urn_aaid_sc_AP_6c304dd7-e3c1-4fed-a162-7b34072f687d-170826_crustieboy_motiongraphic1.mp4")}
+              title="Motion Study 01"
             />
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="0ca8ff61df">
-              <div data-oid="bdbf614dab"><h3 className="type-heading" data-oid="d51bada6de">Motion Study 01</h3><p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="7ab01d32ca">Click to play</p></div>
+              <div data-oid="bdbf614dab"><h3 className="type-heading" data-oid="d51bada6de">Motion Study 01</h3><p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="7ab01d32ca">Looping · Starts muted</p></div>
               <span className="type-caption pt-ds-sm" data-oid="35581d482f">M—01</span>
             </div>
           </article>
 
           <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="e7576b6eec">
             <MotionMedia
-              kind="drive"
-              src="https://drive.google.com/file/d/1LoQFlNtDYdjVEOEstq_v0fiwukDqjWKt/preview"
-              title="Motion Study 02 — click to play"
-              aspectRatio={1}
+              kind="video"
+              src={assetPath("mercury-assets/urn_aaid_sc_AP_b2e92d74-5936-4c21-8c53-7a859fb83eb4-burnningconcept_dofanndraft4.mp4")}
+              title="Motion Study 02"
             />
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="655b671974">
-              <div data-oid="11776f4a94"><h3 className="type-heading" data-oid="513cb037f7">Motion Study 02</h3><p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="c8a54a97ce">Click to play</p></div>
+              <div data-oid="11776f4a94"><h3 className="type-heading" data-oid="513cb037f7">Motion Study 02</h3><p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="c8a54a97ce">Looping · Starts muted</p></div>
               <span className="type-caption pt-ds-sm" data-oid="e14cda5d4d">M—02</span>
             </div>
           </article>

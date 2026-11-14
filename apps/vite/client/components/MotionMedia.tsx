@@ -14,7 +14,7 @@ export function MotionMedia({ kind, src, title, describedBy, aspectRatio }: Moti
   return (
     <div
       className="relative w-full overflow-hidden rounded-[calc(var(--radius-xl)*4)] bg-transparent"
-      style={{ aspectRatio: kind === "drive" ? aspectRatio : undefined }} data-oid="e42e9d8681" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-text-editable="false" data-oid-text-source="expression:3eb7c67bb9fc|expression:c8a4a5d7dc55|expression:e5a07e5c8cf1" data-oid-style-dynamic="aspectRatio"
+      style={{ aspectRatio: kind === "drive" ? aspectRatio : undefined }} data-oid="e42e9d8681" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-text-editable="false" data-oid-text-source="expression:3eb7c67bb9fc|expression:e84f503728a4|expression:e5a07e5c8cf1" data-oid-style-dynamic="aspectRatio"
     >
       {kind === "drive" && (
         <iframe
@@ -32,9 +32,12 @@ export function MotionMedia({ kind, src, title, describedBy, aspectRatio }: Moti
           src={src}
           aria-label={title}
           aria-describedby={describedBy}
+          autoPlay
+          muted
+          loop
           controls
           playsInline
-          preload="metadata"
+          preload="auto"
           className="block h-auto w-full" data-oid="09d1544305"
         />
       )}
