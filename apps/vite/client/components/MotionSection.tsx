@@ -46,7 +46,7 @@ export function MotionSection() {
               kind="drive"
               src="https://drive.google.com/file/d/1LoQFlNtDYdjVEOEstq_v0fiwukDqjWKt/preview"
               title="Motion Study 02 — click to play"
-              aspectRatio={9 / 16}
+              aspectRatio={1}
             />
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="655b671974">
               <div data-oid="11776f4a94"><h3 className="type-heading" data-oid="513cb037f7">Motion Study 02</h3><p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="c8a54a97ce">Click to play</p></div>
