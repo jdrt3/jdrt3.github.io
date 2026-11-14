@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Film } from "lucide-react"
 import { assetPath } from "../lib/assetPath"
 import { useProject } from "./ProjectContext"
 import { useProjectCarousel } from "./useProjectCarousel"
+import { VerticalReelsCarousel } from "./VerticalReelsCarousel"
 
 export function VideoSection() {
   const openProject = useProject()
@@ -64,6 +65,7 @@ export function VideoSection() {
             </div>
           </article>
         </div>
+        <VerticalReelsCarousel />
         <div className="mt-ds-2xl flex flex-wrap items-center justify-between gap-ds-md border-t border-accent/25 pt-ds-lg" data-oid="b0267db6ad">
           <p className="type-caption uppercase text-accent/70" data-oid="6e296765d0">A story is only as good as the way it feels.</p>
           <p className="type-caption uppercase" data-oid="67fffa7928">Premiere Pro / DaVinci Resolve</p>
