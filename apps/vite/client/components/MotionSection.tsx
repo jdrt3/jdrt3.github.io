@@ -54,7 +54,7 @@ export function MotionSection() {
             </div>
           </article>
 
-          <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="3614eae1fc">
+          <article className="min-w-0 shrink-0 basis-[48.375%] snap-start md:basis-[25.3125%]" data-oid="3614eae1fc">
             <div className="relative w-full overflow-hidden rounded-[calc(var(--radius-xl)*4)] bg-transparent" data-oid="3ddd55c6d2">
               <video
                 src={assetPath("mercury-assets/urn_aaid_sc_AP_ec0013bc-61be-4fb6-ae38-f90c4ae995be-291026_CrustieBoy_Halloween_draft3.mp4")}
