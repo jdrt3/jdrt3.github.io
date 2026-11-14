@@ -9,14 +9,14 @@ export function VideoSection() {
   const carousel = useProjectCarousel();
 
   return (
-    <section id="video" className="scroll-mt-ds-2xl bg-foreground py-ds-2xl text-accent lg:py-ds-3xl" data-oid="fb968237ac" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
+    <section id="video" className="scroll-mt-ds-2xl bg-foreground py-ds-2xl text-accent lg:py-ds-3xl" data-oid="fb968237ac" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" style={{ backgroundColor: "#080808" }}>
       <div className="mx-auto max-w-[1920px] px-ds-lg md:px-ds-2xl" data-oid="a4b8b6f072">
         <div className="flex items-center justify-between border-t border-accent/30 pt-ds-md" data-oid="5130c96065">
           <p className="type-label uppercase" data-oid="1294ed013d">01 / The cut</p>
           <Film className="size-5" aria-hidden="true" data-oid="0b27c34e42" />
         </div>
         <div className="mt-ds-xl grid items-end gap-ds-lg lg:grid-cols-12" data-oid="c1a66d7490">
-          <h2 className="type-heading sm:font-display sm:text-display sm:font-extrabold lg:col-span-8" data-oid="72f13c0b29">{"VIDEO EDITING"}</h2>
+          <h2 className="type-heading sm:font-display sm:text-display sm:font-extrabold lg:col-span-8" data-oid="72f13c0b29" style={{ color: "#ffffff" }}>{"VIDEO EDITING"}</h2>
           <p className="type-body max-w-md text-accent/75 lg:col-span-4" data-oid="216314dd05">Finding the feeling between the frames. Films with rhythm, stories with purpose, and cuts that stay with you.</p>
         </div>
 
