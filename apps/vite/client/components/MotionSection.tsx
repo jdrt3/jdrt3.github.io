@@ -44,17 +44,18 @@ export function MotionSection() {
           </article>
 
           <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="e7576b6eec">
-            <button type="button" aria-label="View On and On project" onClick={() => openProject({ title: "On & On", discipline: "Motion design", format: "Kinetic type / Social loops", description: "An exploration of repetition, scale and expressive typography. This kinetic-type concept turns a simple phrase into a seamless visual rhythm for screens of every size." })} className="group relative flex aspect-square w-full cursor-pointer items-center justify-center overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-foreground/40 bg-accent p-ds-lg text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground" data-oid="ec3eb862a6">
-              <span className="pointer-events-none absolute inset-0 grid grid-cols-4 opacity-10" aria-hidden="true" data-oid="96a16a61a1"><span className="border-r border-foreground" data-oid="68bbaa7e04" /><span className="border-r border-foreground" data-oid="439b5f1a92" /><span className="border-r border-foreground" data-oid="ea3c9053dc" /><span data-oid="9e42344559" /></span>
-              <span className="type-caption absolute left-ds-lg top-ds-lg uppercase" data-oid="a6e164addc">A study in repetition</span>
-              <span className="type-heading block -rotate-12 text-center sm:font-display sm:text-display sm:font-extrabold md:font-heading md:text-heading md:font-bold xl:font-display xl:text-display xl:font-extrabold" data-oid="527a0ccc4a">on<br data-oid="c3a793d507" />& on.</span>
-              <span className="type-caption absolute bottom-ds-lg left-ds-lg uppercase" data-oid="3726bd9b78">Type. Timing. Repeat.</span>
-              <span className="absolute bottom-ds-lg right-ds-lg flex size-10 items-center justify-center rounded-full bg-foreground text-accent" data-oid="ae00924fed"><ArrowUpRight className="size-5" data-oid="676dedc07b" /></span>
-            </button>
+            <MotionMedia
+              kind="drive"
+              src="https://drive.google.com/file/d/1LoQFlNtDYdjVEOEstq_v0fiwukDqjWKt/preview"
+              title="Motion Study 02 — click-to-play Google Drive video preview"
+              describedBy="motion-02-fallback"
+              aspectRatio={16 / 9}
+            />
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="655b671974">
-              <div data-oid="11776f4a94"><h3 className="type-heading" data-oid="513cb037f7">On & On</h3><p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="c8a54a97ce">Kinetic typography · Concept</p></div>
+              <div data-oid="11776f4a94"><h3 className="type-heading" data-oid="513cb037f7">Motion Study 02</h3><p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="c8a54a97ce">Google Drive · Click to play</p></div>
               <span className="type-caption pt-ds-sm" data-oid="e14cda5d4d">M—02</span>
             </div>
+            <a id="motion-02-fallback" href="https://drive.google.com/file/d/1LoQFlNtDYdjVEOEstq_v0fiwukDqjWKt/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="Open Motion Study 02 in Google Drive (new tab)" className="type-caption mt-ds-md inline-flex items-center gap-ds-sm rounded-full border border-foreground/30 px-ds-md py-ds-sm text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground" data-oid="3ddd55c6d2">Open in Drive<ArrowUpRight className="size-4" aria-hidden="true" data-oid="bcdcc3a1b3" /></a>
           </article>
 
           <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="0417f5307f">

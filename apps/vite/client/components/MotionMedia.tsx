@@ -24,7 +24,7 @@ export function MotionMedia({ kind, src, title, describedBy, aspectRatio }: Moti
   return (
     <div
       className="relative w-full overflow-hidden rounded-[calc(var(--radius-xl)*4)] bg-background"
-      style={{ aspectRatio: ratio }} data-oid="e42e9d8681" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="expression:3eb7c67bb9fc|expression:ed5acd8c2e2a|expression:a6516d8d32a5" data-oid-style-dynamic="aspectRatio"
+      style={{ aspectRatio: ratio }} data-oid="e42e9d8681" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-text-editable="false" data-oid-text-source="expression:3eb7c67bb9fc|expression:ed5acd8c2e2a|expression:a6516d8d32a5" data-oid-style-dynamic="aspectRatio" data-oid-callsite-editable="true"
     >
       {kind === "drive" && (
         <iframe
@@ -34,7 +34,7 @@ export function MotionMedia({ kind, src, title, describedBy, aspectRatio }: Moti
           loading="lazy"
           allow="fullscreen; encrypted-media; picture-in-picture"
           allowFullScreen
-          className="absolute inset-0 block h-full w-full border-0" data-oid="6e9ac63a6c"
+          className="absolute inset-0 block h-full w-full border-0" data-oid="6e9ac63a6c" data-oid-callsite-deletable="true" data-oid-callsite-editable="true"
         />
       )}
       {kind === "video" && (
@@ -49,7 +49,7 @@ export function MotionMedia({ kind, src, title, describedBy, aspectRatio }: Moti
             const { videoWidth, videoHeight } = event.currentTarget;
             if (videoWidth && videoHeight) setIntrinsicRatio(videoWidth / videoHeight);
           }}
-          className="block h-full w-full object-contain" data-oid="09d1544305"
+          className="block h-full w-full object-contain" data-oid="09d1544305" data-oid-callsite-deletable="true" data-oid-callsite-editable="true"
         />
       )}
       {kind === "image" && (
@@ -63,7 +63,7 @@ export function MotionMedia({ kind, src, title, describedBy, aspectRatio }: Moti
             if (naturalWidth && naturalHeight) setIntrinsicRatio(naturalWidth / naturalHeight);
           }}
           onError={(event) => { event.currentTarget.hidden = true; }}
-          className="block h-full w-full object-contain" data-oid="5944ca21d3"
+          className="block h-full w-full object-contain" data-oid="5944ca21d3" data-oid-callsite-deletable="true" data-oid-callsite-editable="true"
         />
       )}
     </div>
