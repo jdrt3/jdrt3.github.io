@@ -38,34 +38,64 @@ export function VerticalReelsCarousel() {
             <a href="https://drive.google.com/file/d/1sQ3moJN8J14cz1f8xh9vmCuovrxKLQq9/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="Open Reel 01 in Google Drive (new tab)" className="type-caption text-accent underline underline-offset-4 hover:text-accent/75" data-oid="a1bff2d65b">Open in Drive</a>
           </div>
         </article>
-        <article className="relative flex aspect-[9/16] min-w-0 shrink-0 basis-[72%] snap-start flex-col items-center justify-center overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-accent/30 bg-accent/5 p-ds-lg sm:basis-[40%] lg:basis-[23%]" data-oid="9ea4a39c7b">
-          <span className="type-caption absolute left-ds-lg top-ds-lg uppercase text-accent/65" data-oid="037ec8f119">9:16</span>
-          <Film className="size-8 text-accent/40" aria-hidden="true" data-oid="b131182425" />
-          <h4 className="type-heading mt-ds-md text-accent" data-oid="6403cf2cbb">Reel 02</h4>
-          <p className="type-caption absolute bottom-ds-xl uppercase text-accent/65" data-oid="f101e2b304">Video placeholder</p>
+        <article className="min-w-0 shrink-0 basis-[72%] snap-start sm:basis-[40%] lg:basis-[23%]" data-oid="9ea4a39c7b">
+          <div className="aspect-[9/16] overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-accent/30 bg-accent/5" data-oid="0c65739a08">
+            <iframe
+              src="https://drive.google.com/file/d/1BMawbAQWUw4RVPun2lDQ8iuHEHbZB_t9/preview"
+              title="Reel 02 — vertical video preview"
+              loading="lazy"
+              allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+              allowFullScreen
+              className="block h-full w-full border-0" data-oid="02a1a26047"
+            />
+          </div>
+          <div className="mt-ds-md flex flex-wrap items-center justify-between gap-ds-sm" data-oid="118f03a3fe">
+            <h4 className="type-label text-accent" data-oid="6403cf2cbb">Reel 02</h4>
+            <a href="https://drive.google.com/file/d/1BMawbAQWUw4RVPun2lDQ8iuHEHbZB_t9/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="Open Reel 02 in Google Drive (new tab)" className="type-caption text-accent underline underline-offset-4 hover:text-accent/75" data-oid="8148048ded">Open in Drive</a>
+          </div>
         </article>
-        <article className="relative flex aspect-[9/16] min-w-0 shrink-0 basis-[72%] snap-start flex-col items-center justify-center overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-accent/30 bg-accent/5 p-ds-lg sm:basis-[40%] lg:basis-[23%]" data-oid="14046331f7">
-          <span className="type-caption absolute left-ds-lg top-ds-lg uppercase text-accent/65" data-oid="e0ff3e5a14">9:16</span>
-          <Film className="size-8 text-accent/40" aria-hidden="true" data-oid="91ca180b81" />
-          <h4 className="type-heading mt-ds-md text-accent" data-oid="c2ece635b3">Reel 03</h4>
-          <p className="type-caption absolute bottom-ds-xl uppercase text-accent/65" data-oid="e2ee65091d">Video placeholder</p>
+        <article className="min-w-0 shrink-0 basis-[72%] snap-start sm:basis-[40%] lg:basis-[23%]" data-oid="14046331f7">
+          <div className="aspect-[9/16] overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-accent/30 bg-accent/5" data-oid="df6e00c17b">
+            <iframe
+              src="https://drive.google.com/file/d/1il8THsjP64vAWH03gktLsV0jHKunX9I9/preview"
+              title="Reel 03 — vertical video preview"
+              loading="lazy"
+              allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+              allowFullScreen
+              className="block h-full w-full border-0" data-oid="ed206c2dea"
+            />
+          </div>
+          <div className="mt-ds-md flex flex-wrap items-center justify-between gap-ds-sm" data-oid="480eae4788">
+            <h4 className="type-label text-accent" data-oid="c2ece635b3">Reel 03</h4>
+            <a href="https://drive.google.com/file/d/1il8THsjP64vAWH03gktLsV0jHKunX9I9/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="Open Reel 03 in Google Drive (new tab)" className="type-caption text-accent underline underline-offset-4 hover:text-accent/75" data-oid="b4711bef45">Open in Drive</a>
+          </div>
         </article>
-        <article className="relative flex aspect-[9/16] min-w-0 shrink-0 basis-[72%] snap-start flex-col items-center justify-center overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-accent/30 bg-accent/5 p-ds-lg sm:basis-[40%] lg:basis-[23%]" data-oid="9c7757118e">
-          <span className="type-caption absolute left-ds-lg top-ds-lg uppercase text-accent/65" data-oid="87369d6810">9:16</span>
-          <Film className="size-8 text-accent/40" aria-hidden="true" data-oid="ea4c04f3e7" />
-          <h4 className="type-heading mt-ds-md text-accent" data-oid="ef5d790740">Reel 04</h4>
-          <p className="type-caption absolute bottom-ds-xl uppercase text-accent/65" data-oid="787b08c2a1">Video placeholder</p>
+        <article className="min-w-0 shrink-0 basis-[72%] snap-start sm:basis-[40%] lg:basis-[23%]" data-oid="9c7757118e">
+          <div className="aspect-[9/16] overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-accent/30 bg-accent/5" data-oid="79092420fd">
+            <iframe
+              src="https://drive.google.com/file/d/1eDAWGDgFBvgJJlwKuKZJznpvdnWWRhSM/preview"
+              title="Reel 04 — vertical video preview"
+              loading="lazy"
+              allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+              allowFullScreen
+              className="block h-full w-full border-0" data-oid="700b254ba3"
+            />
+          </div>
+          <div className="mt-ds-md flex flex-wrap items-center justify-between gap-ds-sm" data-oid="2af9ad53e7">
+            <h4 className="type-label text-accent" data-oid="ef5d790740">Reel 04</h4>
+            <a href="https://drive.google.com/file/d/1eDAWGDgFBvgJJlwKuKZJznpvdnWWRhSM/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="Open Reel 04 in Google Drive (new tab)" className="type-caption text-accent underline underline-offset-4 hover:text-accent/75" data-oid="dc1a3a30f5">Open in Drive</a>
+          </div>
         </article>
         <article className="relative flex aspect-[9/16] min-w-0 shrink-0 basis-[72%] snap-start flex-col items-center justify-center overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-accent/30 bg-accent/5 p-ds-lg sm:basis-[40%] lg:basis-[23%]" data-oid="4faf6ba11a">
           <span className="type-caption absolute left-ds-lg top-ds-lg uppercase text-accent/65" data-oid="5a31b5cd64">9:16</span>
           <Film className="size-8 text-accent/40" aria-hidden="true" data-oid="eaa58c4944" />
-          <h4 className="type-heading mt-ds-md text-accent" data-oid="118f03a3fe">Reel 05</h4>
+          <h4 className="type-heading mt-ds-md text-accent" data-oid="a5b69d7283">Reel 05</h4>
           <p className="type-caption absolute bottom-ds-xl uppercase text-accent/65" data-oid="1a13d1e63b">Video placeholder</p>
         </article>
         <article className="relative flex aspect-[9/16] min-w-0 shrink-0 basis-[72%] snap-start flex-col items-center justify-center overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-accent/30 bg-accent/5 p-ds-lg sm:basis-[40%] lg:basis-[23%]" data-oid="230f018f4b">
           <span className="type-caption absolute left-ds-lg top-ds-lg uppercase text-accent/65" data-oid="fe32b41057">9:16</span>
           <Film className="size-8 text-accent/40" aria-hidden="true" data-oid="08e6a4d0fe" />
-          <h4 className="type-heading mt-ds-md text-accent" data-oid="df6e00c17b">Reel 06</h4>
+          <h4 className="type-heading mt-ds-md text-accent" data-oid="6bc29703ad">Reel 06</h4>
           <p className="type-caption absolute bottom-ds-xl uppercase text-accent/65" data-oid="06f8c27042">Video placeholder</p>
         </article>
       </div>
