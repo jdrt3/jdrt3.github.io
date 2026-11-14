@@ -28,7 +28,8 @@ export function MotionSection() {
           </div>
         </div>
         <div id="motion-projects" ref={carousel.trackRef} onScroll={carousel.onScroll} onKeyDown={carousel.onKeyDown} tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Motion design projects. Scroll horizontally or use the left and right arrow keys." className="sol-project-carousel mt-ds-lg flex snap-x snap-mandatory items-start gap-ds-lg overflow-x-auto overscroll-x-contain py-ds-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground" data-oid="1a471931ec">
-          <article className="w-3/4 min-w-0 max-w-sm shrink-0 snap-start md:w-1/4" data-oid="b1d2a0e50e">
+          {/* Match the square pieces' height while keeping this player at 9:16. */}
+          <article className="min-w-0 shrink-0 basis-[48.375%] snap-start md:basis-[25.3125%]" data-oid="b1d2a0e50e">
             <MotionMedia
               kind="drive"
               src="https://drive.google.com/file/d/1cUuOQAD8ug7cvq53okz3mMiiznHfyWG8/preview"
