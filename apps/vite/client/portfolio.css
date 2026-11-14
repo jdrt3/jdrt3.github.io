@@ -1,6 +1,11 @@
-.sol-project-carousel {
-  scrollbar-color: currentColor transparent;
-  scrollbar-width: thin;
+.sol-portfolio .sol-project-carousel {
+  scrollbar-width: none;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+
+.sol-portfolio .sol-project-carousel::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
