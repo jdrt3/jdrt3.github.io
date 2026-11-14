@@ -13,7 +13,7 @@ export function VerticalReelsCarousel() {
           <p className="type-body mt-ds-sm max-w-xl" data-oid="d104c253c6" style={{ color: "#ffffff" }}>Small screen. Full story. A collection of vertical edits, ready when you are.</p>
         </div>
         <div className="flex items-center gap-ds-lg" data-oid="babf4976de">
-          <p className="type-caption hidden text-right uppercase sm:block" data-oid="447944ad27" style={{ color: "#ffffff" }}>05 ready to watch<br data-oid="e5f4306330" />01 coming soon</p>
+          <p className="type-caption hidden text-right uppercase sm:block" data-oid="447944ad27" style={{ color: "#ffffff" }}>{"Scroll to see\neverything\n"}<br data-oid="e5f4306330" />{""}</p>
           <div className="flex shrink-0 gap-ds-sm" data-oid="1e6b4535c3">
             <button type="button" aria-label="Previous vertical reels" aria-controls="vertical-reels" disabled={!carousel.canGoBack} onClick={() => carousel.move(-1)} className="ds-button ds-button-secondary size-12 shrink-0 rounded-full border-accent/40 bg-transparent p-ds-sm text-accent hover:border-accent hover:bg-accent hover:text-background focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-30" data-oid="bd8562fbb3">
               <ArrowLeft className="size-5" aria-hidden="true" data-oid="3ddda9a55d" />
@@ -27,15 +27,15 @@ export function VerticalReelsCarousel() {
 
       <div className="mt-ds-lg flex flex-wrap items-center justify-between gap-ds-sm border-b border-accent/20 pb-ds-md" data-oid="8a56549e16">
         <p className="type-caption flex items-center gap-ds-sm" data-oid="f96dfc8c28" style={{ color: "#ffffff" }}><MousePointer2 className="size-4 shrink-0" aria-hidden="true" data-oid="f3401d3b29" />Click a video preview to play</p>
-        <p className="type-caption uppercase" data-oid="44f90b87ef" style={{ color: "#ffffff" }}>9:16 / Scroll to explore</p>
+        
       </div>
 
       <div id="vertical-reels" ref={carousel.trackRef} onScroll={carousel.onScroll} onKeyDown={carousel.onKeyDown} tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Six vertical reels: five videos and one upcoming project. Scroll horizontally or use the left and right arrow keys." aria-describedby="reels-playback-note" className="sol-project-carousel mt-ds-lg flex snap-x snap-mandatory items-start gap-ds-lg overflow-x-auto overscroll-x-contain pb-ds-lg pt-ds-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="8583abbd12">
         <article aria-labelledby="reel-01-title" className="min-w-0 shrink-0 basis-[82%] snap-start sm:basis-[44%] lg:basis-[23%]" data-oid="a901d61438">
           <div className="overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-accent/20 bg-accent/5 p-ds-sm shadow-lg shadow-accent/5" data-oid="f101e2b304">
             <div className="flex items-center justify-between gap-ds-sm px-ds-md pb-ds-sm pt-ds-xs" data-oid="235c5974f8">
-              <span className="type-caption" data-oid="3aba75abc7" style={{ color: "#ffffff" }}>R / 01</span>
-              <span className="type-caption uppercase" data-oid="a951452758" style={{ color: "#ffffff" }}>Vertical film · 9:16</span>
+              <span className="type-caption" data-oid="3aba75abc7" style={{ color: "#ffffff", whiteSpace: "pre-wrap" }}>{"\n"}</span>
+              <span className="type-caption uppercase" data-oid="a951452758" style={{ color: "#ffffff", whiteSpace: "pre-wrap" }}>{"\n"}</span>
             </div>
             <div className="aspect-[9/16] overflow-hidden rounded-[calc(var(--radius-xl)*3)] bg-accent/10" data-oid="df23c6e494">
               <iframe
@@ -57,8 +57,8 @@ export function VerticalReelsCarousel() {
         <article aria-labelledby="reel-02-title" className="min-w-0 shrink-0 basis-[82%] snap-start sm:basis-[44%] lg:basis-[23%]" data-oid="5f0c9d8159">
           <div className="overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-accent/20 bg-accent/5 p-ds-sm shadow-lg shadow-accent/5" data-oid="098ef019c8">
             <div className="flex items-center justify-between gap-ds-sm px-ds-md pb-ds-sm pt-ds-xs" data-oid="809e265a40">
-              <span className="type-caption" data-oid="35430f49aa" style={{ color: "#ffffff" }}>R / 02</span>
-              <span className="type-caption uppercase" data-oid="ddab22e4bf" style={{ color: "#ffffff" }}>Vertical film · 9:16</span>
+              <span className="type-caption" data-oid="35430f49aa" style={{ color: "#ffffff", whiteSpace: "pre-wrap" }}>{"\n"}</span>
+              <span className="type-caption uppercase" data-oid="ddab22e4bf" style={{ color: "#ffffff", whiteSpace: "pre-wrap" }}>{"\n"}</span>
             </div>
             <div className="aspect-[9/16] overflow-hidden rounded-[calc(var(--radius-xl)*3)] bg-accent/10" data-oid="670d562981">
               <iframe
@@ -80,8 +80,8 @@ export function VerticalReelsCarousel() {
         <article aria-labelledby="reel-03-title" className="min-w-0 shrink-0 basis-[82%] snap-start sm:basis-[44%] lg:basis-[23%]" data-oid="0b4f483fb4">
           <div className="overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-accent/20 bg-accent/5 p-ds-sm shadow-lg shadow-accent/5" data-oid="921cf351a2">
             <div className="flex items-center justify-between gap-ds-sm px-ds-md pb-ds-sm pt-ds-xs" data-oid="dc1a3a30f5">
-              <span className="type-caption" data-oid="2428be3be5" style={{ color: "#ffffff" }}>R / 03</span>
-              <span className="type-caption uppercase" data-oid="6c72b0b85d" style={{ color: "#ffffff" }}>Vertical film · 9:16</span>
+              <span className="type-caption" data-oid="2428be3be5" style={{ color: "#ffffff", whiteSpace: "pre-wrap" }}>{"\n"}</span>
+              <span className="type-caption uppercase" data-oid="6c72b0b85d" style={{ color: "#ffffff", whiteSpace: "pre-wrap" }}>{"\n"}</span>
             </div>
             <div className="aspect-[9/16] overflow-hidden rounded-[calc(var(--radius-xl)*3)] bg-accent/10" data-oid="2f9333e040">
               <iframe
@@ -103,8 +103,8 @@ export function VerticalReelsCarousel() {
         <article aria-labelledby="reel-04-title" className="min-w-0 shrink-0 basis-[82%] snap-start sm:basis-[44%] lg:basis-[23%]" data-oid="0bce585f7e">
           <div className="overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-accent/20 bg-accent/5 p-ds-sm shadow-lg shadow-accent/5" data-oid="6d2bba3c9c">
             <div className="flex items-center justify-between gap-ds-sm px-ds-md pb-ds-sm pt-ds-xs" data-oid="6bcde5a4c7">
-              <span className="type-caption" data-oid="407ffdd36e" style={{ color: "#ffffff" }}>R / 04</span>
-              <span className="type-caption uppercase" data-oid="f6cef23ed4" style={{ color: "#ffffff" }}>Vertical film · 9:16</span>
+              <span className="type-caption" data-oid="407ffdd36e" style={{ color: "#ffffff", whiteSpace: "pre-wrap" }}>{"\n"}</span>
+              
             </div>
             <div className="aspect-[9/16] overflow-hidden rounded-[calc(var(--radius-xl)*3)] bg-accent/10" data-oid="d42a8ba2a8">
               <iframe
@@ -166,10 +166,10 @@ export function VerticalReelsCarousel() {
         </article>
       </div>
 
-      <div className="mt-ds-md flex flex-wrap items-start justify-between gap-ds-sm border-t border-accent/20 pt-ds-md" data-oid="206d147130">
-        <p id="reels-playback-note" className="type-caption max-w-xl" data-oid="eedcb4f71c" style={{ color: "#ffffff" }}>Click a preview to play. Use the player controls to adjust sound, seek, or watch fullscreen.</p>
-        <p className="type-caption uppercase" data-oid="5ea4ab156d" style={{ color: "#ffffff" }}>Swipe, scroll, or use the arrows</p>
-      </div>
+      
+
+
+      
     </section>);
 
 }
