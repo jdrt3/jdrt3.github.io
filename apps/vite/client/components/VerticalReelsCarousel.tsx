@@ -13,7 +13,7 @@ export function VerticalReelsCarousel() {
           <p className="type-body mt-ds-sm max-w-xl text-accent/75" data-oid="d104c253c6">Small screen. Full story. A collection of vertical edits, ready when you are.</p>
         </div>
         <div className="flex items-center gap-ds-lg" data-oid="babf4976de">
-          <p className="type-caption hidden text-right uppercase text-accent/65 sm:block" data-oid="447944ad27">04 ready to watch<br data-oid="e5f4306330" />02 coming soon</p>
+          <p className="type-caption hidden text-right uppercase text-accent/65 sm:block" data-oid="447944ad27">05 ready to watch<br data-oid="e5f4306330" />01 coming soon</p>
           <div className="flex shrink-0 gap-ds-sm" data-oid="1e6b4535c3">
             <button type="button" aria-label="Previous vertical reels" aria-controls="vertical-reels" disabled={!carousel.canGoBack} onClick={() => carousel.move(-1)} className="ds-button ds-button-secondary size-12 shrink-0 rounded-full border-accent/40 bg-transparent p-ds-sm text-accent hover:border-accent hover:bg-accent hover:text-foreground focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-30" data-oid="bd8562fbb3">
               <ArrowLeft className="size-5" aria-hidden="true" data-oid="3ddda9a55d" />
@@ -30,7 +30,7 @@ export function VerticalReelsCarousel() {
         <p className="type-caption uppercase text-accent/65" data-oid="44f90b87ef">9:16 / Scroll to explore</p>
       </div>
 
-      <div id="vertical-reels" ref={carousel.trackRef} onScroll={carousel.onScroll} onKeyDown={carousel.onKeyDown} tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Six vertical reels: four videos and two upcoming projects. Scroll horizontally or use the left and right arrow keys." aria-describedby="reels-playback-note" className="sol-project-carousel mt-ds-lg flex snap-x snap-mandatory items-start gap-ds-lg overflow-x-auto overscroll-x-contain pb-ds-lg pt-ds-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="8583abbd12">
+      <div id="vertical-reels" ref={carousel.trackRef} onScroll={carousel.onScroll} onKeyDown={carousel.onKeyDown} tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Six vertical reels: five videos and one upcoming project. Scroll horizontally or use the left and right arrow keys." aria-describedby="reels-playback-note" className="sol-project-carousel mt-ds-lg flex snap-x snap-mandatory items-start gap-ds-lg overflow-x-auto overscroll-x-contain pb-ds-lg pt-ds-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="8583abbd12">
         <article aria-labelledby="reel-01-title" className="min-w-0 shrink-0 basis-[82%] snap-start sm:basis-[44%] lg:basis-[23%]" data-oid="a901d61438">
           <div className="overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-accent/20 bg-accent/5 p-ds-sm shadow-lg shadow-accent/5" data-oid="f101e2b304">
             <div className="flex items-center justify-between gap-ds-sm px-ds-md pb-ds-sm pt-ds-xs" data-oid="235c5974f8">
@@ -124,22 +124,24 @@ export function VerticalReelsCarousel() {
         </article>
 
         <article aria-labelledby="reel-05-title" className="min-w-0 shrink-0 basis-[82%] snap-start sm:basis-[44%] lg:basis-[23%]" data-oid="963e6bf50a">
-          <div className="overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-dashed border-accent/25 bg-accent/5 p-ds-sm" data-oid="8fd2d7ceaf">
+          <div className="overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-accent/20 bg-accent/5 p-ds-sm shadow-lg shadow-accent/5" data-oid="8fd2d7ceaf">
             <div className="flex items-center justify-between gap-ds-sm px-ds-md pb-ds-sm pt-ds-xs" data-oid="2901a3e5aa">
-              <span className="type-caption text-accent/60" data-oid="1d6e66e632">R / 05</span>
-              <span className="type-caption uppercase text-accent/60" data-oid="d049a898cc">Coming soon · 9:16</span>
+              <span className="type-caption text-accent" data-oid="1d6e66e632">R / 05</span>
+              <span className="type-caption uppercase text-accent/65" data-oid="d049a898cc">Vertical film · 9:16</span>
             </div>
-            <div className="relative flex aspect-[9/16] flex-col items-center justify-center overflow-hidden rounded-[calc(var(--radius-xl)*3)] bg-accent/5 p-ds-lg" data-oid="c0bd088fcb">
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-accent/10 via-transparent to-accent/5" data-oid="e671bfdab7" />
-              <Film className="relative size-10 text-accent/40" aria-hidden="true" data-oid="30492bee73" />
-              <p className="type-label relative mt-ds-md uppercase text-accent/60" data-oid="0c0dfb16f1">Next in the cut</p>
-              <span className="type-caption absolute bottom-ds-lg uppercase text-accent/50" data-oid="20aa34121e">New work on its way</span>
+            <div className="aspect-[9/16] overflow-hidden rounded-[calc(var(--radius-xl)*3)] bg-accent/10" data-oid="c0bd088fcb">
+              <iframe
+                src="https://drive.google.com/file/d/1kEVwq6RLlNdy3FbV_UQifbBj5NBHsFhH/preview"
+                title="Reel 05 — click to play"
+                loading="lazy"
+                allow="fullscreen; encrypted-media; picture-in-picture"
+                allowFullScreen
+                className="block h-full w-full border-0" data-oid="509c9cb361" />
             </div>
           </div>
           <div className="px-ds-sm pt-ds-lg" data-oid="ac3c6a29f3">
             <p className="type-caption mb-ds-sm uppercase text-accent/60" data-oid="7e4a75d581">Vertical edit / 05</p>
-            <h4 id="reel-05-title" className="type-heading text-accent/60" data-oid="f6aaa14059">Reel 05</h4>
-            <p className="type-caption mt-ds-md inline-block rounded-full border border-dashed border-accent/20 px-ds-md py-ds-sm text-accent/60" data-oid="841a156f80">Coming soon</p>
+            <h4 id="reel-05-title" className="type-heading text-accent" data-oid="f6aaa14059">Reel 05</h4>
           </div>
         </article>
 
