@@ -1,11 +1,11 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, MoveUpRight } from "lucide-react"
-import { SunMark } from "./SunMark"
-import { useProject } from "./ProjectContext"
-import { useProjectCarousel } from "./useProjectCarousel"
+import { ArrowLeft, ArrowRight, ArrowUpRight, MoveUpRight } from "lucide-react";
+import { SunMark } from "./SunMark";
+import { useProject } from "./ProjectContext";
+import { useProjectCarousel } from "./useProjectCarousel";
 
 export function MotionSection() {
-  const openProject = useProject()
-  const carousel = useProjectCarousel()
+  const openProject = useProject();
+  const carousel = useProjectCarousel();
 
   return (
     <section id="motion" className="relative scroll-mt-ds-2xl overflow-hidden bg-accent py-ds-2xl text-foreground lg:py-ds-3xl" data-oid="5b3bd3a238" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
@@ -16,7 +16,7 @@ export function MotionSection() {
           <MoveUpRight className="size-5" aria-hidden="true" data-oid="282343f9f3" />
         </div>
         <div className="mt-ds-xl grid items-end gap-ds-lg lg:grid-cols-12" data-oid="df4e0c3088">
-          <h2 className="type-heading sm:font-display sm:text-display sm:font-extrabold lg:col-span-8" data-oid="c2b4287674">Motion design.</h2>
+          <h2 className="type-heading sm:font-display sm:text-display sm:font-extrabold lg:col-span-8" data-oid="c2b4287674">{"MOTION DESIGN"}</h2>
           <p className="type-body max-w-md text-foreground/80 lg:col-span-4" data-oid="9e63f39c6b">An idea is a good start. Giving it a life of its own? That's where the fun begins. A little rhythm goes a long way.</p>
         </div>
 
@@ -84,6 +84,6 @@ export function MotionSection() {
           <p className="type-caption uppercase" data-oid="4c4cda2438">After Effects / Illustrator</p>
         </div>
       </div>
-    </section>
-  )
+    </section>);
+
 }

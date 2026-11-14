@@ -16,7 +16,7 @@ export function VideoSection() {
           <Film className="size-5" aria-hidden="true" data-oid="0b27c34e42" />
         </div>
         <div className="mt-ds-xl grid items-end gap-ds-lg lg:grid-cols-12" data-oid="c1a66d7490">
-          <h2 className="type-heading sm:font-display sm:text-display sm:font-extrabold lg:col-span-8" data-oid="72f13c0b29">Video editing.</h2>
+          <h2 className="type-heading sm:font-display sm:text-display sm:font-extrabold lg:col-span-8" data-oid="72f13c0b29">{"VIDEO EDITING"}</h2>
           <p className="type-body max-w-md text-accent/75 lg:col-span-4" data-oid="216314dd05">Finding the feeling between the frames. Films with rhythm, stories with purpose, and cuts that stay with you.</p>
         </div>
 
@@ -59,7 +59,7 @@ export function VideoSection() {
                 className="block h-full w-full border-0" data-oid="bc2ff6706d" />
             </div>
             <div className="mt-ds-lg flex items-start justify-between gap-ds-sm" data-oid="bbdb26d599">
-              <div data-oid="1386bd26de"><h3 className="type-heading" data-oid="238f0dce70">Video 02</h3><p className="type-caption mt-ds-sm uppercase text-accent/65" data-oid="8195bac8eb">Google Drive · Click to play</p></div>
+              <div data-oid="1386bd26de"><h3 className="type-heading" data-oid="238f0dce70">{"LIVE SESSION PODCAST EP. 1"}</h3><p className="type-caption mt-ds-sm uppercase text-accent/65" data-oid="8195bac8eb">Google Drive · Click to play</p></div>
               <span className="type-caption shrink-0 pt-ds-sm" data-oid="51448ef793">V—02</span>
             </div>
             <a id="main-video-02-fallback" href="https://drive.google.com/file/d/1z-tqoaxA8rPoPuf4YlDF7f5ICmmjhAZQ/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="Open Video 02 in Google Drive (new tab)" className="type-caption mt-ds-md inline-flex items-center gap-ds-sm rounded-full border border-accent/25 px-ds-md py-ds-sm text-accent transition-colors hover:border-accent hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="44cbefc602">Open in Drive<ArrowUpRight className="size-4" aria-hidden="true" data-oid="3cc1ca3250" /></a>
