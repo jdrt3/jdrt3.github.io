@@ -13,6 +13,7 @@ export function VideoSection() {
   return (
     <section id="video" className="relative isolate overflow-hidden scroll-mt-ds-2xl bg-foreground py-ds-2xl text-accent lg:py-ds-3xl" data-oid="fb968237ac" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" style={{ backgroundColor: "#080808", "--accent": "#ffffff", "--foreground": "#ffffff", "--ring": "#ffffff", "--accent-foreground": "var(--background)" } as CSSProperties}>
       <VideoAtmosphere />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ backgroundColor: "rgba(0, 0, 0, 0.88)" }} data-oid="cba407374e" />
       <div className="relative z-10 mx-auto max-w-[1920px] px-ds-lg md:px-ds-2xl" data-oid="a4b8b6f072">
         <div className="flex items-center justify-between border-t border-accent/30 pt-ds-md" data-oid="5130c96065">
           <p className="type-label uppercase" data-oid="1294ed013d" style={{ color: "#ffffff" }}>01 / The cut</p>
