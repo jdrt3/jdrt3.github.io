@@ -29,16 +29,22 @@ export function VideoSection() {
         </div>
         <div id="video-projects" ref={carousel.trackRef} onScroll={carousel.onScroll} onKeyDown={carousel.onKeyDown} tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Video editing projects. Scroll horizontally or use the left and right arrow keys." className="sol-project-carousel mt-ds-lg flex snap-x snap-mandatory items-start gap-ds-lg overflow-x-auto overscroll-x-contain py-ds-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="3964f1076b">
           <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="5bdcc01631">
-            <button type="button" aria-label="View Coastlines project" onClick={() => openProject({ title: "Coastlines", discipline: "Video editing", format: "Short film / 16:9", description: "A quiet study of the people who live by the water. An editorial concept built around natural sound, patient pacing and the pull of the ocean." })} className="group relative isolate block aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-[calc(var(--radius-xl)*4)] bg-accent text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="f35cbc2ad0">
-              <img src={assetPath("mercury-stock/adobe-stock-1124838761-929d11539077.jpg")} alt="Surfer carrying a board along a misty beach" className="h-full w-full object-cover grayscale mix-blend-screen transition-transform duration-500 group-hover:scale-105" onError={(event) => { event.currentTarget.hidden = true }} data-oid="5449149e20" />
-              <span className="type-caption absolute left-ds-lg top-ds-lg border border-foreground/60 bg-accent/50 px-ds-sm py-ds-xs uppercase" data-oid="105913f5e0">Short film / Concept</span>
-              <span className="type-caption absolute bottom-ds-lg left-ds-lg bg-accent/50 px-ds-sm py-ds-xs uppercase" data-oid="b42ff901ae">An ocean story</span>
-              <span className="absolute bottom-ds-lg right-ds-lg flex size-10 items-center justify-center rounded-full bg-foreground text-accent transition-transform group-hover:-translate-y-1" data-oid="b896ca4795"><ArrowUpRight className="size-5" data-oid="a6a9c7b437" /></span>
-            </button>
+            <div className="aspect-[16/10] w-full overflow-hidden rounded-[calc(var(--radius-xl)*4)] bg-accent" data-oid="311f71d547">
+              <iframe
+                src="https://drive.google.com/file/d/1e4wBIolycVUZiJWxzBwB796-RpQBVDSK/preview"
+                title="Video 01 — click-to-play Google Drive video preview"
+                aria-describedby="main-video-01-fallback"
+                loading="lazy"
+                allow="fullscreen; encrypted-media; picture-in-picture"
+                allowFullScreen
+                className="block h-full w-full border-0" data-oid="252236d868"
+              />
+            </div>
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="0692d19728">
-              <div data-oid="9ac12aa833"><h3 className="type-heading" data-oid="d121e743f6">Coastlines</h3><p className="type-caption mt-ds-sm uppercase text-accent/65" data-oid="b566a366e3">Editing · Sound design · Color</p></div>
+              <div data-oid="9ac12aa833"><h3 className="type-heading" data-oid="d121e743f6">Video 01</h3><p className="type-caption mt-ds-sm uppercase text-accent/65" data-oid="b566a366e3">Google Drive · Click to play</p></div>
               <span className="type-caption pt-ds-sm" data-oid="27ddb46f4a">V—01</span>
             </div>
+            <a id="main-video-01-fallback" href="https://drive.google.com/file/d/1e4wBIolycVUZiJWxzBwB796-RpQBVDSK/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="Open Video 01 in Google Drive (new tab)" className="type-caption mt-ds-md inline-flex items-center gap-ds-sm rounded-full border border-accent/25 px-ds-md py-ds-sm text-accent transition-colors hover:border-accent hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="bcc8991a25">Open in Drive<ArrowUpRight className="size-4" aria-hidden="true" data-oid="c7a18091c4" /></a>
           </article>
 
           <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="622eab2c0d">
@@ -54,7 +60,7 @@ export function VideoSection() {
           </article>
 
           <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="bfe49a584c">
-            <button type="button" aria-label="View City in Blue project" onClick={() => openProject({ title: "City in Blue", discipline: "Video editing", format: "Brand film / 16:9 + 9:16", description: "A visual love letter to urban geometry. This brand-film concept pairs architectural detail with precise cuts, layered sound and an unmistakably blue point of view." })} className="group relative isolate block aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-[calc(var(--radius-xl)*4)] bg-accent text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="bcc8991a25">
+            <button type="button" aria-label="View City in Blue project" onClick={() => openProject({ title: "City in Blue", discipline: "Video editing", format: "Brand film / 16:9 + 9:16", description: "A visual love letter to urban geometry. This brand-film concept pairs architectural detail with precise cuts, layered sound and an unmistakably blue point of view." })} className="group relative isolate block aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-[calc(var(--radius-xl)*4)] bg-accent text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="06a73bac50">
               <img src={assetPath("mercury-stock/adobe-stock-266747790-efcc491ac1ef.jpg")} alt="Sculptural lines of a contemporary office building" className="h-full w-full object-cover grayscale mix-blend-screen transition-transform duration-500 group-hover:scale-105" onError={(event) => { event.currentTarget.hidden = true }} data-oid="8fdd70f68d" />
               <span className="type-caption absolute left-ds-lg top-ds-lg border border-foreground/60 bg-accent/50 px-ds-sm py-ds-xs uppercase" data-oid="a4d5eae063">Brand film / Concept</span>
               <span className="absolute bottom-ds-lg right-ds-lg flex size-10 items-center justify-center rounded-full bg-foreground text-accent transition-transform group-hover:-translate-y-1" data-oid="070a4b55fc"><ArrowUpRight className="size-5" data-oid="77c61e1c4e" /></span>
