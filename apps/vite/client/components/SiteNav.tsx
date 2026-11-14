@@ -6,7 +6,7 @@ export function SiteNav() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-foreground/20 bg-accent/95 text-foreground backdrop-blur-md" data-oid="d6f9943682" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="element:div|expression:ba28c99b2dd2">
+    <header className="sticky top-0 z-40 border-b border-foreground/20 bg-accent/95 text-foreground backdrop-blur-md" data-oid="d6f9943682" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="element:div|expression:ba28c99b2dd2" style={{ backgroundColor: "#0032ff" }}>
       <div className="mx-auto flex max-w-[1920px] items-center justify-between gap-ds-lg px-ds-lg py-ds-lg md:px-ds-2xl" data-oid="aefdae2eb7">
         <a href="#top" className="flex items-center gap-ds-sm" aria-label="Sol — back to top" data-oid="7c7d151341">
           <SunMark className="size-9" />
