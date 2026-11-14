@@ -48,15 +48,21 @@ export function VideoSection() {
           </article>
 
           <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="622eab2c0d">
-            <button type="button" aria-label="View The Long Way Home project" onClick={() => openProject({ title: "The Long Way Home", discipline: "Video editing", format: "Travel film / 16:9", description: "An open-road travel concept told through sweeping landscapes and small, human moments. A rhythmic edit that makes the journey feel as meaningful as the destination." })} className="group relative isolate block aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-[calc(var(--radius-xl)*4)] bg-accent text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="df703b7350">
-              <img src={assetPath("mercury-stock/adobe-stock-309551541-4a30ff67909f.jpg")} alt="A winding mountain road through the Dolomites" className="h-full w-full object-cover grayscale mix-blend-screen transition-transform duration-500 group-hover:scale-105" onError={(event) => {event.currentTarget.hidden = true;}} data-oid="9052e6a3e3" />
-              <span className="type-caption absolute left-ds-lg top-ds-lg border border-foreground/60 bg-accent/50 px-ds-sm py-ds-xs uppercase" data-oid="f5be9e9a3d">Travel / Concept</span>
-              <span className="absolute bottom-ds-lg right-ds-lg flex size-10 items-center justify-center rounded-full bg-foreground text-accent transition-transform group-hover:-translate-y-1" data-oid="1c85a79e02"><ArrowUpRight className="size-5" data-oid="c4a80c949a" /></span>
-            </button>
+            <div className="aspect-[16/10] w-full overflow-hidden rounded-[calc(var(--radius-xl)*4)] bg-accent" data-oid="df703b7350">
+              <iframe
+                src="https://drive.google.com/file/d/1z-tqoaxA8rPoPuf4YlDF7f5ICmmjhAZQ/preview"
+                title="Video 02 — click-to-play Google Drive video preview"
+                aria-describedby="main-video-02-fallback"
+                loading="lazy"
+                allow="fullscreen; encrypted-media; picture-in-picture"
+                allowFullScreen
+                className="block h-full w-full border-0" data-oid="bc2ff6706d" />
+            </div>
             <div className="mt-ds-lg flex items-start justify-between gap-ds-sm" data-oid="bbdb26d599">
-              <div data-oid="1386bd26de"><h3 className="type-heading" data-oid="238f0dce70">The Long<br className="hidden lg:block" data-oid="dc41f2d553" /> Way Home</h3><p className="type-caption mt-ds-sm uppercase text-accent/65" data-oid="8195bac8eb">Editing · Color grading</p></div>
+              <div data-oid="1386bd26de"><h3 className="type-heading" data-oid="238f0dce70">Video 02</h3><p className="type-caption mt-ds-sm uppercase text-accent/65" data-oid="8195bac8eb">Google Drive · Click to play</p></div>
               <span className="type-caption shrink-0 pt-ds-sm" data-oid="51448ef793">V—02</span>
             </div>
+            <a id="main-video-02-fallback" href="https://drive.google.com/file/d/1z-tqoaxA8rPoPuf4YlDF7f5ICmmjhAZQ/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="Open Video 02 in Google Drive (new tab)" className="type-caption mt-ds-md inline-flex items-center gap-ds-sm rounded-full border border-accent/25 px-ds-md py-ds-sm text-accent transition-colors hover:border-accent hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="44cbefc602">Open in Drive<ArrowUpRight className="size-4" aria-hidden="true" data-oid="3cc1ca3250" /></a>
           </article>
 
           <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="bfe49a584c">
