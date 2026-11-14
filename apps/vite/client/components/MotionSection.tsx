@@ -41,7 +41,7 @@ export function MotionSection() {
             </div>
           </article>
 
-          <article className="w-3/4 min-w-0 max-w-sm shrink-0 snap-start md:w-1/4" data-oid="e7576b6eec">
+          <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="e7576b6eec">
             <MotionMedia
               kind="drive"
               src="https://drive.google.com/file/d/1LoQFlNtDYdjVEOEstq_v0fiwukDqjWKt/preview"
