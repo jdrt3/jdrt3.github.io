@@ -43,13 +43,13 @@ export function MotionSection() {
             <a id="motion-01-fallback" href="https://drive.google.com/file/d/1cUuOQAD8ug7cvq53okz3mMiiznHfyWG8/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="Open Motion Study 01 in Google Drive (new tab)" className="type-caption mt-ds-md inline-flex items-center gap-ds-sm rounded-full border border-foreground/30 px-ds-md py-ds-sm text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground" data-oid="624602b09c">Open in Drive<ArrowUpRight className="size-4" aria-hidden="true" data-oid="ee9b3bbd53" /></a>
           </article>
 
-          <article className="min-w-0 shrink-0 basis-[86%] snap-start md:basis-[45%]" data-oid="e7576b6eec">
+          <article className="w-3/4 min-w-0 max-w-sm shrink-0 snap-start md:w-1/4" data-oid="e7576b6eec">
             <MotionMedia
               kind="drive"
               src="https://drive.google.com/file/d/1LoQFlNtDYdjVEOEstq_v0fiwukDqjWKt/preview"
               title="Motion Study 02 — click-to-play Google Drive video preview"
               describedBy="motion-02-fallback"
-              aspectRatio={16 / 9}
+              aspectRatio={9 / 16}
             />
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="655b671974">
               <div data-oid="11776f4a94"><h3 className="type-heading" data-oid="513cb037f7">Motion Study 02</h3><p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="c8a54a97ce">Google Drive · Click to play</p></div>

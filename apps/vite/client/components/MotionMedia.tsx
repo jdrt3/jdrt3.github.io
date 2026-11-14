@@ -24,7 +24,7 @@ export function MotionMedia({ kind, src, title, describedBy, aspectRatio }: Moti
   return (
     <div
       className="relative w-full overflow-hidden rounded-[calc(var(--radius-xl)*4)] bg-background"
-      style={{ aspectRatio: ratio }} data-oid="e42e9d8681" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-text-editable="false" data-oid-text-source="expression:3eb7c67bb9fc|expression:ed5acd8c2e2a|expression:a6516d8d32a5" data-oid-style-dynamic="aspectRatio" data-oid-callsite-editable="true"
+      style={{ aspectRatio: ratio }} data-oid="e42e9d8681" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-text-editable="false" data-oid-text-source="expression:adb8ca1ddc67|expression:c8a176e701da|expression:64468c344a10" data-oid-style-dynamic="aspectRatio" data-oid-callsite-editable="true"
     >
       {kind === "drive" && (
         <iframe
