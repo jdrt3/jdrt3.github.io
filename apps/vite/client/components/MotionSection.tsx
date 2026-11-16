@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, MoveUpRight } from "lucide-react";
 import { assetPath } from "../lib/assetPath";
 import { MotionMedia } from "./MotionMedia";
+import { MotionProjectPreview } from "./MotionProjectPreview";
 import { useProject } from "./ProjectContext";
 import { useProjectCarousel } from "./useProjectCarousel";
 
@@ -22,7 +23,7 @@ export function MotionSection() {
         </div>
 
         <div className="mt-ds-xl flex items-center justify-between gap-ds-md" data-oid="6ce9949922">
-          <p className="type-caption uppercase text-foreground/80" data-oid="c589ee1ade">04 projects / Scroll to explore</p>
+          <p className="type-caption uppercase text-foreground/80" data-oid="c589ee1ade">04 projects / Click a title for preview + notes</p>
           <div className="flex gap-ds-sm" data-oid="c93105130e">
             <button type="button" aria-label="Previous motion design projects" aria-controls="motion-projects" disabled={!carousel.canGoBack} onClick={() => carousel.move(-1)} className="ds-button ds-button-secondary size-12 shrink-0 rounded-full border-foreground/50 bg-transparent p-ds-sm text-foreground hover:border-foreground hover:bg-foreground hover:text-accent focus-visible:outline-foreground" data-oid="b02f6241ad"><ArrowLeft className="size-5" aria-hidden="true" data-oid="789feed8d0" /></button>
             <button type="button" aria-label="Next motion design projects" aria-controls="motion-projects" disabled={!carousel.canGoForward} onClick={() => carousel.move(1)} className="ds-button ds-button-secondary size-12 shrink-0 rounded-full border-foreground/50 bg-transparent p-ds-sm text-foreground hover:border-foreground hover:bg-foreground hover:text-accent focus-visible:outline-foreground" data-oid="6937cd239d"><ArrowRight className="size-5" aria-hidden="true" data-oid="d63ed2cd8b" /></button>
@@ -37,7 +38,20 @@ export function MotionSection() {
               title="Motion Study 01" />
             
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="0ca8ff61df">
-              <div data-oid="bdbf614dab"><h3 className="type-heading" data-oid="d51bada6de">{"Crustie Boy \"Make it Fizzy\""}</h3><p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="7ab01d32ca">Looping · Starts muted</p></div>
+              <div data-oid="bdbf614dab">
+                <h3 className="type-heading" data-oid="d51bada6de">
+                  <button type="button" aria-haspopup="dialog" onClick={() => openProject({
+                    title: 'Crustie Boy "Make it Fizzy"',
+                    discipline: "Motion design / Crustie Boy",
+                    format: "Animated promo / Portrait",
+                    status: "Selected work",
+                    appearance: "video",
+                    description: 'A looping motion graphic for Crustie Boy’s "Make it Fizzy" promo. Watch the animation in a larger player to explore its timing, movement, and transitions.',
+                    preview: <MotionProjectPreview src={assetPath("mercury-assets/urn_aaid_sc_AP_6c304dd7-e3c1-4fed-a162-7b34072f687d-170826_crustieboy_motiongraphic1.mp4")} title={'Crustie Boy "Make it Fizzy"'} />,
+                  })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-foreground" data-oid="bebaf2144f">{"Crustie Boy \"Make it Fizzy\""}</button>
+                </h3>
+                <p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="7ab01d32ca">Looping · Starts muted</p>
+              </div>
               <span className="type-caption pt-ds-sm" data-oid="35581d482f">M—01</span>
             </div>
           </article>
@@ -49,7 +63,20 @@ export function MotionSection() {
               title="Motion Study 02" />
             
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="655b671974">
-              <div data-oid="11776f4a94"><h3 className="type-heading" data-oid="513cb037f7">{"Dofann Cheese Motion Logo"}</h3><p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="c8a54a97ce">Looping · Starts muted</p></div>
+              <div data-oid="11776f4a94">
+                <h3 className="type-heading" data-oid="513cb037f7">
+                  <button type="button" aria-haspopup="dialog" onClick={() => openProject({
+                    title: "Dofann Cheese Motion Logo",
+                    discipline: "Motion design / Dofann Cheese",
+                    format: "Animated logo / Landscape",
+                    status: "Selected work",
+                    appearance: "video",
+                    description: "A motion-logo study for Dofann Cheese, bringing the brand identity into movement. Explore the animated reveal and transitions in a larger, looping preview.",
+                    preview: <MotionProjectPreview src={assetPath("mercury-assets/urn_aaid_sc_AP_b2e92d74-5936-4c21-8c53-7a859fb83eb4-burnningconcept_dofanndraft4.mp4")} title="Dofann Cheese Motion Logo" />,
+                  })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-foreground" data-oid="468e3c025b">Dofann Cheese Motion Logo</button>
+                </h3>
+                <p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="c8a54a97ce">Looping · Starts muted</p>
+              </div>
               <span className="type-caption pt-ds-sm" data-oid="e14cda5d4d">M—02</span>
             </div>
           </article>
@@ -70,7 +97,17 @@ export function MotionSection() {
             </div>
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="19882bde63">
               <div data-oid="0373d2e33f">
-                <h3 className="type-heading" data-oid="e8d2a79a01">{"Bad Boy Pepperoni Promo"}</h3>
+                <h3 className="type-heading" data-oid="e8d2a79a01">
+                  <button type="button" aria-haspopup="dialog" onClick={() => openProject({
+                    title: "Bad Boy Pepperoni Promo",
+                    discipline: "Motion design / Crustie Boy",
+                    format: "Halloween promo / Portrait",
+                    status: "Selected work",
+                    appearance: "video",
+                    description: "A Halloween-themed motion promo for Crustie Boy’s Bad Boy Pepperoni. Watch the full animation in a larger player, with looping playback and timeline controls to revisit each moment.",
+                    preview: <MotionProjectPreview src={assetPath("mercury-assets/urn_aaid_sc_AP_ec0013bc-61be-4fb6-ae38-f90c4ae995be-291026_CrustieBoy_Halloween_draft3.mp4")} title="Bad Boy Pepperoni Promo" />,
+                  })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-foreground" data-oid="9448fa750f">Bad Boy Pepperoni Promo</button>
+                </h3>
                 <p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="8770d69488">Looping · Starts muted</p>
               </div>
               <span className="type-caption pt-ds-sm" data-oid="8dead49c4a">M—03</span>
@@ -95,7 +132,12 @@ export function MotionSection() {
               <span className="absolute bottom-ds-lg right-ds-lg flex size-10 items-center justify-center rounded-full border border-accent/30" data-oid="66ad688c46"><ArrowUpRight className="size-5" data-oid="a60bf5b68d" /></span>
             </button>
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="a9f6939e7e">
-              <div data-oid="92cc1d0ec3"><h3 className="type-heading" data-oid="06f9d33a1e">In Good Orbit</h3><p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="e78b92e0b3">Title sequence · Concept</p></div>
+              <div data-oid="92cc1d0ec3">
+                <h3 className="type-heading" data-oid="06f9d33a1e">
+                  <button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "In Good Orbit", discipline: "Motion design", format: "Title sequence / 2D animation", appearance: "video", description: "A geometric title-sequence concept where circles become trajectories, orbits become rhythms, and simple forms find unexpected connections. Built for a curious, ever-moving world. The animated preview is coming soon." })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-foreground" data-oid="cd84e0f904">In Good Orbit</button>
+                </h3>
+                <p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="e78b92e0b3">Title sequence · Concept</p>
+              </div>
               <span className="type-caption pt-ds-sm" data-oid="098b92bfe3">M—04</span>
             </div>
           </article>
