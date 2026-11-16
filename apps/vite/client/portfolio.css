@@ -46,6 +46,46 @@
   display: none;
 }
 
+/* Keep the authored desktop composition, but release its fixed copy width
+   before the hero becomes a stacked layout on phones and tablets. */
+@media (width < 64rem) {
+  .sol-portfolio .sol-hero-copy {
+    --hero-copy-width: 100%;
+  }
+}
+
+@media (width < 48rem) {
+  .sol-portfolio .sol-project-carousel {
+    /* The same eased fade, scaled to a phone rather than a desktop canvas. */
+    --carousel-fade-width: min(var(--ds-space-xl), 12%);
+    touch-action: pan-x pan-y pinch-zoom;
+  }
+
+  .sol-portfolio .sol-project-carousel > article {
+    overflow-wrap: anywhere;
+  }
+
+  .sol-portfolio .sol-project-carousel button[aria-haspopup="dialog"] {
+    max-width: 100%;
+  }
+
+  /* The native dialog is a sibling of the portfolio, not a descendant. */
+  .sol-project-dialog {
+    width: calc(100% - var(--ds-space-md) * 2);
+    max-height: calc(100dvh - var(--ds-space-md) * 2);
+    padding: var(--ds-space-md);
+    border-radius: var(--radius-lg);
+    overflow-wrap: anywhere;
+    scroll-padding-block: var(--ds-space-3xl);
+  }
+
+  .sol-project-dialog iframe[data-portrait="true"] {
+    width: min(100%, calc(60dvh * 9 / 16));
+    height: auto;
+    aspect-ratio: 9 / 16;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html:has(.sol-portfolio) {
     scroll-behavior: smooth;

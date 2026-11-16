@@ -12,22 +12,22 @@ export function VideoSection() {
   const carousel = useProjectCarousel();
 
   return (
-    <section id="video" className="relative isolate overflow-hidden scroll-mt-ds-2xl bg-foreground py-ds-2xl text-accent lg:py-ds-3xl" data-oid="fb968237ac" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" style={{ backgroundColor: "#080808", "--accent": "#ffffff", "--foreground": "#ffffff", "--ring": "#ffffff", "--accent-foreground": "var(--background)" } as CSSProperties}>
+    <section id="video" className="relative isolate overflow-hidden scroll-mt-ds-3xl bg-foreground py-ds-2xl text-accent lg:scroll-mt-ds-2xl lg:py-ds-3xl" data-oid="fb968237ac" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" style={{ backgroundColor: "#080808", "--accent": "#ffffff", "--foreground": "#ffffff", "--ring": "#ffffff", "--accent-foreground": "var(--background)" } as CSSProperties}>
       <VideoAtmosphere />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ backgroundColor: "rgba(0, 0, 0, 0.88)" }} data-oid="cba407374e" />
-      <div className="relative z-10 mx-auto max-w-[1920px] px-ds-lg md:px-ds-2xl" data-oid="a4b8b6f072">
+      <div className="relative z-10 mx-auto min-w-0 max-w-[1920px] px-ds-md sm:px-ds-lg md:px-ds-2xl" data-oid="a4b8b6f072">
         <div className="flex items-center justify-between border-t border-accent/30 pt-ds-md" data-oid="5130c96065">
           <p className="type-label uppercase" data-oid="1294ed013d" style={{ color: "#ffffff" }}>01 / The cut</p>
           <Film className="size-5" aria-hidden="true" data-oid="0b27c34e42" />
         </div>
         <div className="mt-ds-xl grid items-end gap-ds-lg lg:grid-cols-12" data-oid="c1a66d7490">
-          <h2 className="type-heading sm:font-display sm:text-display sm:font-extrabold lg:col-span-8" data-oid="72f13c0b29" style={{ color: "#ffffff" }}>{"VIDEO EDITING"}</h2>
+          <h2 className="type-heading min-w-0 lg:col-span-8 lg:font-display lg:text-display lg:font-extrabold" data-oid="72f13c0b29" style={{ color: "#ffffff" }}>{"VIDEO EDITING"}</h2>
           <p className="type-body max-w-md lg:col-span-4" data-oid="216314dd05" style={{ color: "#ffffff" }}>Finding the feeling between the frames. Films with rhythm, stories with purpose, and cuts that stay with you.</p>
         </div>
 
-        <div className="mt-ds-xl flex items-center justify-between gap-ds-md" data-oid="efc92a00c0">
+        <div className="mt-ds-xl flex flex-col items-start justify-between gap-ds-md sm:flex-row sm:items-center" data-oid="efc92a00c0">
           <p className="type-caption uppercase" data-oid="69a1ad1ecf" style={{ color: "#ffffff" }}>03 projects / Click a title for preview + notes</p>
-          <div className="flex gap-ds-sm" data-oid="b110cb2ea9">
+          <div className="flex shrink-0 self-end gap-ds-sm sm:self-auto" data-oid="b110cb2ea9">
             <button type="button" aria-label="Previous video editing projects" aria-controls="video-projects" disabled={!carousel.canGoBack} onClick={() => carousel.move(-1)} className="ds-button ds-button-secondary size-12 shrink-0 rounded-full border-accent/40 bg-transparent p-ds-sm text-accent hover:border-accent hover:bg-accent hover:text-background focus-visible:outline-accent" data-oid="418435c4f3"><ArrowLeft className="size-5" aria-hidden="true" data-oid="ddc484e7e9" /></button>
             <button type="button" aria-label="Next video editing projects" aria-controls="video-projects" disabled={!carousel.canGoForward} onClick={() => carousel.move(1)} className="ds-button ds-button-secondary size-12 shrink-0 rounded-full border-accent/40 bg-transparent p-ds-sm text-accent hover:border-accent hover:bg-accent hover:text-background focus-visible:outline-accent" data-oid="b27aeef253"><ArrowRight className="size-5" aria-hidden="true" data-oid="472d05630f" /></button>
           </div>

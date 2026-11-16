@@ -45,13 +45,13 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
         data-video={project?.appearance === "video"}
         onClose={() => setProject(null)}
         onClick={(event) => { if (event.target === event.currentTarget) closeProject() }}
-        className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%_-_var(--ds-space-xl))] max-w-2xl overflow-y-auto rounded-[calc(var(--radius-xl)*4)] border border-accent bg-foreground p-ds-lg text-accent backdrop:bg-accent/60 backdrop:backdrop-blur-sm data-[has-preview=true]:max-w-6xl data-[video=true]:bg-background data-[video=true]:[--accent:var(--foreground)] data-[video=true]:backdrop:bg-background/80 md:p-ds-xl" data-oid="f12b4521d2"
+        className="sol-project-dialog fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%_-_var(--ds-space-xl))] max-w-2xl overflow-y-auto overscroll-contain rounded-[calc(var(--radius-xl)*4)] border border-accent bg-foreground p-ds-lg text-accent backdrop:bg-accent/60 backdrop:backdrop-blur-sm data-[has-preview=true]:max-w-6xl data-[video=true]:bg-background data-[video=true]:[--accent:var(--foreground)] data-[video=true]:backdrop:bg-background/80 md:p-ds-xl" data-oid="f12b4521d2"
       >
         {project && (
           <>
-            <div className="flex items-center justify-between gap-ds-md border-b border-accent/25 pb-ds-lg" data-oid="5c3ced946c">
+            <div className="flex items-center justify-between gap-ds-md border-b border-accent/25 pb-ds-lg max-lg:sticky max-lg:top-0 max-lg:z-10 max-lg:bg-inherit" data-oid="5c3ced946c">
               <p className="type-label uppercase" data-oid="1c722556f8">Sol / Project notes</p>
-              <button type="button" onClick={closeProject} data-video={project.appearance === "video"} className="ds-button ds-button-secondary border-accent/30 bg-transparent text-accent hover:bg-accent hover:text-foreground data-[video=true]:hover:text-background focus-visible:outline-accent" aria-label="Close project" data-oid="2674a0de42">
+              <button type="button" onClick={closeProject} data-video={project.appearance === "video"} className="ds-button ds-button-secondary shrink-0 border-accent/30 bg-transparent text-accent hover:bg-accent hover:text-foreground data-[video=true]:hover:text-background focus-visible:outline-accent max-lg:min-h-12 max-lg:min-w-12" aria-label="Close project" data-oid="2674a0de42">
                 <X className="size-5" data-oid="7497b62daf" />
               </button>
             </div>
@@ -73,8 +73,8 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
               <p className="type-label" data-oid="4c8afb375b">The full story is coming.</p>
               <p className="type-body mt-ds-sm text-accent/75" data-oid="e117090970">This concept is a place for a future project. Final imagery, films and process notes will live here.</p>
             </div>}
-            <a href={`mailto:hello@alexrivera.studio?subject=${encodeURIComponent(`Let's make something like ${project.title}`)}`} data-video={project.appearance === "video"} className="ds-button ds-button-primary mt-ds-xl bg-accent text-foreground hover:bg-accent/90 data-[video=true]:text-background focus-visible:outline-accent" data-oid="31d98a4e03">
-              Let's make something together <ArrowUpRight className="size-4" data-oid="8906684057" />
+            <a href={`mailto:hello@alexrivera.studio?subject=${encodeURIComponent(`Let's make something like ${project.title}`)}`} data-video={project.appearance === "video"} className="ds-button ds-button-primary mt-ds-xl bg-accent text-foreground hover:bg-accent/90 data-[video=true]:text-background focus-visible:outline-accent max-sm:min-h-12 max-sm:w-full max-sm:justify-between max-sm:whitespace-normal max-sm:text-left" data-oid="31d98a4e03">
+              Let's make something together <ArrowUpRight className="size-4 shrink-0" data-oid="8906684057" />
             </a>
             </div>
             </div>
