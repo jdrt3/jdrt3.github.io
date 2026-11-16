@@ -1,8 +1,11 @@
 import { ArrowLeft, ArrowRight, Film, MousePointer2 } from "lucide-react";
 import { useProjectCarousel } from "./useProjectCarousel";
+import { useProject } from "./ProjectContext";
+import { VideoProjectPreview } from "./VideoProjectPreview";
 
 export function VerticalReelsCarousel() {
   const carousel = useProjectCarousel();
+  const openProject = useProject();
 
   return (
     <section aria-labelledby="vertical-reels-title" className="mt-ds-2xl border-t border-accent/25 pt-ds-xl" data-oid="db2ae0f2dc" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
@@ -26,7 +29,7 @@ export function VerticalReelsCarousel() {
       </div>
 
       <div className="mt-ds-lg flex flex-wrap items-center justify-between gap-ds-sm border-b border-accent/20 pb-ds-md" data-oid="8a56549e16">
-        <p className="type-caption flex items-center gap-ds-sm" data-oid="f96dfc8c28" style={{ color: "#ffffff" }}><MousePointer2 className="size-4 shrink-0" aria-hidden="true" data-oid="f3401d3b29" />Click a video preview to play</p>
+        <p id="reels-playback-note" className="type-caption flex items-center gap-ds-sm" data-oid="f96dfc8c28" style={{ color: "#ffffff" }}><MousePointer2 className="size-4 shrink-0" aria-hidden="true" data-oid="f3401d3b29" />Play a preview, or click its title for video + notes</p>
         
       </div>
 
@@ -50,7 +53,7 @@ export function VerticalReelsCarousel() {
           </div>
           <div className="px-ds-sm pt-ds-lg" data-oid="118f03a3fe">
             <p className="type-caption mb-ds-sm uppercase" data-oid="7c6e3524e8" style={{ color: "#ffffff" }}>{"Vertical edit / Burnning concept"}</p>
-            <h4 id="reel-01-title" className="type-heading" data-oid="8148048ded" style={{ whiteSpace: "pre-wrap", color: "#ffffff" }}>{"RedBull Case \nStudy"}</h4>
+            <h4 id="reel-01-title" className="type-heading" data-oid="8148048ded" style={{ whiteSpace: "pre-wrap", color: "#ffffff" }}><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "RedBull Case Study", discipline: "Video editing / Burnning concept", format: "Vertical reel / 9:16", status: "Selected work", appearance: "video", description: "A vertical case-study edit for Burnning Concept centered on RedBull. A short-form presentation designed for portrait viewing; watch the complete reel here.", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1sQ3moJN8J14cz1f8xh9vmCuovrxKLQq9/preview" title="RedBull Case Study" portrait /> })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-pre-wrap rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-accent" data-oid="e5b904f6f8">{"RedBull Case \nStudy"}</button></h4>
           </div>
         </article>
 
@@ -73,7 +76,7 @@ export function VerticalReelsCarousel() {
           </div>
           <div className="px-ds-sm pt-ds-lg" data-oid="68a72bf713">
             <p className="type-caption mb-ds-sm uppercase" data-oid="ad7b78e3bc" style={{ color: "#ffffff" }}>{"Vertical edit / crustie boy"}</p>
-            <h4 id="reel-02-title" className="type-heading" data-oid="c37f2d1028" style={{ whiteSpace: "pre-wrap", color: "#ffffff" }}>{"Storefront\nReveal"}</h4>
+            <h4 id="reel-02-title" className="type-heading" data-oid="c37f2d1028" style={{ whiteSpace: "pre-wrap", color: "#ffffff" }}><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "Storefront Reveal", discipline: "Video editing / Crustie Boy", format: "Vertical reel / 9:16", status: "Selected work", appearance: "video", description: "A storefront reveal for Crustie Boy, presented as a vertical social edit. Watch the full reel for a closer look at the reveal.", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1BMawbAQWUw4RVPun2lDQ8iuHEHbZB_t9/preview" title="Storefront Reveal" portrait /> })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-pre-wrap rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-accent" data-oid="61172d4afa">{"Storefront\nReveal"}</button></h4>
           </div>
         </article>
 
@@ -96,7 +99,7 @@ export function VerticalReelsCarousel() {
           </div>
           <div className="px-ds-sm pt-ds-lg" data-oid="1b75be76ce">
             <p className="type-caption mb-ds-sm uppercase" data-oid="c9e17a15cd" style={{ color: "#ffffff" }}>{"Vertical edit / fullport university"}</p>
-            <h4 id="reel-03-title" className="type-heading" data-oid="22a498428c" style={{ color: "#ffffff" }}>{"Swing Trading Promo"}</h4>
+            <h4 id="reel-03-title" className="type-heading" data-oid="22a498428c" style={{ color: "#ffffff" }}><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "Swing Trading Promo", discipline: "Video editing / Fullport University", format: "Vertical reel / 9:16", status: "Selected work", appearance: "video", description: "A short-form promotional edit for Fullport University’s swing trading content. Presented in a vertical frame for social viewing, with the complete promo available here.", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1il8THsjP64vAWH03gktLsV0jHKunX9I9/preview" title="Swing Trading Promo" portrait /> })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-accent" data-oid="bcac80c23c">Swing Trading Promo</button></h4>
           </div>
         </article>
 
@@ -119,7 +122,7 @@ export function VerticalReelsCarousel() {
           </div>
           <div className="px-ds-sm pt-ds-lg" data-oid="b6c5d6feaf">
             <p className="type-caption mb-ds-sm uppercase" data-oid="0c0f884420" style={{ color: "#ffffff" }}>{"Vertical edit / THORN"}</p>
-            <h4 id="reel-04-title" className="type-heading" data-oid="a537582e71" style={{ color: "#ffffff" }}>{"\"Adjustment\" Song Promo"}</h4>
+            <h4 id="reel-04-title" className="type-heading" data-oid="a537582e71" style={{ color: "#ffffff" }}><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: '"Adjustment" Song Promo', discipline: "Video editing / THORN", format: "Vertical reel / 9:16", status: "Selected work", appearance: "video", description: 'A vertical song promo for THORN’s “Adjustment.” A short-form companion to the track, bringing the music into a portrait-format edit.', preview: <VideoProjectPreview src="https://drive.google.com/file/d/1eDAWGDgFBvgJJlwKuKZJznpvdnWWRhSM/preview" title='"Adjustment" Song Promo' portrait /> })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-accent" data-oid="7b97a31b9e">{"\"Adjustment\" Song Promo"}</button></h4>
           </div>
         </article>
 
@@ -141,7 +144,7 @@ export function VerticalReelsCarousel() {
           </div>
           <div className="px-ds-sm pt-ds-lg" data-oid="ac3c6a29f3">
             <p className="type-caption mb-ds-sm uppercase" data-oid="7e4a75d581" style={{ color: "#ffffff" }}>Vertical edit / 05</p>
-            <h4 id="reel-05-title" className="type-heading" data-oid="f6aaa14059" style={{ color: "#ffffff" }}>Reel 05</h4>
+            <h4 id="reel-05-title" className="type-heading" data-oid="f6aaa14059" style={{ color: "#ffffff" }}><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "Reel 05", discipline: "Video editing / Vertical reels", format: "Vertical reel / 9:16", status: "Selected work", appearance: "video", description: "The fifth film in the vertical reels collection. Watch the complete short-form edit here, presented in its portrait format for small-screen storytelling.", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1kEVwq6RLlNdy3FbV_UQifbBj5NBHsFhH/preview" title="Reel 05" portrait /> })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-accent" data-oid="c604db7439">Reel 05</button></h4>
           </div>
         </article>
 
@@ -160,7 +163,7 @@ export function VerticalReelsCarousel() {
           </div>
           <div className="px-ds-sm pt-ds-lg" data-oid="c688e9a15b">
             <p className="type-caption mb-ds-sm uppercase" data-oid="1deb1f2469" style={{ color: "#ffffff" }}>Vertical edit / 06</p>
-            <h4 id="reel-06-title" className="type-heading" data-oid="250c5d0ec1" style={{ color: "#ffffff" }}>Reel 06</h4>
+            <h4 id="reel-06-title" className="type-heading" data-oid="250c5d0ec1" style={{ color: "#ffffff" }}><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "Reel 06", discipline: "Video editing / Vertical reels", format: "Vertical reel / 9:16", status: "Coming soon", appearance: "video", description: "The next addition to the vertical reels collection. This project is coming soon; its video and full project notes will appear here once available." })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-accent" data-oid="1b52d6ceca">Reel 06</button></h4>
             <p className="type-caption mt-ds-md inline-block rounded-full border border-dashed border-accent/20 px-ds-md py-ds-sm" data-oid="5abf8ecc4b" style={{ color: "#ffffff" }}>Coming soon</p>
           </div>
         </article>

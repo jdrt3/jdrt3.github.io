@@ -5,6 +5,7 @@ import { useProject } from "./ProjectContext";
 import { useProjectCarousel } from "./useProjectCarousel";
 import { VerticalReelsCarousel } from "./VerticalReelsCarousel";
 import { VideoAtmosphere } from "./VideoAtmosphere";
+import { VideoProjectPreview } from "./VideoProjectPreview";
 
 export function VideoSection() {
   const openProject = useProject();
@@ -25,7 +26,7 @@ export function VideoSection() {
         </div>
 
         <div className="mt-ds-xl flex items-center justify-between gap-ds-md" data-oid="efc92a00c0">
-          <p className="type-caption uppercase" data-oid="69a1ad1ecf" style={{ color: "#ffffff" }}>03 projects / Scroll to explore</p>
+          <p className="type-caption uppercase" data-oid="69a1ad1ecf" style={{ color: "#ffffff" }}>03 projects / Click a title for preview + notes</p>
           <div className="flex gap-ds-sm" data-oid="b110cb2ea9">
             <button type="button" aria-label="Previous video editing projects" aria-controls="video-projects" disabled={!carousel.canGoBack} onClick={() => carousel.move(-1)} className="ds-button ds-button-secondary size-12 shrink-0 rounded-full border-accent/40 bg-transparent p-ds-sm text-accent hover:border-accent hover:bg-accent hover:text-background focus-visible:outline-accent" data-oid="418435c4f3"><ArrowLeft className="size-5" aria-hidden="true" data-oid="ddc484e7e9" /></button>
             <button type="button" aria-label="Next video editing projects" aria-controls="video-projects" disabled={!carousel.canGoForward} onClick={() => carousel.move(1)} className="ds-button ds-button-secondary size-12 shrink-0 rounded-full border-accent/40 bg-transparent p-ds-sm text-accent hover:border-accent hover:bg-accent hover:text-background focus-visible:outline-accent" data-oid="b27aeef253"><ArrowRight className="size-5" aria-hidden="true" data-oid="472d05630f" /></button>
@@ -44,7 +45,7 @@ export function VideoSection() {
               
             </div>
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="0692d19728">
-              <div data-oid="9ac12aa833"><h3 className="type-heading" data-oid="d121e743f6" style={{ color: "#ffffff" }}>{"\"Eyes Open\" Music Video"}</h3><p className="type-caption mt-ds-sm uppercase" data-oid="b566a366e3" style={{ color: "#ffffff" }}>{"THORN"}</p></div>
+              <div data-oid="9ac12aa833"><h3 className="type-heading" data-oid="d121e743f6" style={{ color: "#ffffff" }}><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: '"Eyes Open" Music Video', discipline: "Video editing / THORN", format: "Music video / Landscape", status: "Selected work", appearance: "video", description: 'The music video for THORN’s “Eyes Open.” Watch the full edit and explore the connection between the music and its visual story.', preview: <VideoProjectPreview src="https://drive.google.com/file/d/1e4wBIolycVUZiJWxzBwB796-RpQBVDSK/preview" title='"Eyes Open" Music Video' /> })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-accent" data-oid="8c50b4f1b6">{"\"Eyes Open\" Music Video"}</button></h3><p className="type-caption mt-ds-sm uppercase" data-oid="b566a366e3" style={{ color: "#ffffff" }}>{"THORN"}</p></div>
               <span className="type-caption pt-ds-sm" data-oid="27ddb46f4a" style={{ color: "#ffffff" }}>V—01</span>
             </div>
           </article>
@@ -60,7 +61,7 @@ export function VideoSection() {
                 className="block h-full w-full border-0" data-oid="bc2ff6706d" />
             </div>
             <div className="mt-ds-lg flex items-start justify-between gap-ds-sm" data-oid="bbdb26d599">
-              <div data-oid="1386bd26de"><h3 className="type-heading" data-oid="238f0dce70" style={{ color: "#ffffff" }}>{"Live Session Podcast EP. 1"}</h3><p className="type-caption mt-ds-sm uppercase" data-oid="8195bac8eb" style={{ color: "#ffffff" }}>{"DAD SQUAD SOLUTIONS"}</p></div>
+              <div data-oid="1386bd26de"><h3 className="type-heading" data-oid="238f0dce70" style={{ color: "#ffffff" }}><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "Live Session Podcast EP. 1", discipline: "Video editing / Dad Squad Solutions", format: "Podcast / Landscape", status: "Selected work", appearance: "video", description: "Episode one of the Live Session Podcast for Dad Squad Solutions. Watch the session in a larger player, with the conversation at the center of the edit.", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1z-tqoaxA8rPoPuf4YlDF7f5ICmmjhAZQ/preview" title="Live Session Podcast EP. 1" /> })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-accent" data-oid="6847847563">Live Session Podcast EP. 1</button></h3><p className="type-caption mt-ds-sm uppercase" data-oid="8195bac8eb" style={{ color: "#ffffff" }}>{"DAD SQUAD SOLUTIONS"}</p></div>
               <span className="type-caption shrink-0 pt-ds-sm" data-oid="51448ef793" style={{ color: "#ffffff" }}>V—02</span>
             </div>
           </article>
@@ -72,7 +73,7 @@ export function VideoSection() {
               <span className="absolute bottom-ds-lg right-ds-lg flex size-10 items-center justify-center rounded-full bg-foreground text-background transition-transform group-hover:-translate-y-1" data-oid="070a4b55fc"><ArrowUpRight className="size-5" data-oid="77c61e1c4e" /></span>
             </button>
             <div className="mt-ds-lg flex items-start justify-between gap-ds-sm" data-oid="8ba0308c03">
-              <div data-oid="920f6e3eab"><h3 className="type-heading" data-oid="7e2eb02303" style={{ color: "#ffffff" }}>City in Blue</h3><p className="type-caption mt-ds-sm uppercase" data-oid="856c10640b" style={{ color: "#ffffff" }}>Editing · Sound design</p></div>
+              <div data-oid="920f6e3eab"><h3 className="type-heading" data-oid="7e2eb02303" style={{ color: "#ffffff" }}><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "City in Blue", discipline: "Video editing", format: "Brand film / 16:9 + 9:16", appearance: "video", description: "A visual love letter to urban geometry. This brand-film concept pairs architectural detail with precise cuts, layered sound and an unmistakably blue point of view. The film preview is coming soon." })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-accent" data-oid="aa05d8f7c0">City in Blue</button></h3><p className="type-caption mt-ds-sm uppercase" data-oid="856c10640b" style={{ color: "#ffffff" }}>Editing · Sound design</p></div>
               <span className="type-caption shrink-0 pt-ds-sm" data-oid="8d2adb05ea" style={{ color: "#ffffff" }}>V—03</span>
             </div>
           </article>
