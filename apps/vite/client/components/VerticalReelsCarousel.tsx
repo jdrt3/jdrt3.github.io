@@ -35,29 +35,29 @@ export function VerticalReelsCarousel() {
           <div className="aspect-[9/16] overflow-hidden rounded-md border border-foreground/20 bg-muted" data-oid="f101e2b304">
             <iframe src="https://drive.google.com/file/d/1BMawbAQWUw4RVPun2lDQ8iuHEHbZB_t9/preview" title="Storefront Reveal — play preview" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen className="block h-full w-full border-0" data-oid="235c5974f8" />
           </div>
-          <p className="type-caption mb-ds-sm mt-ds-lg uppercase text-foreground/60" data-oid="e0ff3e5a14">02 / Crustie Boy</p>
+          <p className="type-caption mb-ds-sm mt-ds-lg uppercase text-foreground/60" data-oid="e0ff3e5a14" style={{ fontFamily: "Poppins" }}>02 / Crustie Boy</p>
           <h4 className="type-body font-bold" data-oid="91ca180b81"><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "Storefront Reveal", notes: <StorefrontNotes />, appearance: "video", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1BMawbAQWUw4RVPun2lDQ8iuHEHbZB_t9/preview" title="Storefront Reveal" portrait /> })} className="flex w-full cursor-pointer items-start justify-between gap-ds-sm text-left text-foreground hover:underline" data-oid="add61e46c5">{"STOREFRONT REVEAL"}<ArrowUpRight className="size-5 shrink-0" data-oid="1094cd3946" /></button></h4>
         </article>
         <article className="min-w-0 shrink-0 basis-[78%] sm:basis-[40%] lg:basis-[22%]" data-oid="1642ebf8f3">
           <div className="aspect-[9/16] overflow-hidden rounded-md border border-foreground/20 bg-muted" data-oid="0c65739a08">
             <iframe src="https://drive.google.com/file/d/1il8THsjP64vAWH03gktLsV0jHKunX9I9/preview" title="Swing Trading Promo — play preview" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen className="block h-full w-full border-0" data-oid="02a1a26047" />
           </div>
-          <p className="type-caption mb-ds-sm mt-ds-lg uppercase text-foreground/60" data-oid="ea4c04f3e7">03 / Promotional edit</p>
-          <h4 className="type-body font-bold" data-oid="ef5d790740"><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "Swing Trading Promo", notes: <SwingTradingNotes />, appearance: "video", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1il8THsjP64vAWH03gktLsV0jHKunX9I9/preview" title="Swing Trading Promo" portrait /> })} className="flex w-full cursor-pointer items-start justify-between gap-ds-sm text-left text-foreground hover:underline" data-oid="85dab5546e">Swing Trading Promo <ArrowUpRight className="size-5 shrink-0" data-oid="21f71b51b8" /></button></h4>
+          <p className="type-caption mb-ds-sm mt-ds-lg uppercase text-foreground/60" data-oid="ea4c04f3e7" style={{ fontFamily: "Poppins" }}>03 / Promotional edit</p>
+          <h4 className="type-body font-bold" data-oid="ef5d790740"><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "Swing Trading Promo", notes: <SwingTradingNotes />, appearance: "video", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1il8THsjP64vAWH03gktLsV0jHKunX9I9/preview" title="Swing Trading Promo" portrait /> })} className="flex w-full cursor-pointer items-start justify-between gap-ds-sm text-left text-foreground hover:underline" data-oid="85dab5546e">{"SWING TRADING UNIVERSITY PROMO"}<ArrowUpRight className="size-5 shrink-0" data-oid="21f71b51b8" /></button></h4>
         </article>
         <article className="min-w-0 shrink-0 basis-[78%] sm:basis-[40%] lg:basis-[22%]" data-oid="b5067775cc">
           <div className="aspect-[9/16] overflow-hidden rounded-md border border-foreground/20 bg-muted" data-oid="a293c9a21d">
             <iframe src="https://drive.google.com/file/d/1eDAWGDgFBvgJJlwKuKZJznpvdnWWRhSM/preview" title="Adjustment song promo — play preview" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen className="block h-full w-full border-0" data-oid="d53ce87f6d" />
           </div>
-          <p className="type-caption mb-ds-sm mt-ds-lg uppercase text-foreground/60" data-oid="118f03a3fe">04 / Music in motion</p>
+          <p className="type-caption mb-ds-sm mt-ds-lg uppercase text-foreground/60" data-oid="118f03a3fe" style={{ fontFamily: "Poppins" }}>04 / Music in motion</p>
           <h4 className="type-body font-bold" data-oid="1a13d1e63b"><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: '“Adjustment” Song Promo', notes: <AdjustmentNotes />, appearance: "video", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1eDAWGDgFBvgJJlwKuKZJznpvdnWWRhSM/preview" title="Adjustment Song Promo" portrait /> })} className="flex w-full cursor-pointer items-start justify-between gap-ds-sm text-left text-foreground hover:underline" data-oid="be4a6888b4">{"\"ADJUSTMENT\" SONG PROMO"}<ArrowUpRight className="size-5 shrink-0" data-oid="ac1579e0fc" /></button></h4>
         </article>
         <article className="min-w-0 shrink-0 basis-[78%] sm:basis-[40%] lg:basis-[22%]" data-oid="230f018f4b">
           <div className="aspect-[9/16] overflow-hidden rounded-md border border-foreground/20 bg-muted" data-oid="fe32b41057">
             <iframe src="https://drive.google.com/file/d/1kEVwq6RLlNdy3FbV_UQifbBj5NBHsFhH/preview" title="Reel 05 — play preview" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen className="block h-full w-full border-0" data-oid="291bd1f403" />
           </div>
-          <p className="type-caption mb-ds-sm mt-ds-lg uppercase text-foreground/60" data-oid="06f8c27042">05 / Vertical edit</p>
-          <h4 className="type-body font-bold" data-oid="098ef019c8"><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "Reel 05", notes: <ReelFiveNotes />, appearance: "video", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1kEVwq6RLlNdy3FbV_UQifbBj5NBHsFhH/preview" title="Reel 05" portrait /> })} className="flex w-full cursor-pointer items-start justify-between gap-ds-sm text-left text-foreground hover:underline" data-oid="67004617e9">Reel 05 <ArrowUpRight className="size-5 shrink-0" data-oid="65d792aae7" /></button></h4>
+          <p className="type-caption mb-ds-sm mt-ds-lg uppercase text-foreground/60" data-oid="06f8c27042" style={{ fontFamily: "Poppins" }}>05 / Vertical edit</p>
+          <h4 className="type-body font-bold" data-oid="098ef019c8"><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "Reel 05", notes: <ReelFiveNotes />, appearance: "video", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1kEVwq6RLlNdy3FbV_UQifbBj5NBHsFhH/preview" title="Reel 05" portrait /> })} className="flex w-full cursor-pointer items-start justify-between gap-ds-sm text-left text-foreground hover:underline" data-oid="67004617e9">{"DESIGNING A COFFEE BRAND'S IDENTITY"}<ArrowUpRight className="size-5 shrink-0" data-oid="65d792aae7" /></button></h4>
         </article>
       </div>
     </section>);
