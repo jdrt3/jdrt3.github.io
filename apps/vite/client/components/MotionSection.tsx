@@ -46,30 +46,30 @@ export function MotionSection() {
               <div data-oid="bdbf614dab">
                 <h3 className="type-heading" data-oid="d51bada6de">
                   <button type="button" aria-haspopup="dialog"
-                    onKeyDownCapture={(event) => {
-                      if (!event.currentTarget.isContentEditable || event.key !== " " || event.ctrlKey || event.metaKey || event.altKey) return;
-                      // Keep Space as text input while the editor owns this button.
+                  onKeyDownCapture={(event) => {
+                    if (!event.currentTarget.isContentEditable || event.key !== " " || event.ctrlKey || event.metaKey || event.altKey) return;
+                    // Keep Space as text input while the editor owns this button.
+                    event.preventDefault();
+                    event.stopPropagation();
+                    event.currentTarget.ownerDocument.execCommand("insertText", false, " ");
+                  }}
+                  onKeyUpCapture={(event) => {
+                    if (!event.currentTarget.isContentEditable || event.key !== " ") return;
+                    event.preventDefault();
+                    event.stopPropagation();
+                  }}
+                  onClick={(event) => {
+                    if (event.currentTarget.isContentEditable) {
                       event.preventDefault();
-                      event.stopPropagation();
-                      event.currentTarget.ownerDocument.execCommand("insertText", false, " ");
-                    }}
-                    onKeyUpCapture={(event) => {
-                      if (!event.currentTarget.isContentEditable || event.key !== " ") return;
-                      event.preventDefault();
-                      event.stopPropagation();
-                    }}
-                    onClick={(event) => {
-                      if (event.currentTarget.isContentEditable) {
-                        event.preventDefault();
-                        return;
-                      }
-                      openProject({
-                    title: 'Crustie Boy "Make it Fizzy"',
-                    notes: <MakeItFizzyNotes />,
-                    appearance: "video",
-                    preview: <MotionProjectPreview src={assetPath("mercury-assets/urn_aaid_sc_AP_6c304dd7-e3c1-4fed-a162-7b34072f687d-170826_crustieboy_motiongraphic1.mp4")} title={'Crustie Boy "Make it Fizzy"'} />
-                      });
-                    }} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-foreground" style={{ whiteSpace: "pre-wrap" }} data-oid="bebaf2144f">MAKE</button>
+                      return;
+                    }
+                    openProject({
+                      title: 'Crustie Boy "Make it Fizzy"',
+                      notes: <MakeItFizzyNotes />,
+                      appearance: "video",
+                      preview: <MotionProjectPreview src={assetPath("mercury-assets/urn_aaid_sc_AP_6c304dd7-e3c1-4fed-a162-7b34072f687d-170826_crustieboy_motiongraphic1.mp4")} title={'Crustie Boy "Make it Fizzy"'} />
+                    });
+                  }} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-foreground" style={{ whiteSpace: "pre-wrap" }} data-oid="bebaf2144f">{"MAKE IT FIZZY"}</button>
                 </h3>
                 <p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="7ab01d32ca">Looping · Starts muted</p>
               </div>
