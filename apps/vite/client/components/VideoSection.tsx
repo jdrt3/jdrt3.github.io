@@ -34,8 +34,8 @@ export function VideoSection() {
             </div>
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="4a896488be">
               <div data-oid="c4e9284cb3">
-                <p className="type-caption mb-ds-sm uppercase text-foreground/60" data-oid="27b6351587">Music video / THORN</p>
-                <h3 className="type-heading" data-oid="f0fcf26057"><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: '“Eyes Open” Music Video', notes: <EyesOpenNotes />, appearance: "video", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1e4wBIolycVUZiJWxzBwB796-RpQBVDSK/preview" title="Eyes Open music video" /> })} className="cursor-pointer text-left hover:underline focus-visible:outline-2 focus-visible:outline-foreground" data-oid="53957f3420">“Eyes Open”</button></h3>
+                <p className="type-caption mb-ds-sm uppercase text-foreground/60" data-oid="27b6351587" style={{ color: "#ff4d1f" }}>Music video / THORN</p>
+                <h3 className="type-heading" data-oid="f0fcf26057"><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: '“Eyes Open” Music Video', notes: <EyesOpenNotes />, appearance: "video", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1e4wBIolycVUZiJWxzBwB796-RpQBVDSK/preview" title="Eyes Open music video" /> })} className="cursor-pointer text-left hover:underline focus-visible:outline-2 focus-visible:outline-foreground" data-oid="53957f3420" style={{ width: "914px" }}>{"“EYES OPEN”"}</button></h3>
               </div>
               <span className="type-caption shrink-0 text-foreground/65" data-oid="ab9ce24b68">V—01 <ArrowUpRight className="mt-ds-sm ml-auto size-5" data-oid="e7d7f56a77" /></span>
             </div>
