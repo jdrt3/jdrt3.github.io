@@ -2,7 +2,6 @@ import { SiteNav } from "../components/SiteNav"
 import { Hero } from "../components/Hero"
 import { VideoSection } from "../components/VideoSection"
 import { MotionSection } from "../components/MotionSection"
-import { GraphicSection } from "../components/GraphicSection"
 import { ContactFooter } from "../components/ContactFooter"
 import { ProjectProvider } from "../components/ProjectContext"
 import "../portfolio.css"
@@ -15,8 +14,9 @@ export default function Index() {
       <Hero />
       <VideoSection />
       <MotionSection />
-      <GraphicSection />
-      <ContactFooter />
+      <div id="graphic" className="scroll-mt-ds-3xl" data-oid="7d108b2430">
+        <ContactFooter />
+      </div>
     </main>
     </ProjectProvider>
   )

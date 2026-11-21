@@ -25,7 +25,7 @@ export function GraphicSection() {
       id="graphic"
       aria-labelledby="project-cta-heading"
       className="relative isolate scroll-mt-ds-3xl overflow-hidden bg-accent py-ds-2xl text-accent-foreground lg:scroll-mt-ds-2xl lg:py-ds-3xl"
-      data-oid="7862283366" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true"
+      data-oid="7862283366" data-oid-component-root="true"
     >
       <div
         aria-hidden="true"
