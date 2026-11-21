@@ -11,7 +11,7 @@ export function MotionSection() {
   const carousel = useProjectCarousel();
 
   return (
-    <section id="motion" className="relative scroll-mt-ds-3xl overflow-hidden border-y border-border bg-card py-ds-2xl text-foreground lg:scroll-mt-ds-2xl lg:py-ds-3xl" data-oid="5b3bd3a238" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
+    <section id="motion" className="relative scroll-mt-ds-3xl overflow-hidden border-y border-border bg-card py-ds-2xl text-foreground lg:scroll-mt-ds-2xl lg:py-ds-3xl" data-oid="5b3bd3a238" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" style={{ borderColor: "#000000", backgroundColor: "#000000" }}>
       <div className="pointer-events-none absolute -right-1/4 top-0 aspect-square w-1/2 rounded-full border border-foreground/10" data-oid="fd80f8bf46" />
       <div className="relative mx-auto min-w-0 max-w-[2400px] px-ds-lg sm:px-ds-xl lg:px-ds-2xl 2xl:px-ds-3xl" data-oid="db23c18355">
         <div className="flex items-center justify-between border-t border-foreground/40 pt-ds-md" data-oid="dfd98fff43">

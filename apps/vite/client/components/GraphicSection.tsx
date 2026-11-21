@@ -8,7 +8,7 @@ export function GraphicSection() {
   const openProject = useProject();
 
   return (
-    <section id="graphic" aria-labelledby="graphic-heading" className="relative isolate scroll-mt-ds-3xl overflow-hidden bg-accent py-ds-2xl text-accent-foreground lg:scroll-mt-ds-2xl lg:py-ds-3xl" data-oid="d5f812360c" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
+    <section id="graphic" aria-labelledby="graphic-heading" className="relative isolate scroll-mt-ds-3xl overflow-hidden bg-accent py-ds-2xl text-accent-foreground lg:scroll-mt-ds-2xl lg:py-ds-3xl" data-oid="d5f812360c" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" style={{ backgroundColor: "#000000" }}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{ background: "radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--foreground) 14%, transparent), transparent 60%), radial-gradient(ellipse at 0% 100%, color-mix(in srgb, var(--background) 24%, transparent), transparent 65%)" }} data-oid="2a63bd3087" />
       <div className="mx-auto min-w-0 max-w-[2400px] px-ds-lg sm:px-ds-xl lg:px-ds-2xl 2xl:px-ds-3xl" data-oid="43ae9db93b">
         <div className="flex items-center justify-between border-t border-accent-foreground/40 pt-ds-md" data-oid="ecaaeee253">
@@ -135,6 +135,6 @@ export function GraphicSection() {
           <p className="type-caption uppercase" data-oid="9351ead822">Identity / Typography / Print</p>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 }
