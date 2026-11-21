@@ -16,8 +16,8 @@ export function Hero() {
         <div className="grid items-end gap-ds-xl pb-ds-xl pt-ds-xl lg:grid-cols-12 lg:pb-ds-2xl" data-oid="caaa798bbe">
           <h1 className="type-heading md:font-display md:text-display md:font-extrabold md:tracking-[var(--text-display--letter-spacing)] lg:col-span-9" data-oid="d70014f1ab">{"\"AND HE SAW THAT"}<br data-oid="ec819b8bc1" />{"IT WAS "}<span className="text-primary" data-oid="a9e32e6843" style={{ color: "#5e00ff" }}>{"GOOD.\""}</span></h1>
           <div className="flex flex-col items-start gap-ds-lg lg:col-span-3 lg:pb-ds-sm" data-oid="4ee0ebdac0">
-            <p className="type-body max-w-xs text-muted-foreground" data-oid="a8623911da">Video editor. Motion designer.<br data-oid="41963cdbd0" />Visual storyteller. Turning good ideas into things you can’t ignore.</p>
-            <a href="#video" className="type-label inline-flex items-center gap-ds-lg uppercase text-foreground hover:text-primary" data-oid="a89cd0018d">Explore the work <ArrowDownRight className="size-5" data-oid="32096a8834" /></a>
+            <p className="type-body max-w-xs text-muted-foreground" data-oid="a8623911da" style={{ fontSize: "20px" }}>Video editor. Motion designer.<br data-oid="41963cdbd0" />Visual storyteller. Turning good ideas into things you can’t ignore.</p>
+            
           </div>
         </div>
         <button type="button" aria-haspopup="dialog" aria-label="Watch the Eyes Open music video" onClick={() => openProject({ title: '“Eyes Open” Music Video', notes: <EyesOpenNotes />, appearance: "video", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1e4wBIolycVUZiJWxzBwB796-RpQBVDSK/preview" title="Eyes Open" /> })} className="hero-film group relative flex aspect-[4/3] w-full cursor-pointer items-center justify-center overflow-hidden rounded-md border border-border bg-muted text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:aspect-[16/7]" data-oid="f70dae628e">
