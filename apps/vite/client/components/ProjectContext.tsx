@@ -34,7 +34,7 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
             <p className="type-label uppercase text-muted-foreground" data-oid="248a52d0ad"><span className="text-primary" data-oid="9d524e7c47">SOL</span> / Project notes</p>
             <button autoFocus type="button" onClick={closeProject} className="ds-button ds-button-secondary size-12 shrink-0 border-border bg-transparent p-ds-sm text-foreground hover:bg-muted hover:text-foreground" aria-label="Close project" data-oid="f4f146c63d"><X className="size-5" data-oid="4b0f6e18f7" /></button>
           </div>
-          <div data-has-preview={Boolean(project.preview)} className="data-[has-preview=true]:mt-ds-xl data-[has-preview=true]:grid data-[has-preview=true]:gap-ds-xl lg:data-[has-preview=true]:grid-cols-12" data-oid="df3c44ec6f" data-oid-text-editable="false" data-oid-text-source="expression:24784ce96418|element:div">
+          <div data-has-preview={Boolean(project.preview)} className="data-[has-preview=true]:mt-ds-xl data-[has-preview=true]:grid data-[has-preview=true]:gap-ds-xl lg:data-[has-preview=true]:grid-cols-12" data-oid="df3c44ec6f" data-oid-text-editable="false" data-oid-text-source="expression:cf8d0d3830cf|element:div">
             {project.preview && <figure className="min-w-0 overflow-hidden rounded-md lg:col-span-7 lg:self-center" aria-label={`${project.title} project preview`} data-oid="ae93c4c4b2">{project.preview}</figure>}
             <div data-has-preview={Boolean(project.preview)} className="min-w-0 lg:data-[has-preview=true]:col-span-5 lg:data-[has-preview=true]:self-center" data-oid="52941c6b6e">
               <div style={{ "--accent": "var(--foreground)" } as CSSProperties} data-oid="3d491c7be3">{project.notes}</div>

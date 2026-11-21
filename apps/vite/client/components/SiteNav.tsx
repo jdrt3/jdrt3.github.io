@@ -13,7 +13,7 @@ export function SiteNav() {
     return () => document.removeEventListener("keydown", close);
   }, []);
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 text-foreground backdrop-blur-md" data-oid="f845286a03" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="element:div|expression:6c0970ddd25e">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/95 text-foreground backdrop-blur-md" data-oid="f845286a03" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="element:div|expression:5bbec7ea765f">
       <div className="mx-auto flex max-w-[2400px] items-center justify-between gap-ds-lg px-ds-lg py-ds-lg sm:px-ds-xl lg:px-ds-2xl 2xl:px-ds-3xl" data-oid="6a4fcaa057">
         <a href="#top" onClick={() => setMenuOpen(false)} className="flex items-center gap-ds-sm" aria-label="SOL — back to top" data-oid="fdc7452852"><SunMark className="size-9 text-primary" /><span className="type-heading" data-oid="ed7f4d4258">sol.</span></a>
         <p className="type-caption hidden uppercase text-muted-foreground xl:block" data-oid="0625d07191">Ideas with purpose. Work with soul.</p>
