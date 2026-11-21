@@ -33,7 +33,7 @@ export function MotionSection() {
           </div>
         </div>
         <div id="motion-projects" ref={carousel.trackRef} onScroll={carousel.onScroll} onKeyDown={carousel.onKeyDown} tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Motion design projects. Scroll horizontally or use the left and right arrow keys." className="sol-project-carousel mt-ds-lg flex snap-x snap-mandatory items-start gap-ds-lg overflow-x-auto overscroll-x-contain py-ds-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground" data-oid="1a471931ec">
-          {/* The replacement poster shares its neighbors' portrait frame. */}
+          {/* The replacement poster fills the shared portrait frame without stretching. */}
           <article className="min-w-0 shrink-0 basis-[70%] snap-start sm:basis-[48.375%] lg:basis-[25.3125%]" data-oid="b1d2a0e50e">
             <MotionMedia
               kind="video"
@@ -60,6 +60,7 @@ export function MotionSection() {
             <MotionMedia
               kind="video"
               aspectRatio={9 / 16}
+              fit="cover"
               src={assetPath("mercury-assets/urn_aaid_sc_AP_3dc96992-7d7c-4a1f-a635-26c1d458a386-southeasterbluegrass_animatedposterdraft4.mp4")}
               title="Motion Study 02" />
             
