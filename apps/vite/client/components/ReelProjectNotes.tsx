@@ -4,13 +4,13 @@ export function RedBullNotes() {
     <>
       <p className="type-caption mt-ds-xl uppercase" data-oid="499feae70a">Video editing / Burnning concept</p>
       <h2 id="project-title" className="type-heading mt-ds-md" data-oid="67e1de2834">RedBull Case Study</h2>
-      <p id="project-description" className="type-body mt-ds-lg whitespace-pre-wrap text-accent/80" data-oid="74415939d2">A vertical case-study edit for Burnning Concept centered on RedBull. A short-form presentation designed for portrait viewing; watch the complete reel here.</p>
+      <p id="project-description" className="type-body mt-ds-lg whitespace-pre-wrap text-accent/80" data-oid="74415939d2">{"A case-study edutainment content for Burnning Concept centered on RedBull's branding and marketing."}</p>
       <dl className="my-ds-xl grid grid-cols-2 gap-ds-lg border-y border-accent/25 py-ds-lg" data-oid="4262e65faa">
         <div data-oid="2673618673"><dt className="type-caption uppercase text-accent/65" data-oid="66103fbeae">Format</dt><dd className="type-body mt-ds-xs whitespace-pre-wrap" data-oid="4a5fcafb97">Vertical reel / 9:16</dd></div>
         <div data-oid="7f46159669"><dt className="type-caption uppercase text-accent/65" data-oid="6d565952fe">Tools used</dt><dd className="type-body mt-ds-xs whitespace-pre-wrap" data-oid="a684de030f">Premiere</dd></div>
       </dl>
-    </>
-  );
+    </>);
+
 }
 
 export function StorefrontNotes() {
@@ -23,8 +23,8 @@ export function StorefrontNotes() {
         <div data-oid="b4c822110f"><dt className="type-caption uppercase text-accent/65" data-oid="f26d8c2aaf">Format</dt><dd className="type-body mt-ds-xs whitespace-pre-wrap" data-oid="6fd5adcb90">Vertical reel / 9:16</dd></div>
         <div data-oid="ec3fab2a33"><dt className="type-caption uppercase text-accent/65" data-oid="b0d4420578">Tools used</dt><dd className="type-body mt-ds-xs whitespace-pre-wrap" data-oid="c32d1007c2">Premiere</dd></div>
       </dl>
-    </>
-  );
+    </>);
+
 }
 
 export function SwingTradingNotes() {
@@ -37,8 +37,8 @@ export function SwingTradingNotes() {
         <div data-oid="768cffda9b"><dt className="type-caption uppercase text-accent/65" data-oid="24667bb9f7">Format</dt><dd className="type-body mt-ds-xs whitespace-pre-wrap" data-oid="d3fbc47ef7">Vertical reel / 9:16</dd></div>
         <div data-oid="a6940b26a8"><dt className="type-caption uppercase text-accent/65" data-oid="a385bbb9c6">Tools used</dt><dd className="type-body mt-ds-xs whitespace-pre-wrap" data-oid="a364997f44">Premiere</dd></div>
       </dl>
-    </>
-  );
+    </>);
+
 }
 
 export function AdjustmentNotes() {
@@ -51,8 +51,8 @@ export function AdjustmentNotes() {
         <div data-oid="ec23c5529c"><dt className="type-caption uppercase text-accent/65" data-oid="e7ee289c51">Format</dt><dd className="type-body mt-ds-xs whitespace-pre-wrap" data-oid="41d4197293">Vertical reel / 9:16</dd></div>
         <div data-oid="022928ea97"><dt className="type-caption uppercase text-accent/65" data-oid="6167b4545d">Tools used</dt><dd className="type-body mt-ds-xs whitespace-pre-wrap" data-oid="5d8d14a4ae">Premiere</dd></div>
       </dl>
-    </>
-  );
+    </>);
+
 }
 
 export function ReelFiveNotes() {
@@ -65,8 +65,8 @@ export function ReelFiveNotes() {
         <div data-oid="0e46e790c1"><dt className="type-caption uppercase text-accent/65" data-oid="1ba4e63dae">Format</dt><dd className="type-body mt-ds-xs whitespace-pre-wrap" data-oid="62757059ca">Vertical reel / 9:16</dd></div>
         <div data-oid="12c01019ee"><dt className="type-caption uppercase text-accent/65" data-oid="9dd92db4e5">Tools used</dt><dd className="type-body mt-ds-xs whitespace-pre-wrap" data-oid="1c1a909bc6">Premiere</dd></div>
       </dl>
-    </>
-  );
+    </>);
+
 }
 
 export function ReelSixNotes() {
@@ -79,6 +79,6 @@ export function ReelSixNotes() {
         <div data-oid="7faf526bbd"><dt className="type-caption uppercase text-accent/65" data-oid="03da8bb468">Format</dt><dd className="type-body mt-ds-xs whitespace-pre-wrap" data-oid="39785e1feb">Vertical reel / 9:16</dd></div>
         <div data-oid="408db988dd"><dt className="type-caption uppercase text-accent/65" data-oid="369b1cf449">Tools used</dt><dd className="type-body mt-ds-xs whitespace-pre-wrap" data-oid="90ff51f608">Premiere</dd></div>
       </dl>
-    </>
-  );
+    </>);
+
 }
