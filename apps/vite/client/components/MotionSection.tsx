@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, MoveUpRight } from "lucide-react";
 import { assetPath } from "../lib/assetPath";
 import { MotionMedia } from "./MotionMedia";
 import { MotionProjectPreview } from "./MotionProjectPreview";
+import { BadBoyPepperoniNotes, DofannNotes, GoodOrbitNotes, MakeItFizzyNotes } from "./MotionProjectNotes";
 import { useProject } from "./ProjectContext";
 import { useProjectCarousel } from "./useProjectCarousel";
 
@@ -42,11 +43,8 @@ export function MotionSection() {
                 <h3 className="type-heading" data-oid="d51bada6de">
                   <button type="button" aria-haspopup="dialog" onClick={() => openProject({
                     title: 'Crustie Boy "Make it Fizzy"',
-                    discipline: "Motion design / Crustie Boy",
-                    format: "Animated promo / Portrait",
-                    status: "Selected work",
+                    notes: <MakeItFizzyNotes />,
                     appearance: "video",
-                    description: 'A looping motion graphic for Crustie Boy’s "Make it Fizzy" promo. Watch the animation in a larger player to explore its timing, movement, and transitions.',
                     preview: <MotionProjectPreview src={assetPath("mercury-assets/urn_aaid_sc_AP_6c304dd7-e3c1-4fed-a162-7b34072f687d-170826_crustieboy_motiongraphic1.mp4")} title={'Crustie Boy "Make it Fizzy"'} />,
                   })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-foreground" data-oid="bebaf2144f">{"Crustie Boy \"Make it Fizzy\""}</button>
                 </h3>
@@ -67,11 +65,8 @@ export function MotionSection() {
                 <h3 className="type-heading" data-oid="513cb037f7">
                   <button type="button" aria-haspopup="dialog" onClick={() => openProject({
                     title: "Dofann Cheese Motion Logo",
-                    discipline: "Motion design / Dofann Cheese",
-                    format: "Animated logo / Landscape",
-                    status: "Selected work",
+                    notes: <DofannNotes />,
                     appearance: "video",
-                    description: "A motion-logo study for Dofann Cheese, bringing the brand identity into movement. Explore the animated reveal and transitions in a larger, looping preview.",
                     preview: <MotionProjectPreview src={assetPath("mercury-assets/urn_aaid_sc_AP_b2e92d74-5936-4c21-8c53-7a859fb83eb4-burnningconcept_dofanndraft4.mp4")} title="Dofann Cheese Motion Logo" />,
                   })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-foreground" data-oid="468e3c025b">Dofann Cheese Motion Logo</button>
                 </h3>
@@ -100,11 +95,8 @@ export function MotionSection() {
                 <h3 className="type-heading" data-oid="e8d2a79a01">
                   <button type="button" aria-haspopup="dialog" onClick={() => openProject({
                     title: "Bad Boy Pepperoni Promo",
-                    discipline: "Motion design / Crustie Boy",
-                    format: "Halloween promo / Portrait",
-                    status: "Selected work",
+                    notes: <BadBoyPepperoniNotes />,
                     appearance: "video",
-                    description: "A Halloween-themed motion promo for Crustie Boy’s Bad Boy Pepperoni. Watch the full animation in a larger player, with looping playback and timeline controls to revisit each moment.",
                     preview: <MotionProjectPreview src={assetPath("mercury-assets/urn_aaid_sc_AP_ec0013bc-61be-4fb6-ae38-f90c4ae995be-291026_CrustieBoy_Halloween_draft3.mp4")} title="Bad Boy Pepperoni Promo" />,
                   })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-foreground" data-oid="9448fa750f">Bad Boy Pepperoni Promo</button>
                 </h3>
@@ -115,7 +107,7 @@ export function MotionSection() {
           </article>
 
           <article className="min-w-0 shrink-0 basis-[86%] snap-start lg:basis-[45%]" data-oid="0417f5307f">
-            <button type="button" aria-label="View In Good Orbit project" onClick={() => openProject({ title: "In Good Orbit", discipline: "Motion design", format: "Title sequence / 2D animation", description: "A geometric title-sequence concept where circles become trajectories, orbits become rhythms, and simple forms find unexpected connections. Built for a curious, ever-moving world." })} className="group relative flex aspect-square w-full cursor-pointer items-center justify-center overflow-hidden rounded-[calc(var(--radius-xl)*4)] bg-foreground p-ds-lg text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground" data-oid="cc068e25fd">
+            <button type="button" aria-label="View In Good Orbit project" onClick={() => openProject({ title: "In Good Orbit", notes: <GoodOrbitNotes /> })} className="group relative flex aspect-square w-full cursor-pointer items-center justify-center overflow-hidden rounded-[calc(var(--radius-xl)*4)] bg-foreground p-ds-lg text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground" data-oid="cc068e25fd">
               <span className="type-caption absolute left-ds-lg top-ds-lg uppercase" data-oid="f9a5b8b911">An exercise in connection</span>
               <svg viewBox="0 0 400 400" className="pointer-events-none w-full" aria-hidden="true" data-oid="d92879d506">
                 <g fill="none" stroke="currentColor" strokeWidth="2">
@@ -134,7 +126,7 @@ export function MotionSection() {
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md max-sm:flex-col max-sm:gap-ds-sm" data-oid="a9f6939e7e">
               <div data-oid="92cc1d0ec3">
                 <h3 className="type-heading" data-oid="06f9d33a1e">
-                  <button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "In Good Orbit", discipline: "Motion design", format: "Title sequence / 2D animation", appearance: "video", description: "A geometric title-sequence concept where circles become trajectories, orbits become rhythms, and simple forms find unexpected connections. Built for a curious, ever-moving world. The animated preview is coming soon." })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-foreground" data-oid="cd84e0f904">In Good Orbit</button>
+                  <button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "In Good Orbit", notes: <GoodOrbitNotes />, appearance: "video" })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-foreground" data-oid="cd84e0f904">In Good Orbit</button>
                 </h3>
                 <p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="e78b92e0b3">Title sequence · Concept</p>
               </div>
