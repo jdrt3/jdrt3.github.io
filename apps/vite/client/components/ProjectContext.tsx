@@ -64,10 +64,10 @@ export function ProjectProvider({ children }: {children: ReactNode;}) {
             <div data-has-preview={Boolean(project.preview)} className="min-w-0 lg:data-[has-preview=true]:col-span-5 lg:data-[has-preview=true]:self-center" data-oid="a54bcf448f" data-oid-text-editable="false" data-oid-text-source="element:p|element:h2|element:p|element:dl|expression:d4bef79b375c|element:a">
             <p className="type-caption mt-ds-xl uppercase" data-oid="b40a1ff9a2">{project.discipline}</p>
             <h2 id="project-title" className="type-heading mt-ds-md" data-oid="d462bb285e">{project.title}</h2>
-            <p id="project-description" className="type-body mt-ds-lg text-accent/80" data-oid="a017ac2f66">{"The music video for THORN’s “Eyes Open.” Created with a mixture of videography, post-production editing and AI tools such as Higgsfield.   "}</p>
+            <p id="project-description" className="type-body mt-ds-lg text-accent/80" data-oid="a017ac2f66">{"The first In-Person Episode for DSS featuring two pastors from their individual churches.   "}</p>
             <dl className="my-ds-xl grid grid-cols-2 gap-ds-lg border-y border-accent/25 py-ds-lg" data-oid="1ab7d2bf3b">
               <div data-oid="4443be6fb5"><dt className="type-caption uppercase text-accent/65" data-oid="80b58c012c">Format</dt><dd className="type-body mt-ds-xs" data-oid="3e644d7cb6">{project.format}</dd></div>
-              <div data-oid="60f1171aa7"><dt className="type-caption uppercase text-accent/65" data-oid="330c1aa9f4">{"TOOLS USED"}</dt><dd className="type-body mt-ds-xs" data-oid="12a202b12b" style={{ whiteSpace: "pre-wrap" }}>{"Premiere\nHiggsfield\nAfter Effects"}</dd></div>
+              <div data-oid="60f1171aa7"><dt className="type-caption uppercase text-accent/65" data-oid="330c1aa9f4">{"TOOLS USED"}</dt><dd className="type-body mt-ds-xs" data-oid="12a202b12b" style={{ whiteSpace: "pre-wrap" }}>{"Premiere\n"}</dd></div>
             </dl>
             {!project.preview && <div className="border-l-2 border-accent bg-accent/5 p-ds-lg" data-oid="a7ad3e7c82">
               <p className="type-label" data-oid="4c8afb375b">The full story is coming.</p>
