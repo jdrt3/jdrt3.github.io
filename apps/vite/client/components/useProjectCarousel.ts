@@ -1,10 +1,28 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import type { KeyboardEvent } from "react"
 
-export function useProjectCarousel() {
+export function useProjectCarousel({ paged = false }: { paged?: boolean } = {}) {
   const trackRef = useRef<HTMLDivElement>(null)
   const [canGoBack, setCanGoBack] = useState(false)
   const [canGoForward, setCanGoForward] = useState(false)
+
+  const move = useCallback((direction: -1 | 1) => {
+    const track = trackRef.current
+    if (!track) return
+    const maxScroll = track.scrollWidth - track.clientWidth
+    const trackLeft = track.getBoundingClientRect().left
+    const positions = Array.from(track.children).map((child) =>
+      Math.min(maxScroll, Math.max(0, child.getBoundingClientRect().left - trackLeft + track.scrollLeft)),
+    )
+    const target = direction === 1
+      ? positions.find((position) => position > track.scrollLeft + 2) ?? maxScroll
+      : positions.reverse().find((position) => position < track.scrollLeft - 2) ?? 0
+
+    track.scrollTo({
+      left: target,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    })
+  }, [])
 
   const updateControls = useCallback(() => {
     const track = trackRef.current
@@ -38,6 +56,17 @@ export function useProjectCarousel() {
 
     let frame: number | null = null
     let pendingLeft: number | null = null
+    let wheelIdleTimer: number | undefined
+    let wheelDistance = 0
+    let wheelLocked = false
+
+    function releaseAfterGesture() {
+      window.clearTimeout(wheelIdleTimer)
+      wheelIdleTimer = window.setTimeout(() => {
+        wheelDistance = 0
+        wheelLocked = false
+      }, 220)
+    }
 
     function onWheel(event: WheelEvent) {
       // Leave browser zoom and editable controls alone. Use a native,
@@ -53,6 +82,29 @@ export function useProjectCarousel() {
         ? event.deltaX
         : event.deltaY
       const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? track!.clientWidth : 1
+
+      if (paged) {
+        if (!delta) return
+        // Treat a wheel/trackpad gesture as one slide, including its momentum.
+        // Other portfolio carousels retain their continuous scrolling behavior.
+        if (wheelLocked) {
+          event.preventDefault()
+          releaseAfterGesture()
+          return
+        }
+        const direction = delta > 0 ? 1 : -1
+        const left = track!.scrollLeft
+        if ((direction === -1 && left <= 2) || (direction === 1 && left >= maxScroll - 2)) return
+        event.preventDefault()
+        releaseAfterGesture()
+        wheelDistance += delta * unit
+        if (Math.abs(wheelDistance) >= 24) {
+          wheelLocked = true
+          move(wheelDistance > 0 ? 1 : -1)
+        }
+        return
+      }
+
       const currentLeft = pendingLeft ?? track!.scrollLeft
       const nextLeft = Math.max(0, Math.min(maxScroll, currentLeft + delta * unit))
 
@@ -76,26 +128,9 @@ export function useProjectCarousel() {
     return () => {
       track.removeEventListener("wheel", onWheel)
       if (frame !== null) window.cancelAnimationFrame(frame)
+      window.clearTimeout(wheelIdleTimer)
     }
-  }, [])
-
-  function move(direction: -1 | 1) {
-    const track = trackRef.current
-    if (!track) return
-    const maxScroll = track.scrollWidth - track.clientWidth
-    const trackLeft = track.getBoundingClientRect().left
-    const positions = Array.from(track.children).map((child) =>
-      Math.min(maxScroll, Math.max(0, child.getBoundingClientRect().left - trackLeft + track.scrollLeft)),
-    )
-    const target = direction === 1
-      ? positions.find((position) => position > track.scrollLeft + 2) ?? maxScroll
-      : positions.reverse().find((position) => position < track.scrollLeft - 2) ?? 0
-
-    track.scrollTo({
-      left: target,
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-    })
-  }
+  }, [paged, move])
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.target !== event.currentTarget) return

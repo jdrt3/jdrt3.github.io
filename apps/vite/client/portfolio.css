@@ -46,13 +46,16 @@
   display: none;
 }
 
-@media (width >= 64rem) {
-  /* The film rail fits two complete cards, so neither project should be
-     hidden by the shared edge fade used by the other carousels. */
-  .sol-portfolio #video-projects {
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
+.sol-portfolio #video-projects {
+  /* A single complete film per page, with no fade across its edges. */
+  scroll-snap-type: x mandatory;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.sol-portfolio #video-projects > article {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
 /* Keep the authored desktop composition, but release its fixed copy width
