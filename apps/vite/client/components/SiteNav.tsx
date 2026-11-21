@@ -7,7 +7,7 @@ export function SiteNav() {
   const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const close = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { setMenuOpen(false); menuButton.current?.focus(); }
+      if (event.key === "Escape") {setMenuOpen(false);menuButton.current?.focus();}
     };
     document.addEventListener("keydown", close);
     return () => document.removeEventListener("keydown", close);
@@ -19,7 +19,7 @@ export function SiteNav() {
         <p className="type-caption hidden uppercase text-muted-foreground xl:block" data-oid="0625d07191">Ideas with purpose. Work with soul.</p>
         <nav aria-label="Main navigation" className="hidden items-center gap-ds-xl md:flex" data-oid="aff713bf48">
           <a href="#video" className="type-label flex items-center gap-ds-sm uppercase hover:text-primary" data-oid="e5477852cc">Work <ArrowDownRight className="size-4 text-primary" data-oid="262e475639" /></a>
-          <a href="#contact" className="ds-button ds-button-primary gap-ds-lg px-ds-lg py-ds-md" data-oid="6c93067f37">Let’s talk <ArrowUpRight className="size-4" data-oid="1dfc52a53d" /></a>
+          <a href="#contact" className="ds-button ds-button-primary gap-ds-lg px-ds-lg py-ds-md" data-oid="6c93067f37" style={{ backgroundColor: "#5e00ff", color: "#fcfcfc" }}>Let’s talk <ArrowUpRight className="size-4" data-oid="1dfc52a53d" /></a>
         </nav>
         <button ref={menuButton} type="button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? "Close navigation" : "Open navigation"} className="ds-button ds-button-secondary min-h-12 min-w-12 border-border bg-transparent text-foreground hover:bg-muted hover:text-foreground md:hidden" data-oid="82823d8099">{menuOpen ? <X className="size-5" data-oid="68fa76ba8e" /> : <Menu className="size-5" data-oid="14eabd21f5" />}</button>
       </div>
@@ -29,6 +29,6 @@ export function SiteNav() {
         <a href="#graphic" onClick={() => setMenuOpen(false)} className="type-label py-ds-md uppercase" data-oid="6d334f0d00">03 / Graphic design</a>
         <a href="#contact" onClick={() => setMenuOpen(false)} className="type-label flex items-center gap-ds-sm py-ds-md uppercase text-primary" data-oid="27c0de4a26">Let’s talk <ArrowUpRight className="size-4" data-oid="83ef534525" /></a>
       </nav>}
-    </header>
-  );
+    </header>);
+
 }
