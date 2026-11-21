@@ -1,6 +1,7 @@
 import { SiteNav } from "../components/SiteNav"
 import { Hero } from "../components/Hero"
 import { VideoSection } from "../components/VideoSection"
+import { VideoAtmosphere } from "../components/VideoAtmosphere"
 import { MotionSection } from "../components/MotionSection"
 import { GraphicSection } from "../components/GraphicSection"
 import { ContactFooter } from "../components/ContactFooter"
@@ -10,7 +11,11 @@ import "../portfolio.css"
 export default function Index() {
   return (
     <ProjectProvider>
-    <main className="sol-portfolio min-h-screen bg-background text-foreground" data-oid="2b8a8dd2a5">
+    <main className="sol-portfolio relative isolate min-h-screen bg-background text-foreground" data-oid="2b8a8dd2a5">
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10" data-oid="06c4110718">
+        <VideoAtmosphere />
+        <div className="pointer-events-none absolute inset-0 bg-background/90" data-oid="cdc8a78dc1" />
+      </div>
       <SiteNav />
       <Hero />
       <VideoSection />

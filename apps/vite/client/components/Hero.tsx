@@ -7,7 +7,7 @@ import { EyesOpenNotes } from "./VideoProjectNotes";
 export function Hero() {
   const openProject = useProject();
   return (
-    <section id="top" className="relative scroll-mt-ds-3xl overflow-hidden bg-background text-foreground" data-oid="1a757ff370" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
+    <section id="top" className="relative scroll-mt-ds-3xl overflow-hidden bg-transparent text-foreground" data-oid="1a757ff370" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
       <div className="mx-auto max-w-[2400px] px-ds-lg pt-ds-xl sm:px-ds-xl lg:px-ds-2xl lg:pt-ds-2xl 2xl:px-ds-3xl" data-oid="a6a2c76b97">
         <div className="flex flex-wrap items-center justify-between gap-ds-md" data-oid="d65040baf1">
           <p className="type-caption flex items-center gap-ds-sm uppercase text-muted-foreground" data-oid="ddb776c692"><span aria-hidden="true" className="size-2 rounded-full bg-primary" data-oid="949557a32f" />Independent creative / John The Artisan</p>

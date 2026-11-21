@@ -12,7 +12,7 @@ export function ContactFooter() {
     } catch { window.location.href = "mailto:hello@johnartie.work"; }
   }
   return (
-    <footer id="contact" className="relative scroll-mt-ds-3xl overflow-hidden border-t border-border bg-background text-foreground" data-oid="eafc3978c7" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
+    <footer id="contact" className="relative scroll-mt-ds-3xl overflow-hidden border-t border-border bg-transparent text-foreground" data-oid="eafc3978c7" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
       <div className="mx-auto max-w-[2400px] px-ds-lg pt-ds-2xl sm:px-ds-xl lg:px-ds-2xl lg:pt-ds-3xl 2xl:px-ds-3xl" data-oid="6b535b0c05">
         <div className="flex flex-wrap items-center justify-between gap-ds-lg" data-oid="201ff0f6e8">
           <p className="type-label uppercase text-primary" data-oid="f9fbaa5296">Good things start with a conversation.</p>

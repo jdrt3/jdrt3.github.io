@@ -4,7 +4,6 @@ import { assetPath } from "../lib/assetPath";
 import { useProject } from "./ProjectContext";
 import { useProjectCarousel } from "./useProjectCarousel";
 import { VerticalReelsCarousel } from "./VerticalReelsCarousel";
-import { VideoAtmosphere } from "./VideoAtmosphere";
 import { VideoProjectPreview } from "./VideoProjectPreview";
 import { CityInBlueNotes, EyesOpenNotes, LiveSessionNotes } from "./VideoProjectNotes";
 
@@ -12,9 +11,7 @@ export function VideoSection() {
   const openProject = useProject();
   const carousel = useProjectCarousel();
   return (
-    <section id="video" className="relative isolate scroll-mt-ds-2xl overflow-hidden bg-background py-ds-2xl text-foreground lg:py-ds-3xl" style={{ "--accent": "var(--foreground)", "--ring": "var(--foreground)" } as CSSProperties} data-oid="e193721606" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
-      <VideoAtmosphere />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-background/90" data-oid="265ea9ec86" />
+    <section id="video" className="relative isolate scroll-mt-ds-2xl overflow-hidden bg-transparent py-ds-2xl text-foreground lg:py-ds-3xl" style={{ "--accent": "var(--foreground)", "--ring": "var(--foreground)" } as CSSProperties} data-oid="e193721606" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
       <div className="relative z-10 mx-auto min-w-0 max-w-[2400px] px-ds-lg sm:px-ds-xl lg:px-ds-2xl 2xl:px-ds-3xl" data-oid="adc4437f08">
         <div className="flex items-center justify-between border-t border-foreground/25 pt-ds-md" data-oid="2cbbffe004">
           <p className="type-label uppercase" data-oid="d984356acc">01 / The cut</p><Film className="size-5" aria-hidden="true" data-oid="d9833d0a9b" />
