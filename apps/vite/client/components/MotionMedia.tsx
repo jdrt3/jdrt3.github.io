@@ -6,19 +6,18 @@ type MotionMediaProps = {
   describedBy?: string;
 } & (
   | { kind: "drive"; aspectRatio: number }
-  | { kind: "video" | "image"; aspectRatio?: never }
+  | { kind: "video" | "image"; aspectRatio?: number }
 );
 
-// Native files stay in normal flow at their intrinsic ratio, without a fixed
-// height, crop, or letterboxed container. Drive is cross-origin and cannot
-// report source dimensions, so each embed requires an explicit source ratio.
+// Native files retain their intrinsic ratio unless a gallery frame is supplied.
+// Framed media is contained, never cropped; Drive always requires a ratio.
 export function MotionMedia({ kind, src, title, describedBy, aspectRatio }: MotionMediaProps) {
   const videoRef = useLoopingMotionVideo(src);
 
   return (
     <div
       className="relative w-full overflow-hidden rounded-md bg-muted"
-      style={{ aspectRatio: kind === "drive" ? aspectRatio : undefined }} data-oid="e42e9d8681" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-text-editable="false" data-oid-text-source="expression:3eb7c67bb9fc|expression:1cde79ee5fff|expression:e5a07e5c8cf1" data-oid-style-dynamic="aspectRatio"
+      style={{ aspectRatio }} data-oid="e42e9d8681" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-text-editable="false" data-oid-text-source="expression:3eb7c67bb9fc|expression:2a548d684d82|expression:9c40dc6de64d" data-oid-style-dynamic="aspectRatio"
     >
       {kind === "drive" && (
         <iframe
@@ -43,7 +42,7 @@ export function MotionMedia({ kind, src, title, describedBy, aspectRatio }: Moti
           controls
           playsInline
           preload="auto"
-          className="block h-auto w-full" data-oid="09d1544305"
+          className={aspectRatio ? "absolute inset-0 block h-full w-full object-contain" : "block h-auto w-full"} data-oid="09d1544305" data-oid-classname-dynamic="true"
         />
       )}
       {kind === "image" && (
@@ -53,7 +52,7 @@ export function MotionMedia({ kind, src, title, describedBy, aspectRatio }: Moti
           aria-describedby={describedBy}
           loading="lazy"
           onError={(event) => { event.currentTarget.hidden = true; }}
-          className="block h-auto w-full" data-oid="5944ca21d3"
+          className={aspectRatio ? "absolute inset-0 block h-full w-full object-contain" : "block h-auto w-full"} data-oid="5944ca21d3" data-oid-classname-dynamic="true"
         />
       )}
     </div>
