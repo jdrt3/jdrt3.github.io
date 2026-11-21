@@ -16,7 +16,7 @@ export function Hero() {
         <div className="grid items-end gap-ds-xl pb-ds-xl pt-ds-xl lg:grid-cols-12 lg:pb-ds-2xl" data-oid="caaa798bbe">
           <h1 className="type-heading md:font-display md:text-display md:font-extrabold md:tracking-[var(--text-display--letter-spacing)] lg:col-span-9" data-oid="d70014f1ab">{"\"AND HE SAW THAT"}<br data-oid="ec819b8bc1" />{"IT WAS "}<span className="text-primary" data-oid="a9e32e6843" style={{ color: "#5e00ff" }}>{"GOOD.\""}</span></h1>
           <div className="flex flex-col items-start gap-ds-lg lg:col-span-3 lg:pb-ds-sm" data-oid="4ee0ebdac0">
-            <p className="type-body max-w-xs text-muted-foreground" data-oid="a8623911da" style={{ fontSize: "20px" }}>Video editor. Motion designer.<br data-oid="41963cdbd0" />Visual storyteller. Turning good ideas into things you can’t ignore.</p>
+            <p className="type-body max-w-xs text-muted-foreground" data-oid="a8623911da" style={{ fontSize: "20px" }}>Video editor. Motion designer. Visual storyteller. Turning good ideas into things you can’t ignore.</p>
             
           </div>
         </div>
