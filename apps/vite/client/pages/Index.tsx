@@ -6,11 +6,13 @@ import { MotionSection } from "../components/MotionSection"
 import { GraphicSection } from "../components/GraphicSection"
 import { ContactFooter } from "../components/ContactFooter"
 import { ProjectProvider } from "../components/ProjectContext"
+import { GlitchCursorTrail } from "../components/GlitchCursorTrail"
 import "../portfolio.css"
 
 export default function Index() {
   return (
     <ProjectProvider>
+    <GlitchCursorTrail />
     <main className="sol-portfolio relative isolate min-h-screen bg-background text-foreground" data-oid="2b8a8dd2a5">
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10" data-oid="06c4110718">
         <VideoAtmosphere />
