@@ -59,7 +59,7 @@ export function MotionSection() {
           <article className="min-w-0 shrink-0 basis-[86%] snap-start lg:basis-[45%]" data-oid="e7576b6eec">
             <MotionMedia
               kind="video"
-              src={assetPath("mercury-assets/urn_aaid_sc_AP_b2e92d74-5936-4c21-8c53-7a859fb83eb4-burnningconcept_dofanndraft4.mp4")}
+              src={assetPath("mercury-assets/urn_aaid_sc_AP_3dc96992-7d7c-4a1f-a635-26c1d458a386-southeasterbluegrass_animatedposterdraft4.mp4")}
               title="Motion Study 02" />
             
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md max-sm:flex-col max-sm:gap-ds-sm" data-oid="655b671974">
@@ -69,7 +69,7 @@ export function MotionSection() {
                     title: "Dofann Cheese Motion Logo",
                     notes: <DofannNotes />,
                     appearance: "video",
-                    preview: <MotionProjectPreview src={assetPath("mercury-assets/urn_aaid_sc_AP_b2e92d74-5936-4c21-8c53-7a859fb83eb4-burnningconcept_dofanndraft4.mp4")} title="Dofann Cheese Motion Logo" />
+                    preview: <MotionProjectPreview src={assetPath("mercury-assets/urn_aaid_sc_AP_3dc96992-7d7c-4a1f-a635-26c1d458a386-southeasterbluegrass_animatedposterdraft4.mp4")} title="Dofann Cheese Motion Logo" />
                   })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-foreground" data-oid="468e3c025b">Dofann Cheese Motion Logo</button>
                 </h3>
                 <p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="c8a54a97ce">Looping · Starts muted</p>
