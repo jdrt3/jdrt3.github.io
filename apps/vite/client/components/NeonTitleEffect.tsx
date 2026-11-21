@@ -220,9 +220,9 @@ export function NeonTitleLayers({ effect }: { effect: ReturnType<typeof useNeonT
           onAnimationEnd={(event) => {
             if (event.target === event.currentTarget) effect.complete(burst.id);
           }} data-oid="87078f6ba6" data-oid-shared="true" data-oid-style-dynamic="*">
-          <span className="sol-neon-channel pointer-events-none absolute inset-0" data-channel="cyan" data-oid="d716ed3bca" data-oid-shared="true">{burst.text}</span>
-          <span className="sol-neon-channel pointer-events-none absolute inset-0" data-channel="magenta" data-oid="039afb42c8" data-oid-shared="true">{burst.text}</span>
-          <span className="sol-neon-channel pointer-events-none absolute inset-0" data-channel="red" data-oid="04a1396788" data-oid-shared="true">{burst.text}</span>
+          <span className="sol-neon-channel pointer-events-none absolute inset-0" data-channel="red" data-oid="d716ed3bca" data-oid-shared="true">{burst.text}</span>
+          <span className="sol-neon-channel pointer-events-none absolute inset-0" data-channel="blue" data-oid="039afb42c8" data-oid-shared="true">{burst.text}</span>
+          <span className="sol-neon-channel pointer-events-none absolute inset-0" data-channel="green" data-oid="04a1396788" data-oid-shared="true">{burst.text}</span>
           <span className="sol-neon-code pointer-events-none absolute inset-0" data-code="primary" data-oid="5e8dc1570b" data-oid-shared="true">{burst.code}</span>
           <span className="sol-neon-code pointer-events-none absolute inset-0" data-code="echo" data-oid="837d3ec82a" data-oid-shared="true">{burst.echo}</span>
         </span>

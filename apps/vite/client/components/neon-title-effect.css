@@ -2,9 +2,11 @@
    all typography, wrapping, editable text, and colored punctuation. */
 .sol-portfolio .sol-neon-title {
   position: relative;
-  --neon-cyan: oklch(from var(--success) l c calc(h + 40));
-  --neon-magenta: oklch(from var(--destructive) l c calc(h - 35));
-  --neon-blue: oklch(from var(--success) l c calc(h + 100));
+  /* Isolate true RGB channels from the theme accents; keep these effect
+     colors local so the clean title and segment punctuation never change. */
+  --neon-red: color(from var(--primary) srgb r 0 0);
+  --neon-green: color(from var(--success) srgb 0 g 0);
+  --neon-blue: color(from var(--accent) srgb 0 0 b);
   text-shadow: 0 0 0.16em color-mix(in srgb, currentColor 12%, transparent);
 }
 
@@ -40,27 +42,27 @@
   opacity: 0;
 }
 
-.sol-neon-channel[data-channel="cyan"] {
-  color: var(--neon-cyan);
-  text-shadow: -0.018em 0 var(--neon-blue), 0 0 0.075em var(--neon-cyan);
-  animation: sol-letter-cyan 440ms steps(1, end) both;
-}
-
-.sol-neon-channel[data-channel="magenta"] {
-  color: var(--neon-magenta);
-  text-shadow: 0.018em 0 var(--primary);
-  animation: sol-letter-magenta 440ms steps(1, end) both;
-}
-
 .sol-neon-channel[data-channel="red"] {
-  color: var(--primary);
-  text-shadow: -0.014em 0 var(--neon-blue);
+  color: var(--neon-red);
+  text-shadow: -0.018em 0 var(--neon-red), 0 0 0.075em var(--neon-red);
   animation: sol-letter-red 440ms steps(1, end) both;
+}
+
+.sol-neon-channel[data-channel="blue"] {
+  color: var(--neon-blue);
+  text-shadow: 0.018em 0 var(--neon-blue);
+  animation: sol-letter-blue 440ms steps(1, end) both;
+}
+
+.sol-neon-channel[data-channel="green"] {
+  color: var(--neon-green);
+  text-shadow: -0.014em 0 var(--neon-green);
+  animation: sol-letter-green 440ms steps(1, end) both;
 }
 
 .sol-neon-code {
   color: var(--foreground);
-  text-shadow: -0.025em 0 var(--neon-cyan), 0.025em 0 var(--neon-magenta);
+  text-shadow: -0.025em 0 var(--neon-red), 0 0.012em var(--neon-green), 0.025em 0 var(--neon-blue);
   -webkit-mask-image: repeating-linear-gradient(to bottom, currentColor 0 0.016em, transparent 0.016em 0.05em);
   mask-image: repeating-linear-gradient(to bottom, currentColor 0 0.016em, transparent 0.016em 0.05em);
   animation: sol-letter-code 440ms steps(1, end) both;
@@ -75,7 +77,7 @@
   100% { opacity: 0; }
 }
 
-@keyframes sol-letter-cyan {
+@keyframes sol-letter-red {
   0% { opacity: 0.75; transform: translateX(-0.035em); clip-path: inset(0); }
   10% { opacity: 0.95; transform: translateX(0.055em); clip-path: inset(var(--slice-a) 0 calc(100% - var(--slice-b))); }
   23% { opacity: 0.55; transform: translateX(-0.04em); clip-path: inset(var(--slice-c) 0 calc(100% - var(--slice-d))); }
@@ -85,7 +87,7 @@
   72%, 100% { opacity: 0; transform: none; }
 }
 
-@keyframes sol-letter-magenta {
+@keyframes sol-letter-blue {
   0% { opacity: 0.7; transform: translateX(0.03em); clip-path: inset(0); }
   14% { opacity: 0.9; transform: translateX(-0.06em); clip-path: inset(var(--slice-c) 0 calc(100% - var(--slice-d))); }
   27% { opacity: 0.4; transform: translateX(0.035em); clip-path: inset(0); }
@@ -94,7 +96,7 @@
   64%, 100% { opacity: 0; transform: none; }
 }
 
-@keyframes sol-letter-red {
+@keyframes sol-letter-green {
   0% { opacity: 0; }
   8% { opacity: 0.75; transform: translateX(0.025em); clip-path: inset(var(--slice-a) 0 calc(100% - var(--slice-b))); }
   18% { opacity: 0; }
@@ -128,12 +130,12 @@
     transform: none;
   }
   .sol-neon-cell { opacity: 1; }
-  .sol-neon-channel[data-channel="cyan"] {
+  .sol-neon-channel[data-channel="green"] {
     opacity: 0.28;
     clip-path: none;
-    text-shadow: 0 0 0.12em var(--neon-cyan);
+    text-shadow: -0.012em 0 0.12em var(--neon-red), 0 0 0.12em var(--neon-green), 0.012em 0 0.12em var(--neon-blue);
   }
-  .sol-neon-channel[data-channel="magenta"],
+  .sol-neon-channel[data-channel="blue"],
   .sol-neon-channel[data-channel="red"],
   .sol-neon-code {
     display: none;
