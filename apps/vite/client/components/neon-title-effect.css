@@ -1,0 +1,99 @@
+/* Only the three opted-in section headings. Typography, flow, and color-tagged
+   periods remain owned by their existing elements and design-system classes. */
+.sol-portfolio .sol-neon-title {
+  position: relative;
+  --neon-cyan: color-mix(in oklch, var(--success), var(--accent));
+  --neon-magenta: color-mix(in oklch, var(--destructive) 70%, var(--accent));
+  --neon-cyan: oklch(from var(--accent) l c calc(h - 65));
+  --neon-magenta: oklch(from var(--destructive) l c calc(h - 35));
+  text-shadow: 0 0 0.18em color-mix(in srgb, currentColor 16%, transparent);
+  transition: text-shadow 180ms ease-out;
+}
+
+.sol-portfolio .sol-neon-title[data-neon-active="true"] {
+  text-shadow: -0.012em 0 color-mix(in srgb, var(--primary) 45%, transparent),
+    0.012em 0 color-mix(in srgb, var(--accent) 50%, transparent),
+    0 0 0.22em color-mix(in srgb, var(--neon-cyan) 24%, transparent);
+}
+
+.sol-neon-window {
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  z-index: 1;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  /* The distortion travels with the pointer, rather than flashing the whole title. */
+  -webkit-mask-image: radial-gradient(ellipse 2.3em 1.05em at var(--neon-x, 50%) var(--neon-y, 50%), currentColor 15%, transparent 100%);
+  mask-image: radial-gradient(ellipse 2.3em 1.05em at var(--neon-x, 50%) var(--neon-y, 50%), currentColor 15%, transparent 100%);
+  transition: opacity 160ms ease-out;
+}
+
+.sol-neon-window[data-active="true"] { opacity: var(--neon-strength, 1); }
+
+.sol-neon-cyan,
+.sol-neon-magenta,
+.sol-neon-scramble {
+  pointer-events: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  white-space: inherit;
+  opacity: 0;
+}
+
+.sol-neon-cyan {
+  color: var(--neon-cyan);
+  text-shadow: -0.025em 0 var(--success), 0 0 0.1em var(--neon-cyan);
+  clip-path: polygon(0 16%, 100% 16%, 100% 29%, 0 29%, 0 57%, 100% 57%, 100% 66%, 0 66%);
+}
+
+.sol-neon-magenta {
+  color: var(--neon-magenta);
+  text-shadow: 0.025em 0 var(--primary), 0 0 0.1em var(--neon-magenta);
+  clip-path: polygon(0 32%, 100% 32%, 100% 43%, 0 43%, 0 75%, 100% 75%, 100% 81%, 0 81%);
+}
+
+.sol-neon-scramble {
+  color: var(--foreground);
+  text-shadow: -0.025em 0 var(--neon-cyan), 0.025em 0 var(--neon-magenta);
+  clip-path: inset(26% 0 28%);
+  -webkit-mask-image: repeating-linear-gradient(to bottom, currentColor 0 0.018em, transparent 0.018em 0.04em);
+  mask-image: repeating-linear-gradient(to bottom, currentColor 0 0.018em, transparent 0.018em 0.04em);
+}
+
+.sol-neon-window[data-burst="true"] .sol-neon-cyan {
+  animation: sol-neon-split 460ms steps(1, end) both;
+}
+.sol-neon-window[data-burst="true"] .sol-neon-magenta {
+  animation: sol-neon-split 460ms steps(1, end) both reverse;
+}
+.sol-neon-window[data-burst="true"] .sol-neon-scramble {
+  animation: sol-neon-flicker 460ms steps(1, end) both;
+}
+
+@keyframes sol-neon-split {
+  0%, 100% { opacity: 0; transform: translate(0, 0); }
+  6%, 36% { opacity: 0.85; transform: translate(calc(var(--neon-pull-x, 0px) - 0.04em), var(--neon-pull-y, 0px)); }
+  12%, 48%, 78% { opacity: 0.2; transform: translate(0.012em, 0); }
+  20%, 59% { opacity: 0.7; transform: translate(calc(var(--neon-pull-x, 0px) + 0.045em), 0); }
+  29%, 68%, 88% { opacity: 0; transform: translate(0, 0); }
+}
+
+@keyframes sol-neon-flicker {
+  0%, 17%, 33%, 63%, 100% { opacity: 0; transform: translateX(0); }
+  7%, 25%, 45% { opacity: 0.8; transform: translateX(-0.018em); }
+  53% { opacity: 0.45; transform: translateX(0.025em); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sol-portfolio .sol-neon-title { transition: none; }
+  .sol-portfolio .sol-neon-title[data-neon-active="true"] {
+    text-shadow: 0 0 0.22em color-mix(in srgb, var(--neon-cyan) 48%, transparent);
+  }
+  .sol-neon-window { display: none; transition: none; }
+  .sol-neon-window .sol-neon-cyan,
+  .sol-neon-window .sol-neon-magenta,
+  .sol-neon-window .sol-neon-scramble { animation: none; }
+}

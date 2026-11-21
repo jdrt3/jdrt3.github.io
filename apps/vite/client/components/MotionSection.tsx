@@ -6,10 +6,12 @@ import { BadBoyPepperoniNotes, DofannNotes, GoodOrbitNotes, MakeItFizzyNotes } f
 import { useProject } from "./ProjectContext";
 import { useProjectCarousel } from "./useProjectCarousel";
 import { useLoopingMotionVideo } from "./useLoopingMotionVideo";
+import { NeonTitleLayers, useNeonTitle } from "./NeonTitleEffect";
 
 export function MotionSection() {
   const openProject = useProject();
   const carousel = useProjectCarousel();
+  const titleEffect = useNeonTitle();
   const pepperoniVideoRef = useLoopingMotionVideo(assetPath("mercury-assets/urn_aaid_sc_AP_ec0013bc-61be-4fb6-ae38-f90c4ae995be-291026_CrustieBoy_Halloween_draft3.mp4"));
 
   return (
@@ -21,7 +23,7 @@ export function MotionSection() {
           <MoveUpRight className="size-5" aria-hidden="true" data-oid="282343f9f3" />
         </div>
         <div className="mt-ds-xl grid items-end gap-ds-lg lg:grid-cols-12" data-oid="df4e0c3088">
-          <h2 className="type-heading min-w-0 lg:col-span-8 lg:font-display lg:text-display lg:font-extrabold lg:tracking-[var(--text-display--letter-spacing)]" data-oid="c2b4287674">{"MOTION DESIGN"}<span className="text-secondary" data-oid="34c5918632">.</span></h2>
+          <h2 ref={titleEffect.ref} data-neon-active={titleEffect.active} className="sol-neon-title type-heading min-w-0 lg:col-span-8 lg:font-display lg:text-display lg:font-extrabold lg:tracking-[var(--text-display--letter-spacing)]" data-oid="c2b4287674">{"MOTION DESIGN"}<span className="text-secondary" data-oid="34c5918632">.</span><NeonTitleLayers effect={titleEffect} /></h2>
           <p className="type-body max-w-md text-foreground/80 lg:col-span-4" data-oid="9e63f39c6b">An idea is a good start. Giving it a life of its own? That's where the fun begins. A little rhythm goes a long way.</p>
         </div>
 
