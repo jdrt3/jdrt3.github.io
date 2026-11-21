@@ -4,7 +4,6 @@ import { VideoSection } from "../components/VideoSection"
 import { MotionSection } from "../components/MotionSection"
 import { GraphicSection } from "../components/GraphicSection"
 import { ContactFooter } from "../components/ContactFooter"
-import { AboutSection } from "../components/AboutSection"
 import { ProjectProvider } from "../components/ProjectContext"
 import "../portfolio.css"
 
@@ -17,7 +16,6 @@ export default function Index() {
       <VideoSection />
       <MotionSection />
       <GraphicSection />
-      <AboutSection />
       <ContactFooter />
     </main>
     </ProjectProvider>

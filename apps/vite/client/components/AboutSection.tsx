@@ -3,7 +3,7 @@ import { assetPath } from "../lib/assetPath";
 
 export function AboutSection() {
   return (
-    <section id="about" className="scroll-mt-ds-3xl border-t border-border bg-card py-ds-2xl text-foreground lg:py-ds-3xl" data-oid="eeb96df81e" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
+    <section id="about" className="scroll-mt-ds-3xl border-t border-border bg-card py-ds-2xl text-foreground lg:py-ds-3xl" data-oid="eeb96df81e" data-oid-component-root="true">
       <div className="mx-auto grid max-w-[2400px] gap-ds-xl px-ds-lg sm:px-ds-xl lg:grid-cols-12 lg:gap-ds-2xl lg:px-ds-2xl 2xl:px-ds-3xl" data-oid="65949c09a9">
         <div className="lg:col-span-3" data-oid="696aa88a66">
           <p className="type-label flex items-center gap-ds-sm uppercase text-primary" data-oid="ff2cd7ec92"><Asterisk className="size-5" data-oid="7b3d25b0a2" />The person behind the pixels</p>

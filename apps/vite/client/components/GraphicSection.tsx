@@ -67,7 +67,7 @@ export function GraphicSection() {
             <li className="type-caption uppercase text-accent-foreground/85" data-oid="e4dfcb6e5e">Motion design</li>
             <li className="type-caption uppercase text-accent-foreground/85" data-oid="4a28d9e28f">Graphic design</li>
           </ul>
-          <div className="flex max-w-full flex-wrap items-center gap-x-ds-lg gap-y-ds-sm" data-oid="4e1db344c9" data-oid-text-editable="false" data-oid-text-source="element:a|element:button|expression:52cecd2f9644">
+          <div className="flex max-w-full flex-wrap items-center gap-x-ds-lg gap-y-ds-sm" data-oid="4e1db344c9" data-oid-text-editable="false" data-oid-text-source="element:a|element:button|expression:a3bcba8d3b4e">
             <a href="mailto:hello@johnartie.work" className="type-label inline-flex items-center gap-ds-sm break-all text-accent-foreground underline decoration-accent-foreground/40 underline-offset-4 hover:decoration-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-foreground" data-oid="1e51469380">
               hello@johnartie.work
               <ArrowRight className="size-4 shrink-0" aria-hidden="true" data-oid="6b20e76cdf" />
@@ -76,7 +76,7 @@ export function GraphicSection() {
               type="button"
               onClick={copyEmail}
               aria-label={copyStatus === "copied" ? "Email address copied" : "Copy email address"}
-              className="type-caption inline-flex min-h-11 items-center gap-ds-sm rounded-md border border-accent-foreground/30 px-ds-md text-accent-foreground transition-colors hover:bg-accent-foreground/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-foreground" data-oid="a2a72e807a" data-oid-text-editable="false" data-oid-text-source="expression:c3cd98854b9f|element:span"
+              className="type-caption inline-flex min-h-11 items-center gap-ds-sm rounded-md border border-accent-foreground/30 px-ds-md text-accent-foreground transition-colors hover:bg-accent-foreground/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-foreground" data-oid="a2a72e807a" data-oid-text-editable="false" data-oid-text-source="expression:6d7bbcce41a3|element:span"
             >
               {copyStatus === "copied" ? <Check className="size-4" aria-hidden="true" data-oid="3821ccab1e" /> : <Copy className="size-4" aria-hidden="true" data-oid="9765c46d0e" />}
               <span aria-live="polite" data-oid="a3f25e7a8d">{copyStatus === "copied" ? "Copied" : "Copy email"}</span>
