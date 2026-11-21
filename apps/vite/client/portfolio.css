@@ -46,6 +46,15 @@
   display: none;
 }
 
+@media (width >= 64rem) {
+  /* The film rail fits two complete cards, so neither project should be
+     hidden by the shared edge fade used by the other carousels. */
+  .sol-portfolio #video-projects {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
 /* Keep the authored desktop composition, but release its fixed copy width
    before the hero becomes a stacked layout on phones and tablets. */
 @media (width < 64rem) {
