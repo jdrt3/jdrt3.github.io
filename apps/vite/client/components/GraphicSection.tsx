@@ -13,7 +13,7 @@ export function GraphicSection() {
     <section id="graphic" aria-labelledby="graphic-heading" className="relative isolate scroll-mt-ds-3xl overflow-hidden bg-transparent py-ds-2xl text-accent-foreground lg:scroll-mt-ds-2xl lg:py-ds-3xl" data-oid="d5f812360c" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" style={{ backgroundColor: "transparent" }}>
       <div className="mx-auto min-w-0 max-w-[2400px] px-ds-lg sm:px-ds-xl lg:px-ds-2xl 2xl:px-ds-3xl" data-oid="43ae9db93b">
         <div className="flex items-center justify-between border-t border-accent-foreground/40 pt-ds-md" data-oid="ecaaeee253">
-          <p className="type-label uppercase" data-oid="90714a8796">03 / The impression</p>
+          <p className="type-label uppercase" data-oid="90714a8796" style={{ color: "#3d63ff", fontFamily: "Montserrat", fontWeight: "800" }}>{"03 / EYE CANDY"}</p>
           <MoveUpRight className="size-5" aria-hidden="true" data-oid="ffead58711" />
         </div>
         <div className="mt-ds-xl grid items-end gap-ds-lg lg:grid-cols-12" data-oid="0bb9905c39">
