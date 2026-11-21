@@ -28,7 +28,7 @@ export function VideoSection() {
           </div>
         </div>
         <div id="video-projects" ref={carousel.trackRef} onScroll={carousel.onScroll} onKeyDown={carousel.onKeyDown} tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Video editing projects. Use arrow keys to browse." className="sol-project-carousel mt-ds-lg flex items-start gap-ds-lg overflow-x-auto overscroll-x-contain py-ds-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground" data-oid="423c8d7a80">
-          <article className="min-w-0 shrink-0 basis-[88%] md:basis-[72%]" data-oid="622eab2c0d">
+          <article className="min-w-0 shrink-0 basis-[88%] md:basis-[72%] lg:basis-[80%]" data-oid="622eab2c0d">
             <div className="aspect-video w-full overflow-hidden rounded-md border border-foreground/20 bg-muted" data-oid="df703b7350">
               <iframe src="https://drive.google.com/file/d/1e4wBIolycVUZiJWxzBwB796-RpQBVDSK/preview" title="Eyes Open music video — play preview" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen className="block h-full w-full border-0" data-oid="9052e6a3e3" />
             </div>
@@ -40,7 +40,7 @@ export function VideoSection() {
               <span className="type-caption shrink-0 text-foreground/65" data-oid="ab9ce24b68">V—01 <ArrowUpRight className="mt-ds-sm ml-auto size-5" data-oid="e7d7f56a77" /></span>
             </div>
           </article>
-          <article className="min-w-0 shrink-0 basis-[88%] md:basis-[72%]" data-oid="bfe49a584c">
+          <article className="min-w-0 shrink-0 basis-[88%] md:basis-[72%] lg:basis-[80%]" data-oid="bfe49a584c">
             <div className="aspect-video w-full overflow-hidden rounded-md border border-foreground/20 bg-muted" data-oid="bcc8991a25">
               <iframe src="https://drive.google.com/file/d/1z-tqoaxA8rPoPuf4YlDF7f5ICmmjhAZQ/preview" title="Live Session Podcast EP. 1 — play preview" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen className="block h-full w-full border-0" data-oid="8fdd70f68d" />
             </div>
@@ -52,7 +52,7 @@ export function VideoSection() {
               <span className="type-caption shrink-0 text-foreground/65" data-oid="d9665f7a9a">V—02 <ArrowUpRight className="mt-ds-sm ml-auto size-5" data-oid="8eb8920aba" /></span>
             </div>
           </article>
-          <article className="min-w-0 shrink-0 basis-[88%] md:basis-[72%]" data-oid="a611b3ba02">
+          <article className="min-w-0 shrink-0 basis-[88%] md:basis-[72%] lg:basis-[80%]" data-oid="a611b3ba02">
             <button type="button" aria-haspopup="dialog" aria-label="Explore City in Blue concept and notes" onClick={() => openProject({ title: "City in Blue", notes: <CityInBlueNotes />, appearance: "video" })} className="group relative block aspect-video w-full cursor-pointer overflow-hidden rounded-md border border-foreground/20 bg-muted text-foreground focus-visible:outline-2 focus-visible:outline-foreground" data-oid="1d9ff9b3ad">
               <img src={assetPath("mercury-stock/adobe-stock-266747790-efcc491ac1ef.jpg")} alt="Sculptural geometry of a contemporary building" loading="lazy" className="h-full w-full object-cover grayscale" onError={(event) => {event.currentTarget.hidden = true;}} data-oid="6157ff8f12" />
               <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" data-oid="faeb581dce" />
