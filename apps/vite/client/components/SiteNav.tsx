@@ -15,7 +15,7 @@ export function SiteNav() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 text-foreground backdrop-blur-md" data-oid="f845286a03" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="element:div|expression:6c27c377ad14">
       <div className="mx-auto flex max-w-[2400px] items-center justify-between gap-ds-lg px-ds-lg py-ds-lg sm:px-ds-xl lg:px-ds-2xl 2xl:px-ds-3xl" data-oid="6a4fcaa057">
-        <a href="#top" onClick={() => setMenuOpen(false)} className="flex items-center gap-ds-sm" aria-label="SOL — back to top" data-oid="fdc7452852"><SunMark className="size-9 text-primary" /><span className="type-heading" data-oid="ed7f4d4258">sol.</span></a>
+        <a href="#top" onClick={() => setMenuOpen(false)} className="flex items-center gap-ds-sm" aria-label="SOL — back to top" data-oid="fdc7452852"><SunMark className="size-9 text-primary" /><span className="type-heading" data-oid="ed7f4d4258">{"JOHN D. ARTISAN"}</span></a>
         <p className="type-caption hidden uppercase text-muted-foreground xl:block" data-oid="0625d07191">Ideas with purpose. Work with soul.</p>
         <nav aria-label="Main navigation" className="hidden items-center gap-ds-xl md:flex" data-oid="aff713bf48">
           <a href="#video" className="type-label flex items-center gap-ds-sm uppercase hover:text-primary" data-oid="e5477852cc">Work <ArrowDownRight className="size-4 text-primary" data-oid="262e475639" /></a>
