@@ -18,7 +18,7 @@ export function VideoSection() {
         </div>
         <div className="mt-ds-xl grid items-end gap-ds-lg lg:grid-cols-12" data-oid="efc92a00c0">
           <h2 className="type-heading min-w-0 lg:col-span-8 lg:font-display lg:text-display lg:font-extrabold lg:tracking-[var(--text-display--letter-spacing)]" data-oid="69a1ad1ecf">{"VIDEO EDITING"}<span className="text-primary" data-oid="92c946112c">.</span></h2>
-          <p className="type-body max-w-md text-foreground/75 lg:col-span-4" data-oid="b110cb2ea9">Finding the feeling between the frames. Films with rhythm, stories with purpose, and cuts that stay with you.</p>
+          <p className="type-body max-w-md text-foreground/75 lg:col-span-4" data-oid="b110cb2ea9" style={{ fontSize: "22px" }}>Finding the feeling between the frames. Films with rhythm, stories with purpose, and cuts that stay with you.</p>
         </div>
         <div className="mt-ds-xl flex items-center justify-between gap-ds-lg" data-oid="71bfd6f086">
           <p className="type-caption uppercase text-foreground/65" data-oid="d1ce7941e0">Selected films / 01—03</p>
