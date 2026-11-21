@@ -32,7 +32,7 @@ export function CityInBlueNotes() {
     <>
       <p className="type-caption mt-ds-xl uppercase" data-oid="f20f6b1c0a">Video editing</p>
       <h2 id="project-title" className="type-heading mt-ds-md" data-oid="cd149f8186">City in Blue</h2>
-      <p id="project-description" className="type-body mt-ds-lg whitespace-pre-wrap text-accent/80" data-oid="618f0a4b18">A visual love letter to urban geometry. This brand-film concept pairs architectural detail with precise cuts, layered sound and an unmistakably blue point of view. The film preview is coming soon.</p>
+      <p id="project-description" className="type-body mt-ds-lg whitespace-pre-wrap text-accent/80" data-oid="618f0a4b18">A visual love letter to urban geometry. This brand-film concept explores architectural detail, precise framing, layered sound and an unmistakably blue point of view—a study in finding rhythm in the everyday.</p>
       <dl className="my-ds-xl grid grid-cols-2 gap-ds-lg border-y border-accent/25 py-ds-lg" data-oid="621ee8027e">
         <div data-oid="9471deaac2"><dt className="type-caption uppercase text-accent/65" data-oid="abcabb16aa">Format</dt><dd className="type-body mt-ds-xs whitespace-pre-wrap" data-oid="ae6d0f39bf">Brand film / 16:9 + 9:16</dd></div>
         <div data-oid="62c92776b7"><dt className="type-caption uppercase text-accent/65" data-oid="4595c9b78c">Tools used</dt><dd className="type-body mt-ds-xs whitespace-pre-wrap" data-oid="5ee35962fd">Premiere</dd></div>

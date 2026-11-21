@@ -1,179 +1,65 @@
-import { ArrowLeft, ArrowRight, Film, MousePointer2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useProjectCarousel } from "./useProjectCarousel";
 import { useProject } from "./ProjectContext";
 import { VideoProjectPreview } from "./VideoProjectPreview";
-import { AdjustmentNotes, RedBullNotes, ReelFiveNotes, ReelSixNotes, StorefrontNotes, SwingTradingNotes } from "./ReelProjectNotes";
+import { AdjustmentNotes, RedBullNotes, ReelFiveNotes, StorefrontNotes, SwingTradingNotes } from "./ReelProjectNotes";
 
 export function VerticalReelsCarousel() {
   const carousel = useProjectCarousel();
   const openProject = useProject();
-
   return (
-    <section aria-labelledby="vertical-reels-title" className="mt-ds-2xl border-t border-accent/25 pt-ds-xl" data-oid="db2ae0f2dc" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
-      <div className="flex flex-wrap items-end justify-between gap-ds-lg" data-oid="3b48449400">
-        <div data-oid="82e3398de9">
-          <p className="type-caption mb-ds-sm uppercase" data-oid="d036581b74" style={{ color: "#ffffff" }}>The short-form collection</p>
-          <h3 id="vertical-reels-title" className="type-heading" data-oid="94ffadaa29" style={{ color: "#ffffff" }}>{"VERTICAL REELS"}</h3>
-          <p className="type-body mt-ds-sm max-w-xl" data-oid="d104c253c6" style={{ color: "#ffffff" }}>Small screen. Full story. A collection of vertical edits, ready when you are.</p>
+    <section aria-labelledby="vertical-reels-title" className="mt-ds-2xl border-t border-foreground/20 pt-ds-xl" data-oid="08bc70519b" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
+      <div className="flex flex-wrap items-end justify-between gap-ds-lg" data-oid="c29487789f">
+        <div data-oid="a7b3ac50b5">
+          <p className="type-caption mb-ds-sm uppercase text-foreground/60" data-oid="b99c4a441d">The short-form collection / 05 edits</p>
+          <h3 id="vertical-reels-title" className="type-heading text-foreground" data-oid="ee54f97b84">Small screen. Full story.</h3>
+          <p className="type-body mt-ds-sm text-foreground/70" data-oid="447944ad27">Vertical reels with a little more stopping power.</p>
         </div>
-        <div className="flex items-center gap-ds-lg" data-oid="babf4976de">
-          <p className="type-caption hidden text-right uppercase sm:block" data-oid="447944ad27" style={{ color: "#ffffff" }}>{"Scroll to see\neverything\n"}<br data-oid="e5f4306330" />{""}</p>
-          <div className="flex shrink-0 gap-ds-sm" data-oid="1e6b4535c3">
-            <button type="button" aria-label="Previous vertical reels" aria-controls="vertical-reels" disabled={!carousel.canGoBack} onClick={() => carousel.move(-1)} className="ds-button ds-button-secondary size-12 shrink-0 rounded-full border-accent/40 bg-transparent p-ds-sm text-accent hover:border-accent hover:bg-accent hover:text-background focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-30" data-oid="bd8562fbb3">
-              <ArrowLeft className="size-5" aria-hidden="true" data-oid="3ddda9a55d" />
-            </button>
-            <button type="button" aria-label="Next vertical reels" aria-controls="vertical-reels" disabled={!carousel.canGoForward} onClick={() => carousel.move(1)} className="ds-button ds-button-secondary size-12 shrink-0 rounded-full border-accent/40 bg-transparent p-ds-sm text-accent hover:border-accent hover:bg-accent hover:text-background focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-30" data-oid="a406f7fe02">
-              <ArrowRight className="size-5" aria-hidden="true" data-oid="d29911fdf1" />
-            </button>
+        <div className="flex items-center gap-ds-lg" data-oid="8e1dc36e7d">
+          <p className="type-caption hidden uppercase text-foreground/60 sm:block" data-oid="b2e5373e94">Click a title for the full story</p>
+          <div className="flex gap-ds-sm" data-oid="fa52b08667">
+            <button type="button" aria-label="Previous vertical reels" aria-controls="vertical-reels" disabled={!carousel.canGoBack} onClick={() => carousel.move(-1)} className="ds-button ds-button-secondary size-12 rounded-full border-foreground/30 bg-transparent p-ds-sm text-foreground hover:bg-foreground hover:text-background" data-oid="a406f7fe02"><ArrowLeft className="size-5" data-oid="73f2d1b686" /></button>
+            <button type="button" aria-label="Next vertical reels" aria-controls="vertical-reels" disabled={!carousel.canGoForward} onClick={() => carousel.move(1)} className="ds-button ds-button-secondary size-12 rounded-full border-foreground/30 bg-transparent p-ds-sm text-foreground hover:bg-foreground hover:text-background" data-oid="a53ef4b61c"><ArrowRight className="size-5" data-oid="547f742653" /></button>
           </div>
         </div>
       </div>
-
-      <div className="mt-ds-lg flex flex-wrap items-center justify-between gap-ds-sm border-b border-accent/20 pb-ds-md" data-oid="8a56549e16">
-        <p id="reels-playback-note" className="type-caption flex items-center gap-ds-sm" data-oid="f96dfc8c28" style={{ color: "#ffffff" }}><MousePointer2 className="size-4 shrink-0" aria-hidden="true" data-oid="f3401d3b29" />Play a preview, or click its title for video + notes</p>
-        
-      </div>
-
-      <div id="vertical-reels" ref={carousel.trackRef} onScroll={carousel.onScroll} onKeyDown={carousel.onKeyDown} tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Six vertical reels: five videos and one upcoming project. Scroll horizontally or use the left and right arrow keys." aria-describedby="reels-playback-note" className="sol-project-carousel mt-ds-lg flex snap-x snap-mandatory items-start gap-ds-lg overflow-x-auto overscroll-x-contain pb-ds-lg pt-ds-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" data-oid="8583abbd12">
-        <article aria-labelledby="reel-01-title" className="min-w-0 shrink-0 basis-[82%] snap-start sm:basis-[44%] lg:basis-[23%]" data-oid="a901d61438">
-          <div className="overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-accent/20 bg-accent/5 p-ds-sm shadow-lg shadow-accent/5" data-oid="f101e2b304">
-            <div className="flex items-center justify-between gap-ds-sm px-ds-md pb-ds-sm pt-ds-xs" data-oid="235c5974f8">
-              <span className="type-caption" data-oid="3aba75abc7" style={{ color: "#ffffff", whiteSpace: "pre-wrap" }}>{"\n"}</span>
-              <span className="type-caption uppercase" data-oid="a951452758" style={{ color: "#ffffff", whiteSpace: "pre-wrap" }}>{"\n"}</span>
-            </div>
-            <div className="aspect-[9/16] overflow-hidden rounded-[calc(var(--radius-xl)*3)] bg-accent/10" data-oid="df23c6e494">
-              <iframe
-                src="https://drive.google.com/file/d/1sQ3moJN8J14cz1f8xh9vmCuovrxKLQq9/preview"
-                title="Reel 01 — click to play"
-                loading="lazy"
-                allow="fullscreen; encrypted-media; picture-in-picture"
-                allowFullScreen
-                className="block h-full w-full border-0" data-oid="f5f8653514" />
-              
-            </div>
+      <div id="vertical-reels" ref={carousel.trackRef} onScroll={carousel.onScroll} onKeyDown={carousel.onKeyDown} tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Five vertical reels. Use arrow keys to browse." className="sol-project-carousel mt-ds-xl flex items-start gap-ds-lg overflow-x-auto overscroll-x-contain pb-ds-lg pt-ds-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground" data-oid="069a45af79">
+        <article className="min-w-0 shrink-0 basis-[78%] sm:basis-[40%] lg:basis-[22%]" data-oid="b6277aad59">
+          <div className="aspect-[9/16] overflow-hidden rounded-md border border-foreground/20 bg-muted" data-oid="de525ea377">
+            <iframe src="https://drive.google.com/file/d/1sQ3moJN8J14cz1f8xh9vmCuovrxKLQq9/preview" title="RedBull Case Study — play preview" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen className="block h-full w-full border-0" data-oid="d865eec84f" />
           </div>
-          <div className="px-ds-sm pt-ds-lg" data-oid="118f03a3fe">
-            <p className="type-caption mb-ds-sm uppercase" data-oid="7c6e3524e8" style={{ color: "#ffffff" }}>{"Vertical edit / Burnning concept"}</p>
-            <h4 id="reel-01-title" className="type-heading" data-oid="8148048ded" style={{ whiteSpace: "pre-wrap", color: "#ffffff" }}><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "RedBull Case Study", notes: <RedBullNotes />, appearance: "video", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1sQ3moJN8J14cz1f8xh9vmCuovrxKLQq9/preview" title="RedBull Case Study" portrait /> })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-pre-wrap rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-accent" data-oid="e5b904f6f8">{"RedBull Case \nStudy"}</button></h4>
-          </div>
+          <p className="type-caption mb-ds-sm mt-ds-lg uppercase text-foreground/60" data-oid="1dcbc7f36f">01 / Brand energy</p>
+          <h4 className="type-body font-bold" data-oid="037ec8f119"><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "RedBull Case Study", notes: <RedBullNotes />, appearance: "video", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1sQ3moJN8J14cz1f8xh9vmCuovrxKLQq9/preview" title="RedBull Case Study" portrait /> })} className="flex w-full cursor-pointer items-start justify-between gap-ds-sm text-left text-foreground hover:underline" data-oid="7eec2af0b8">RedBull Case Study <ArrowUpRight className="size-5 shrink-0" data-oid="8fe8a7bbbf" /></button></h4>
         </article>
-
-        <article aria-labelledby="reel-02-title" className="min-w-0 shrink-0 basis-[82%] snap-start sm:basis-[44%] lg:basis-[23%]" data-oid="5f0c9d8159">
-          <div className="overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-accent/20 bg-accent/5 p-ds-sm shadow-lg shadow-accent/5" data-oid="098ef019c8">
-            <div className="flex items-center justify-between gap-ds-sm px-ds-md pb-ds-sm pt-ds-xs" data-oid="809e265a40">
-              <span className="type-caption" data-oid="35430f49aa" style={{ color: "#ffffff", whiteSpace: "pre-wrap" }}>{"\n"}</span>
-              <span className="type-caption uppercase" data-oid="ddab22e4bf" style={{ color: "#ffffff", whiteSpace: "pre-wrap" }}>{"\n"}</span>
-            </div>
-            <div className="aspect-[9/16] overflow-hidden rounded-[calc(var(--radius-xl)*3)] bg-accent/10" data-oid="670d562981">
-              <iframe
-                src="https://drive.google.com/file/d/1BMawbAQWUw4RVPun2lDQ8iuHEHbZB_t9/preview"
-                title="Reel 02 — click to play"
-                loading="lazy"
-                allow="fullscreen; encrypted-media; picture-in-picture"
-                allowFullScreen
-                className="block h-full w-full border-0" data-oid="7867f2dab5" />
-              
-            </div>
+        <article className="min-w-0 shrink-0 basis-[78%] sm:basis-[40%] lg:basis-[22%]" data-oid="a901d61438">
+          <div className="aspect-[9/16] overflow-hidden rounded-md border border-foreground/20 bg-muted" data-oid="f101e2b304">
+            <iframe src="https://drive.google.com/file/d/1BMawbAQWUw4RVPun2lDQ8iuHEHbZB_t9/preview" title="Storefront Reveal — play preview" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen className="block h-full w-full border-0" data-oid="235c5974f8" />
           </div>
-          <div className="px-ds-sm pt-ds-lg" data-oid="68a72bf713">
-            <p className="type-caption mb-ds-sm uppercase" data-oid="ad7b78e3bc" style={{ color: "#ffffff" }}>{"Vertical edit / crustie boy"}</p>
-            <h4 id="reel-02-title" className="type-heading" data-oid="c37f2d1028" style={{ whiteSpace: "pre-wrap", color: "#ffffff" }}><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "Storefront Reveal", notes: <StorefrontNotes />, appearance: "video", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1BMawbAQWUw4RVPun2lDQ8iuHEHbZB_t9/preview" title="Storefront Reveal" portrait /> })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-pre-wrap rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-accent" data-oid="61172d4afa">{"Storefront\nReveal"}</button></h4>
-          </div>
+          <p className="type-caption mb-ds-sm mt-ds-lg uppercase text-foreground/60" data-oid="e0ff3e5a14">02 / Crustie Boy</p>
+          <h4 className="type-body font-bold" data-oid="91ca180b81"><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "Storefront Reveal", notes: <StorefrontNotes />, appearance: "video", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1BMawbAQWUw4RVPun2lDQ8iuHEHbZB_t9/preview" title="Storefront Reveal" portrait /> })} className="flex w-full cursor-pointer items-start justify-between gap-ds-sm text-left text-foreground hover:underline" data-oid="add61e46c5">Storefront Reveal <ArrowUpRight className="size-5 shrink-0" data-oid="1094cd3946" /></button></h4>
         </article>
-
-        <article aria-labelledby="reel-03-title" className="min-w-0 shrink-0 basis-[82%] snap-start sm:basis-[44%] lg:basis-[23%]" data-oid="0b4f483fb4">
-          <div className="overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-accent/20 bg-accent/5 p-ds-sm shadow-lg shadow-accent/5" data-oid="921cf351a2">
-            <div className="flex items-center justify-between gap-ds-sm px-ds-md pb-ds-sm pt-ds-xs" data-oid="dc1a3a30f5">
-              <span className="type-caption" data-oid="2428be3be5" style={{ color: "#ffffff", whiteSpace: "pre-wrap" }}>{"\n"}</span>
-              <span className="type-caption uppercase" data-oid="6c72b0b85d" style={{ color: "#ffffff", whiteSpace: "pre-wrap" }}>{"\n"}</span>
-            </div>
-            <div className="aspect-[9/16] overflow-hidden rounded-[calc(var(--radius-xl)*3)] bg-accent/10" data-oid="2f9333e040">
-              <iframe
-                src="https://drive.google.com/file/d/1il8THsjP64vAWH03gktLsV0jHKunX9I9/preview"
-                title="Reel 03 — click to play"
-                loading="lazy"
-                allow="fullscreen; encrypted-media; picture-in-picture"
-                allowFullScreen
-                className="block h-full w-full border-0" data-oid="a9f198132f" />
-              
-            </div>
+        <article className="min-w-0 shrink-0 basis-[78%] sm:basis-[40%] lg:basis-[22%]" data-oid="1642ebf8f3">
+          <div className="aspect-[9/16] overflow-hidden rounded-md border border-foreground/20 bg-muted" data-oid="0c65739a08">
+            <iframe src="https://drive.google.com/file/d/1il8THsjP64vAWH03gktLsV0jHKunX9I9/preview" title="Swing Trading Promo — play preview" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen className="block h-full w-full border-0" data-oid="02a1a26047" />
           </div>
-          <div className="px-ds-sm pt-ds-lg" data-oid="1b75be76ce">
-            <p className="type-caption mb-ds-sm uppercase" data-oid="c9e17a15cd" style={{ color: "#ffffff" }}>{"Vertical edit / fullport university"}</p>
-            <h4 id="reel-03-title" className="type-heading" data-oid="22a498428c" style={{ color: "#ffffff" }}><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "Swing Trading Promo", notes: <SwingTradingNotes />, appearance: "video", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1il8THsjP64vAWH03gktLsV0jHKunX9I9/preview" title="Swing Trading Promo" portrait /> })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-accent" data-oid="bcac80c23c">Swing Trading Promo</button></h4>
-          </div>
+          <p className="type-caption mb-ds-sm mt-ds-lg uppercase text-foreground/60" data-oid="ea4c04f3e7">03 / Promotional edit</p>
+          <h4 className="type-body font-bold" data-oid="ef5d790740"><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "Swing Trading Promo", notes: <SwingTradingNotes />, appearance: "video", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1il8THsjP64vAWH03gktLsV0jHKunX9I9/preview" title="Swing Trading Promo" portrait /> })} className="flex w-full cursor-pointer items-start justify-between gap-ds-sm text-left text-foreground hover:underline" data-oid="85dab5546e">Swing Trading Promo <ArrowUpRight className="size-5 shrink-0" data-oid="21f71b51b8" /></button></h4>
         </article>
-
-        <article aria-labelledby="reel-04-title" className="min-w-0 shrink-0 basis-[82%] snap-start sm:basis-[44%] lg:basis-[23%]" data-oid="0bce585f7e">
-          <div className="overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-accent/20 bg-accent/5 p-ds-sm shadow-lg shadow-accent/5" data-oid="6d2bba3c9c">
-            <div className="flex items-center justify-between gap-ds-sm px-ds-md pb-ds-sm pt-ds-xs" data-oid="6bcde5a4c7">
-              <span className="type-caption" data-oid="407ffdd36e" style={{ color: "#ffffff", whiteSpace: "pre-wrap" }}>{"\n"}</span>
-              
-            </div>
-            <div className="aspect-[9/16] overflow-hidden rounded-[calc(var(--radius-xl)*3)] bg-accent/10" data-oid="d42a8ba2a8">
-              <iframe
-                src="https://drive.google.com/file/d/1eDAWGDgFBvgJJlwKuKZJznpvdnWWRhSM/preview"
-                title="Reel 04 — click to play"
-                loading="lazy"
-                allow="fullscreen; encrypted-media; picture-in-picture"
-                allowFullScreen
-                className="block h-full w-full border-0" data-oid="069c561132" />
-              
-            </div>
+        <article className="min-w-0 shrink-0 basis-[78%] sm:basis-[40%] lg:basis-[22%]" data-oid="b5067775cc">
+          <div className="aspect-[9/16] overflow-hidden rounded-md border border-foreground/20 bg-muted" data-oid="a293c9a21d">
+            <iframe src="https://drive.google.com/file/d/1eDAWGDgFBvgJJlwKuKZJznpvdnWWRhSM/preview" title="Adjustment song promo — play preview" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen className="block h-full w-full border-0" data-oid="d53ce87f6d" />
           </div>
-          <div className="px-ds-sm pt-ds-lg" data-oid="b6c5d6feaf">
-            <p className="type-caption mb-ds-sm uppercase" data-oid="0c0f884420" style={{ color: "#ffffff" }}>{"Vertical edit / THORN"}</p>
-            <h4 id="reel-04-title" className="type-heading" data-oid="a537582e71" style={{ color: "#ffffff" }}><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: '"Adjustment" Song Promo', notes: <AdjustmentNotes />, appearance: "video", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1eDAWGDgFBvgJJlwKuKZJznpvdnWWRhSM/preview" title='"Adjustment" Song Promo' portrait /> })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-accent" data-oid="7b97a31b9e">{"\"Adjustment\" Song Promo"}</button></h4>
-          </div>
+          <p className="type-caption mb-ds-sm mt-ds-lg uppercase text-foreground/60" data-oid="118f03a3fe">04 / Music in motion</p>
+          <h4 className="type-body font-bold" data-oid="1a13d1e63b"><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: '“Adjustment” Song Promo', notes: <AdjustmentNotes />, appearance: "video", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1eDAWGDgFBvgJJlwKuKZJznpvdnWWRhSM/preview" title="Adjustment Song Promo" portrait /> })} className="flex w-full cursor-pointer items-start justify-between gap-ds-sm text-left text-foreground hover:underline" data-oid="be4a6888b4">“Adjustment” Song Promo <ArrowUpRight className="size-5 shrink-0" data-oid="ac1579e0fc" /></button></h4>
         </article>
-
-        <article aria-labelledby="reel-05-title" className="min-w-0 shrink-0 basis-[82%] snap-start sm:basis-[44%] lg:basis-[23%]" data-oid="963e6bf50a">
-          <div className="overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-accent/20 bg-accent/5 p-ds-sm shadow-lg shadow-accent/5" data-oid="8fd2d7ceaf">
-            <div className="flex items-center justify-between gap-ds-sm px-ds-md pb-ds-sm pt-ds-xs" data-oid="2901a3e5aa">
-              <span className="type-caption" data-oid="1d6e66e632" style={{ color: "#ffffff" }}>R / 05</span>
-              <span className="type-caption uppercase" data-oid="d049a898cc" style={{ color: "#ffffff" }}>Vertical film · 9:16</span>
-            </div>
-            <div className="aspect-[9/16] overflow-hidden rounded-[calc(var(--radius-xl)*3)] bg-accent/10" data-oid="c0bd088fcb">
-              <iframe
-                src="https://drive.google.com/file/d/1kEVwq6RLlNdy3FbV_UQifbBj5NBHsFhH/preview"
-                title="Reel 05 — click to play"
-                loading="lazy"
-                allow="fullscreen; encrypted-media; picture-in-picture"
-                allowFullScreen
-                className="block h-full w-full border-0" data-oid="509c9cb361" />
-            </div>
+        <article className="min-w-0 shrink-0 basis-[78%] sm:basis-[40%] lg:basis-[22%]" data-oid="230f018f4b">
+          <div className="aspect-[9/16] overflow-hidden rounded-md border border-foreground/20 bg-muted" data-oid="fe32b41057">
+            <iframe src="https://drive.google.com/file/d/1kEVwq6RLlNdy3FbV_UQifbBj5NBHsFhH/preview" title="Reel 05 — play preview" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen className="block h-full w-full border-0" data-oid="291bd1f403" />
           </div>
-          <div className="px-ds-sm pt-ds-lg" data-oid="ac3c6a29f3">
-            <p className="type-caption mb-ds-sm uppercase" data-oid="7e4a75d581" style={{ color: "#ffffff" }}>Vertical edit / 05</p>
-            <h4 id="reel-05-title" className="type-heading" data-oid="f6aaa14059" style={{ color: "#ffffff" }}><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "Reel 05", notes: <ReelFiveNotes />, appearance: "video", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1kEVwq6RLlNdy3FbV_UQifbBj5NBHsFhH/preview" title="Reel 05" portrait /> })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-accent" data-oid="c604db7439">Reel 05</button></h4>
-          </div>
-        </article>
-
-        <article aria-labelledby="reel-06-title" className="min-w-0 shrink-0 basis-[82%] snap-start sm:basis-[44%] lg:basis-[23%]" data-oid="7032c86a22">
-          <div className="overflow-hidden rounded-[calc(var(--radius-xl)*4)] border border-dashed border-accent/25 bg-accent/5 p-ds-sm" data-oid="c2a5d16911">
-            <div className="flex items-center justify-between gap-ds-sm px-ds-md pb-ds-sm pt-ds-xs" data-oid="3010d77ffd">
-              <span className="type-caption" data-oid="e13eb05580" style={{ color: "#ffffff" }}>R / 06</span>
-              <span className="type-caption uppercase" data-oid="85e4e0289c" style={{ color: "#ffffff" }}>Coming soon · 9:16</span>
-            </div>
-            <div className="relative flex aspect-[9/16] flex-col items-center justify-center overflow-hidden rounded-[calc(var(--radius-xl)*3)] bg-accent/5 p-ds-lg" data-oid="a4d1a2f74e">
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-tl from-accent/10 via-transparent to-accent/5" data-oid="f4f4aa1bda" />
-              <Film className="relative size-10 text-accent/40" aria-hidden="true" data-oid="e7bc90c65b" />
-              <p className="type-label relative mt-ds-md uppercase" data-oid="3d7b85ea77" style={{ color: "#ffffff" }}>More to the story</p>
-              <span className="type-caption absolute bottom-ds-lg uppercase" data-oid="c2d8465e3d" style={{ color: "#ffffff" }}>New work on its way</span>
-            </div>
-          </div>
-          <div className="px-ds-sm pt-ds-lg" data-oid="c688e9a15b">
-            <p className="type-caption mb-ds-sm uppercase" data-oid="1deb1f2469" style={{ color: "#ffffff" }}>Vertical edit / 06</p>
-            <h4 id="reel-06-title" className="type-heading" data-oid="250c5d0ec1" style={{ color: "#ffffff" }}><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "Reel 06", notes: <ReelSixNotes />, appearance: "video" })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-accent" data-oid="1b52d6ceca">Reel 06</button></h4>
-            <p className="type-caption mt-ds-md inline-block rounded-full border border-dashed border-accent/20 px-ds-md py-ds-sm" data-oid="5abf8ecc4b" style={{ color: "#ffffff" }}>Coming soon</p>
-          </div>
+          <p className="type-caption mb-ds-sm mt-ds-lg uppercase text-foreground/60" data-oid="06f8c27042">05 / Vertical edit</p>
+          <h4 className="type-body font-bold" data-oid="098ef019c8"><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "Reel 05", notes: <ReelFiveNotes />, appearance: "video", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1kEVwq6RLlNdy3FbV_UQifbBj5NBHsFhH/preview" title="Reel 05" portrait /> })} className="flex w-full cursor-pointer items-start justify-between gap-ds-sm text-left text-foreground hover:underline" data-oid="67004617e9">Reel 05 <ArrowUpRight className="size-5 shrink-0" data-oid="65d792aae7" /></button></h4>
         </article>
       </div>
-
-      
-
-
-      
-    </section>);
-
+    </section>
+  );
 }

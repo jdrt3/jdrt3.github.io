@@ -13,8 +13,8 @@ type MotionMediaProps = {
 export function MotionMedia({ kind, src, title, describedBy, aspectRatio }: MotionMediaProps) {
   return (
     <div
-      className="relative w-full overflow-hidden rounded-[calc(var(--radius-xl)*4)] bg-transparent"
-      style={{ aspectRatio: kind === "drive" ? aspectRatio : undefined }} data-oid="e42e9d8681" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-text-editable="false" data-oid-text-source="expression:3eb7c67bb9fc|expression:e84f503728a4|expression:e5a07e5c8cf1" data-oid-style-dynamic="aspectRatio"
+      className="relative w-full overflow-hidden rounded-md bg-muted"
+      style={{ aspectRatio: kind === "drive" ? aspectRatio : undefined }} data-oid="e42e9d8681" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-text-editable="false" data-oid-text-source="expression:3eb7c67bb9fc|expression:37a9de7757d0|expression:e5a07e5c8cf1" data-oid-style-dynamic="aspectRatio"
     >
       {kind === "drive" && (
         <iframe
@@ -37,7 +37,7 @@ export function MotionMedia({ kind, src, title, describedBy, aspectRatio }: Moti
           loop
           controls
           playsInline
-          preload="auto"
+          preload="metadata"
           className="block h-auto w-full" data-oid="09d1544305"
         />
       )}

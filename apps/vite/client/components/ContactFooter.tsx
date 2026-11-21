@@ -1,30 +1,40 @@
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { useState } from "react";
+import { ArrowUp, ArrowUpRight, Check, Copy } from "lucide-react";
 import { SunMark } from "./SunMark";
 
 export function ContactFooter() {
+  const [copied, setCopied] = useState(false);
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText("hello@johnartie.work");
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch { window.location.href = "mailto:hello@johnartie.work"; }
+  }
   return (
-    <footer id="contact" className="relative scroll-mt-ds-3xl overflow-hidden bg-accent text-foreground lg:scroll-mt-ds-2xl" data-oid="f8b11e3630" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" style={{ backgroundColor: "#0030f7" }}>
-      <div className="pointer-events-none absolute -bottom-1/2 -left-1/4 aspect-square w-3/4 rounded-full border border-foreground/10" data-oid="a045cc8223" />
-      <div className="relative mx-auto max-w-[1920px] px-ds-md pb-ds-lg pt-ds-2xl sm:px-ds-lg md:px-ds-2xl lg:pt-ds-3xl" data-oid="e6875370c1">
-        <div className="flex flex-wrap items-center justify-between gap-ds-lg border-t border-foreground/40 pt-ds-md" data-oid="cd504cfb1c">
-          <p className="type-label uppercase" data-oid="c3275291e8">The next good thing starts here.</p>
-          <p className="type-caption flex items-center gap-ds-sm uppercase" data-oid="02b099c69b"><span className="size-2 rounded-full bg-foreground" aria-hidden="true" data-oid="58e9ddd3cc" />Open to new conversations</p>
+    <footer id="contact" className="relative scroll-mt-ds-3xl overflow-hidden border-t border-border bg-background text-foreground" data-oid="eafc3978c7" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
+      <div className="mx-auto max-w-[2400px] px-ds-lg pt-ds-2xl sm:px-ds-xl lg:px-ds-2xl lg:pt-ds-3xl 2xl:px-ds-3xl" data-oid="6b535b0c05">
+        <div className="flex flex-wrap items-center justify-between gap-ds-lg" data-oid="201ff0f6e8">
+          <p className="type-label uppercase text-primary" data-oid="f9fbaa5296">Good things start with a conversation.</p>
+          <p className="type-caption flex items-center gap-ds-sm uppercase text-muted-foreground" data-oid="8009797ddf"><span className="size-2 rounded-full bg-secondary" aria-hidden="true" data-oid="28734c6513" />Available for creative collaborations</p>
         </div>
-        <div className="grid items-center gap-ds-xl py-ds-2xl lg:grid-cols-12 lg:py-ds-3xl" data-oid="f32e73acce">
-          <SunMark className="pointer-events-none hidden w-3/4 -rotate-12 lg:col-span-3 lg:block" />
-          <div className="lg:col-span-9" data-oid="d309053356">
-            <h2 className="type-heading lg:font-display lg:text-display lg:font-extrabold" data-oid="20c0033f8d">Have a bright idea?<br data-oid="bd51df5876" />Let's give it life.</h2>
-            <p className="type-body mt-ds-xl max-w-xl text-foreground/80" data-oid="f490b9025b">A film, a moving identity, or something we haven't put a name to yet. I'd love to hear what you have in mind.</p>
-            <a href="mailto:hello@alexrivera.studio" className="type-body mt-ds-xl inline-flex max-w-full items-center gap-ds-lg border-b border-foreground/60 pb-ds-md hover:border-foreground sm:font-heading sm:text-heading sm:font-bold" data-oid="3ed1df8a39"><span className="break-all" data-oid="e9e16e2177">hello@alexrivera.studio</span><ArrowUpRight className="size-8 shrink-0" data-oid="d3ea576bdf" /></a>
+        <div className="grid items-center gap-ds-xl py-ds-2xl lg:grid-cols-12 lg:py-ds-3xl" data-oid="6f69ccf5bd">
+          <div className="lg:col-span-10" data-oid="8a9a116586">
+            <h2 className="type-heading md:font-display md:text-display md:font-extrabold md:tracking-[var(--text-display--letter-spacing)]" data-oid="555556e55d">Let’s make<br data-oid="5148997398" />something <span className="text-primary" data-oid="64653b386f">matter.</span></h2>
+            <div className="mt-ds-xl flex flex-wrap items-center gap-ds-lg" data-oid="a0c631962c">
+              <a href="mailto:hello@johnartie.work" className="ds-button ds-button-primary gap-ds-xl px-ds-lg py-ds-md" data-oid="584b4526d3">Start a conversation <ArrowUpRight className="size-5" data-oid="a3c82fbc83" /></a>
+              <button type="button" onClick={copyEmail} className="ds-button ds-button-secondary gap-ds-md border-border bg-transparent py-ds-md text-muted-foreground hover:border-foreground hover:bg-muted hover:text-foreground" data-oid="ddb9079d7d" data-oid-text-editable="false" data-oid-text-source="expression:ba2a01b42b62|element:span">{copied ? <Check className="size-4" data-oid="4624d31de5" /> : <Copy className="size-4" data-oid="1adaf2f752" />}<span aria-live="polite" data-oid="4bfaf279b2">{copied ? "Email copied" : "hello@johnartie.work"}</span></button>
+            </div>
           </div>
+          <SunMark className="hidden w-full text-primary lg:col-span-2 lg:block" />
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-ds-lg border-t border-foreground/30 py-ds-lg" data-oid="6f69ccf5bd">
-          <a href="#top" className="flex items-center gap-ds-sm" aria-label="Sol — back to top" data-oid="8a9a116586"><SunMark className="size-7" /><span className="type-heading" data-oid="4fa0f6a70e">sol.</span></a>
-          <p className="type-caption uppercase text-foreground/75" data-oid="cc9b93e93c">© 2026 Sol / Alex Rivera</p>
-          <p className="type-caption hidden uppercase text-foreground/75 xl:block" data-oid="d95a1baa69">Made with intent. And a little soul.</p>
-          <a href="#top" className="type-label flex items-center gap-ds-md uppercase hover:underline" data-oid="524ec1da8e">Back to top <ArrowUp className="size-4" data-oid="7f9c6ae218" /></a>
+        <div className="flex flex-wrap items-center justify-between gap-ds-lg border-t border-border py-ds-lg" data-oid="8c1a6c8a82">
+          <a href="#top" className="flex items-center gap-ds-sm" aria-label="SOL — back to top" data-oid="617c9e8d88"><SunMark className="size-6 text-primary" /><span className="type-heading" data-oid="f8097b8fab">sol.</span></a>
+          <p className="type-caption uppercase text-muted-foreground" data-oid="2cb5ffb794">© 2026 SOL / John The Artisan</p>
+          <p className="type-caption hidden uppercase text-muted-foreground xl:block" data-oid="26fc18fd5d">Made with intent. And a little soul.</p>
+          <a href="#top" className="type-label flex items-center gap-ds-md uppercase hover:text-primary" data-oid="c14e126e6e">Back to top <ArrowUp className="size-4" data-oid="e1da0f1042" /></a>
         </div>
       </div>
-    </footer>);
-
+    </footer>
+  );
 }

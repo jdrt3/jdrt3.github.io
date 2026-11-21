@@ -8,19 +8,19 @@ export function GraphicSection() {
   const openProject = useProject();
 
   return (
-    <section id="graphic" className="scroll-mt-ds-3xl bg-foreground py-ds-2xl text-accent lg:scroll-mt-ds-2xl lg:py-ds-3xl" data-oid="7862283366" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
-      <div className="mx-auto min-w-0 max-w-[1920px] px-ds-md sm:px-ds-lg md:px-ds-2xl" data-oid="8e2be306c1">
+    <section id="graphic" className="scroll-mt-ds-3xl bg-background py-ds-2xl text-foreground lg:scroll-mt-ds-2xl lg:py-ds-3xl" data-oid="7862283366" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
+      <div className="mx-auto min-w-0 max-w-[2400px] px-ds-lg sm:px-ds-xl lg:px-ds-2xl 2xl:px-ds-3xl" data-oid="8e2be306c1">
         <div className="flex items-center justify-between border-t border-accent/30 pt-ds-md" data-oid="63b5e6840f">
-          <p className="type-label uppercase" data-oid="638615f566">03 / The identity</p>
+          <p className="type-label uppercase text-accent" data-oid="638615f566">03 / The identity</p>
           <PenTool className="size-5" aria-hidden="true" data-oid="b4723c4504" />
         </div>
         <div className="mt-ds-xl grid items-end gap-ds-lg lg:grid-cols-12" data-oid="ecaaeee253">
-          <h2 className="type-heading min-w-0 lg:col-span-8 lg:font-display lg:text-display lg:font-extrabold" data-oid="90714a8796">{"GRAPHIC DESIGN"}</h2>
-          <p className="type-body max-w-md text-accent/75 lg:col-span-4" data-oid="ffead58711">Clarity with character. Identities, print and visual systems that know who they are—and aren't afraid to show it.</p>
+          <h2 className="type-heading min-w-0 lg:col-span-8 lg:font-display lg:text-display lg:font-extrabold lg:tracking-[var(--text-display--letter-spacing)]" data-oid="90714a8796">Graphic design<span className="text-accent" data-oid="76288cb0df">.</span></h2>
+          <p className="type-body max-w-md text-muted-foreground lg:col-span-4" data-oid="ffead58711">Clarity with character. Identities, print and visual systems that know who they are—and aren't afraid to show it.</p>
         </div>
 
         <div className="mt-ds-xl flex flex-wrap items-center justify-between gap-ds-md" data-oid="604d502185">
-          <p className="type-caption uppercase text-accent/75" data-oid="e4127fc163">06 projects / A collection of character</p>
+          <p className="type-caption uppercase text-muted-foreground" data-oid="e4127fc163">06 projects / A collection of character</p>
           <p className="type-caption flex items-center gap-ds-sm uppercase" data-oid="fcb0335618"><Plus className="size-4" aria-hidden="true" data-oid="47d7151b86" /> Click a frame to take a closer look</p>
         </div>
 
@@ -30,7 +30,7 @@ export function GraphicSection() {
             aria-label="View Less, but Louder poster design and description"
             aria-haspopup="dialog"
             onClick={() => openProject({ title: "Less, but Louder", notes: <LessButLouderNotes />, preview: <GraphicProjectPreview design="poster" /> })}
-            className="ds-button ds-button-secondary group relative flex w-full flex-col overflow-hidden rounded-[calc(var(--radius-xl)*4)] border-accent bg-accent p-0 whitespace-normal text-foreground hover:translate-y-0 hover:border-accent hover:bg-accent hover:text-foreground focus-visible:outline-accent lg:col-span-5 lg:row-span-2" data-oid="10ed54669c">
+            className="ds-button ds-button-secondary group relative flex w-full flex-col overflow-hidden rounded-md border-accent bg-accent p-0 whitespace-normal text-foreground hover:translate-y-0 hover:border-accent hover:bg-accent hover:text-foreground focus-visible:outline-accent lg:col-span-5 lg:row-span-2" data-oid="10ed54669c">
             
             <span className="flex w-full items-center justify-between gap-ds-md px-ds-lg pt-ds-lg" data-oid="e34efddca1"><span className="type-caption uppercase" data-oid="33921bbb40">G—01 / Poster study</span><span className="flex size-9 items-center justify-center rounded-full border border-foreground/40 group-hover:bg-foreground group-hover:text-accent" data-oid="ff1649cf81"><ArrowUpRight className="size-4" aria-hidden="true" data-oid="5c9ace42c9" /></span></span>
             <span className="relative flex w-full min-w-0 flex-1 items-center justify-center p-ds-lg sm:p-ds-xl lg:p-ds-2xl" data-oid="e14b583fe6">
@@ -49,7 +49,7 @@ export function GraphicSection() {
             aria-label="View Sol Studio identity design and description"
             aria-haspopup="dialog"
             onClick={() => openProject({ title: "Sol Studio", notes: <SolStudioNotes />, preview: <GraphicProjectPreview design="identity" /> })}
-            className="ds-button ds-button-secondary group relative flex w-full flex-col overflow-hidden rounded-[calc(var(--radius-xl)*4)] border-accent/20 bg-accent/10 p-0 whitespace-normal text-accent hover:translate-y-0 hover:border-accent hover:bg-accent/10 hover:text-accent focus-visible:outline-accent lg:aspect-[2/1] lg:col-span-7" data-oid="5e0f447938">
+            className="ds-button ds-button-secondary group relative flex w-full flex-col overflow-hidden rounded-md border-border bg-muted p-0 whitespace-normal text-foreground hover:translate-y-0 hover:border-accent hover:bg-muted hover:text-foreground focus-visible:outline-accent lg:aspect-[2/1] lg:col-span-7" data-oid="5e0f447938">
             
             <span className="flex w-full items-center justify-between gap-ds-md px-ds-lg pt-ds-lg" data-oid="98943bd1d2"><span className="type-caption uppercase" data-oid="764368c920">G—02 / Visual identity</span><span className="flex size-9 items-center justify-center rounded-full border border-accent/40 group-hover:bg-accent group-hover:text-foreground" data-oid="96b5bd464a"><ArrowUpRight className="size-4" aria-hidden="true" data-oid="558ca72a35" /></span></span>
             <span className="relative flex min-h-56 w-full flex-1 items-center justify-center py-ds-lg sm:min-h-0" data-oid="9ff113897a">
@@ -67,7 +67,7 @@ export function GraphicSection() {
             aria-label="View Good Form typography design and description"
             aria-haspopup="dialog"
             onClick={() => openProject({ title: "Good Form", notes: <GoodFormNotes />, preview: <GraphicProjectPreview design="type" /> })}
-            className="ds-button ds-button-secondary group relative flex w-full flex-col overflow-hidden rounded-[calc(var(--radius-xl)*4)] border-accent/30 bg-foreground p-0 whitespace-normal text-accent hover:translate-y-0 hover:border-accent hover:bg-foreground hover:text-accent focus-visible:outline-accent lg:aspect-[2/1] lg:col-span-7" data-oid="5f2372b6de">
+            className="ds-button ds-button-secondary group relative flex w-full flex-col overflow-hidden rounded-md border-accent/30 bg-foreground p-0 whitespace-normal text-accent hover:translate-y-0 hover:border-accent hover:bg-foreground hover:text-accent focus-visible:outline-accent lg:aspect-[2/1] lg:col-span-7" data-oid="5f2372b6de">
             
             <span className="flex w-full items-center justify-between gap-ds-md px-ds-lg pt-ds-lg" data-oid="1e51469380"><span className="type-caption uppercase" data-oid="c50764549e">G—03 / Type & editorial</span><span className="flex size-9 items-center justify-center rounded-full border border-accent/40 group-hover:bg-accent group-hover:text-foreground" data-oid="f41a9654b1"><ArrowUpRight className="size-4" aria-hidden="true" data-oid="93a97123a0" /></span></span>
             <span className="relative flex min-h-48 w-full flex-1 items-center justify-center gap-ds-md overflow-hidden px-ds-md sm:min-h-0 sm:gap-ds-xl sm:px-ds-lg" data-oid="ce91c38aa7">
@@ -84,7 +84,7 @@ export function GraphicSection() {
             aria-label="View Open Pages editorial design and description"
             aria-haspopup="dialog"
             onClick={() => openProject({ title: "Open Pages", notes: <OpenPagesNotes />, preview: <GraphicProjectPreview design="editorial" /> })}
-            className="ds-button ds-button-secondary group relative flex w-full flex-col overflow-hidden rounded-[calc(var(--radius-xl)*4)] border-accent/30 bg-foreground p-0 whitespace-normal text-accent hover:translate-y-0 hover:border-accent hover:bg-foreground hover:text-accent focus-visible:outline-accent lg:aspect-square lg:col-span-4" data-oid="28db70b963">
+            className="ds-button ds-button-secondary group relative flex w-full flex-col overflow-hidden rounded-md border-accent/30 bg-foreground p-0 whitespace-normal text-accent hover:translate-y-0 hover:border-accent hover:bg-foreground hover:text-accent focus-visible:outline-accent lg:aspect-square lg:col-span-4" data-oid="28db70b963">
             
             <span className="flex w-full items-center justify-between gap-ds-md px-ds-lg pt-ds-lg" data-oid="ec50c0f986"><span className="type-caption uppercase" data-oid="df328da33c">G—04 / Editorial</span><span className="flex size-9 items-center justify-center rounded-full border border-accent/40 group-hover:bg-accent group-hover:text-foreground" data-oid="adaac4a37c"><ArrowUpRight className="size-4" aria-hidden="true" data-oid="d467747cfb" /></span></span>
             <span className="relative flex w-full flex-1 items-center justify-center p-ds-lg sm:p-ds-xl" data-oid="b43684ae42">
@@ -101,7 +101,7 @@ export function GraphicSection() {
             aria-label="View Daybreak packaging design and description"
             aria-haspopup="dialog"
             onClick={() => openProject({ title: "Daybreak", notes: <DaybreakNotes />, preview: <GraphicProjectPreview design="packaging" /> })}
-            className="ds-button ds-button-secondary group relative flex w-full flex-col overflow-hidden rounded-[calc(var(--radius-xl)*4)] border-accent/20 bg-accent/10 p-0 whitespace-normal text-accent hover:translate-y-0 hover:border-accent hover:bg-accent/10 hover:text-accent focus-visible:outline-accent lg:aspect-square lg:col-span-4" data-oid="9e75d0ec2f">
+            className="ds-button ds-button-secondary group relative flex w-full flex-col overflow-hidden rounded-md border-border bg-muted p-0 whitespace-normal text-foreground hover:translate-y-0 hover:border-accent hover:bg-muted hover:text-foreground focus-visible:outline-accent lg:aspect-square lg:col-span-4" data-oid="9e75d0ec2f">
             
             <span className="flex w-full items-center justify-between gap-ds-md px-ds-lg pt-ds-lg" data-oid="9ed2433381"><span className="type-caption uppercase" data-oid="3d152b9a09">G—05 / Packaging</span><span className="flex size-9 items-center justify-center rounded-full border border-accent/40 group-hover:bg-accent group-hover:text-foreground" data-oid="814ff5ad5d"><ArrowUpRight className="size-4" aria-hidden="true" data-oid="60e9c2cd25" /></span></span>
             <span className="relative flex w-full flex-1 items-center justify-center p-ds-lg" data-oid="99505220a5">
@@ -120,7 +120,7 @@ export function GraphicSection() {
             aria-label="View In the Loop festival design and description"
             aria-haspopup="dialog"
             onClick={() => openProject({ title: "In the Loop", notes: <InTheLoopNotes />, preview: <GraphicProjectPreview design="festival" /> })}
-            className="ds-button ds-button-secondary group relative flex w-full flex-col overflow-hidden rounded-[calc(var(--radius-xl)*4)] border-accent bg-accent p-0 whitespace-normal text-foreground hover:translate-y-0 hover:border-accent hover:bg-accent hover:text-foreground focus-visible:outline-accent lg:aspect-square lg:col-span-4" data-oid="9d35c44da5">
+            className="ds-button ds-button-secondary group relative flex w-full flex-col overflow-hidden rounded-md border-accent bg-accent p-0 whitespace-normal text-foreground hover:translate-y-0 hover:border-accent hover:bg-accent hover:text-foreground focus-visible:outline-accent lg:aspect-square lg:col-span-4" data-oid="9d35c44da5">
             
             <span className="flex w-full items-center justify-between gap-ds-md px-ds-lg pt-ds-lg" data-oid="775da7ab78"><span className="type-caption uppercase" data-oid="e066c6d339">G—06 / Event identity</span><span className="flex size-9 items-center justify-center rounded-full border border-foreground/40 group-hover:bg-foreground group-hover:text-accent" data-oid="68fad79f24"><ArrowUpRight className="size-4" aria-hidden="true" data-oid="8d9460c1e6" /></span></span>
             <span className="relative flex w-full flex-1 flex-col items-center justify-center gap-ds-lg p-ds-lg" data-oid="6c0de2c1e0">
@@ -132,7 +132,7 @@ export function GraphicSection() {
         </div>
 
         <div className="mt-ds-2xl flex flex-wrap items-center justify-between gap-ds-md border-t border-accent/25 pt-ds-lg" data-oid="fd0cf3e8cc">
-          <p className="type-caption uppercase text-accent/70" data-oid="b7a8531216">A recognizable feeling. Not just a recognizable logo.</p>
+          <p className="type-caption uppercase text-muted-foreground" data-oid="b7a8531216">A recognizable feeling. Not just a recognizable logo.</p>
           <p className="type-caption uppercase" data-oid="d7b28c4587">Illustrator / Photoshop / InDesign</p>
         </div>
       </div>

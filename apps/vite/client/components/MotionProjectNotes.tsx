@@ -45,7 +45,7 @@ export function GoodOrbitNotes() {
     <>
       <p className="type-caption mt-ds-xl uppercase" data-oid="4abe36978b">Motion design</p>
       <h2 id="project-title" className="type-heading mt-ds-md" data-oid="430842078c">In Good Orbit</h2>
-      <p id="project-description" className="type-body mt-ds-lg whitespace-pre-wrap text-accent/80" data-oid="b8ef8476ee">A geometric title-sequence concept where circles become trajectories, orbits become rhythms, and simple forms find unexpected connections. Built for a curious, ever-moving world. The animated preview is coming soon.</p>
+      <p id="project-description" className="type-body mt-ds-lg whitespace-pre-wrap text-accent/80" data-oid="b8ef8476ee">A geometric title-sequence concept where circles become trajectories, orbits become rhythms, and simple forms find unexpected connections. This styleframe explores connection through a minimal vocabulary of circles and lines.</p>
       <dl className="my-ds-xl grid grid-cols-2 gap-ds-lg border-y border-accent/25 py-ds-lg" data-oid="8dfe46656d">
         <div data-oid="256f34f0a3"><dt className="type-caption uppercase text-accent/65" data-oid="50649f92e9">Format</dt><dd className="type-body mt-ds-xs whitespace-pre-wrap" data-oid="7966f32a2a">Title sequence / 2D animation</dd></div>
         <div data-oid="be203897e9"><dt className="type-caption uppercase text-accent/65" data-oid="26c312f0ed">Tools used</dt><dd className="type-body mt-ds-xs whitespace-pre-wrap" data-oid="38f25eac27">Premiere</dd></div>

@@ -11,15 +11,15 @@ export function MotionSection() {
   const carousel = useProjectCarousel();
 
   return (
-    <section id="motion" className="relative scroll-mt-ds-3xl overflow-hidden bg-accent py-ds-2xl text-foreground lg:scroll-mt-ds-2xl lg:py-ds-3xl" data-oid="5b3bd3a238" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" style={{ backgroundColor: "#0030f7" }}>
+    <section id="motion" className="relative scroll-mt-ds-3xl overflow-hidden border-y border-border bg-card py-ds-2xl text-foreground lg:scroll-mt-ds-2xl lg:py-ds-3xl" data-oid="5b3bd3a238" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
       <div className="pointer-events-none absolute -right-1/4 top-0 aspect-square w-1/2 rounded-full border border-foreground/10" data-oid="fd80f8bf46" />
-      <div className="relative mx-auto min-w-0 max-w-[1920px] px-ds-md sm:px-ds-lg md:px-ds-2xl" data-oid="db23c18355">
+      <div className="relative mx-auto min-w-0 max-w-[2400px] px-ds-lg sm:px-ds-xl lg:px-ds-2xl 2xl:px-ds-3xl" data-oid="db23c18355">
         <div className="flex items-center justify-between border-t border-foreground/40 pt-ds-md" data-oid="dfd98fff43">
-          <p className="type-label uppercase" data-oid="7bbbef9a80">02 / The movement</p>
+          <p className="type-label uppercase text-secondary" data-oid="7bbbef9a80">02 / The movement</p>
           <MoveUpRight className="size-5" aria-hidden="true" data-oid="282343f9f3" />
         </div>
         <div className="mt-ds-xl grid items-end gap-ds-lg lg:grid-cols-12" data-oid="df4e0c3088">
-          <h2 className="type-heading min-w-0 lg:col-span-8 lg:font-display lg:text-display lg:font-extrabold" data-oid="c2b4287674">{"MOTION DESIGN"}</h2>
+          <h2 className="type-heading min-w-0 lg:col-span-8 lg:font-display lg:text-display lg:font-extrabold lg:tracking-[var(--text-display--letter-spacing)]" data-oid="c2b4287674">Motion design<span className="text-secondary" data-oid="34c5918632">.</span></h2>
           <p className="type-body max-w-md text-foreground/80 lg:col-span-4" data-oid="9e63f39c6b">An idea is a good start. Giving it a life of its own? That's where the fun begins. A little rhythm goes a long way.</p>
         </div>
 
@@ -77,7 +77,7 @@ export function MotionSection() {
           </article>
 
           <article className="min-w-0 shrink-0 basis-[70%] snap-start sm:basis-[48.375%] lg:basis-[25.3125%]" data-oid="3614eae1fc">
-            <div className="relative w-full overflow-hidden rounded-[calc(var(--radius-xl)*4)] bg-transparent" data-oid="3ddd55c6d2">
+            <div className="relative w-full overflow-hidden rounded-md bg-muted" data-oid="3ddd55c6d2">
               <video
                 src={assetPath("mercury-assets/urn_aaid_sc_AP_ec0013bc-61be-4fb6-ae38-f90c4ae995be-291026_CrustieBoy_Halloween_draft3.mp4")}
                 aria-label="CrustieBoy Halloween — Motion Study 03"
@@ -86,7 +86,7 @@ export function MotionSection() {
                 loop
                 controls
                 playsInline
-                preload="auto"
+                preload="metadata"
                 className="block h-auto w-full" data-oid="59c4e974b9" />
               
             </div>
@@ -107,7 +107,7 @@ export function MotionSection() {
           </article>
 
           <article className="min-w-0 shrink-0 basis-[86%] snap-start lg:basis-[45%]" data-oid="0417f5307f">
-            <button type="button" aria-label="View In Good Orbit project" onClick={() => openProject({ title: "In Good Orbit", notes: <GoodOrbitNotes /> })} className="group relative flex aspect-square w-full cursor-pointer items-center justify-center overflow-hidden rounded-[calc(var(--radius-xl)*4)] bg-foreground p-ds-lg text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground" data-oid="cc068e25fd">
+            <button type="button" aria-label="View In Good Orbit project" onClick={() => openProject({ title: "In Good Orbit", notes: <GoodOrbitNotes /> })} className="group relative flex aspect-square w-full cursor-pointer items-center justify-center overflow-hidden rounded-md bg-secondary p-ds-lg text-secondary-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground" data-oid="cc068e25fd">
               <span className="type-caption absolute left-ds-lg top-ds-lg uppercase" data-oid="f9a5b8b911">An exercise in connection</span>
               <svg viewBox="0 0 400 400" className="pointer-events-none w-full" aria-hidden="true" data-oid="d92879d506">
                 <g fill="none" stroke="currentColor" strokeWidth="2">
