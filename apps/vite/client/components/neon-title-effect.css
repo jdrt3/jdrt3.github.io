@@ -7,7 +7,14 @@
   --neon-red: color(from var(--primary) srgb r 0 0);
   --neon-green: color(from var(--success) srgb 0 g 0);
   --neon-blue: color(from var(--accent) srgb 0 0 b);
-  text-shadow: 0 0 0.16em color-mix(in srgb, currentColor 12%, transparent);
+  /* Always-on optical fringing, independent of pointer/animation state.
+     Em-based offsets stay subtle at both heading sizes and leave the
+     original glyphs, colored periods, and layout untouched. */
+  text-shadow:
+    -0.018em 0 0.006em color-mix(in srgb, var(--neon-red) 65%, transparent),
+    0 0.012em 0.006em color-mix(in srgb, var(--neon-green) 38%, transparent),
+    0.018em 0 0.006em color-mix(in srgb, var(--neon-blue) 65%, transparent),
+    0 0 0.16em color-mix(in srgb, currentColor 12%, transparent);
 }
 
 .sol-neon-window,
