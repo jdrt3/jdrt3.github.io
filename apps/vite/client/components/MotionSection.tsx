@@ -7,6 +7,7 @@ import { useProject } from "./ProjectContext";
 import { useProjectCarousel } from "./useProjectCarousel";
 import { useLoopingMotionVideo } from "./useLoopingMotionVideo";
 import { NeonTitleLayers, useNeonTitle } from "./NeonTitleEffect";
+import { carouselTitleEditingProps } from "./carouselTitleEditing";
 
 export function MotionSection() {
   const openProject = useProject();
@@ -88,12 +89,12 @@ export function MotionSection() {
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md max-sm:flex-col max-sm:gap-ds-sm" data-oid="655b671974">
               <div data-oid="11776f4a94">
                 <h3 className="type-heading" data-oid="513cb037f7">
-                  <button type="button" aria-haspopup="dialog" onClick={() => openProject({
+                  <button type="button" aria-haspopup="dialog" data-oid="468e3c025b" {...carouselTitleEditingProps} style={{ whiteSpace: "pre-wrap" }} onClick={() => openProject({
                     title: "Dofann Cheese Motion Logo",
                     notes: <DofannNotes />,
                     appearance: "video",
                     preview: <MotionProjectPreview src={assetPath("mercury-assets/urn_aaid_sc_AP_3dc96992-7d7c-4a1f-a635-26c1d458a386-southeasterbluegrass_animatedposterdraft4.mp4")} title="Dofann Cheese Motion Logo" />
-                  })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-foreground" data-oid="468e3c025b">Dofann Cheese Motion Logo</button>
+                  })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-foreground" data-oid-component="468e3c025b" data-oid-attr-dynamic="placeholder">Dofann Cheese Motion Logo</button>
                 </h3>
                 <p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="c8a54a97ce">Looping · Starts muted</p>
               </div>
@@ -119,12 +120,12 @@ export function MotionSection() {
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md max-sm:flex-col max-sm:gap-ds-sm" data-oid="19882bde63">
               <div data-oid="0373d2e33f">
                 <h3 className="type-heading" data-oid="e8d2a79a01">
-                  <button type="button" aria-haspopup="dialog" onClick={() => openProject({
+                  <button type="button" aria-haspopup="dialog" data-oid="9448fa750f" {...carouselTitleEditingProps} style={{ whiteSpace: "pre-wrap" }} onClick={() => openProject({
                     title: "Bad Boy Pepperoni Promo",
                     notes: <BadBoyPepperoniNotes />,
                     appearance: "video",
                     preview: <MotionProjectPreview src={assetPath("mercury-assets/urn_aaid_sc_AP_ec0013bc-61be-4fb6-ae38-f90c4ae995be-291026_CrustieBoy_Halloween_draft3.mp4")} title="Bad Boy Pepperoni Promo" />
-                  })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-foreground" data-oid="9448fa750f">Bad Boy Pepperoni Promo</button>
+                  })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-foreground" data-oid-component="9448fa750f" data-oid-attr-dynamic="placeholder">Bad Boy Pepperoni Promo</button>
                 </h3>
                 <p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="8770d69488">Looping · Starts muted</p>
               </div>
@@ -152,7 +153,7 @@ export function MotionSection() {
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md max-sm:flex-col max-sm:gap-ds-sm" data-oid="a9f6939e7e">
               <div data-oid="92cc1d0ec3">
                 <h3 className="type-heading" data-oid="06f9d33a1e">
-                  <button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "In Good Orbit", notes: <GoodOrbitNotes />, appearance: "video" })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-foreground" data-oid="cd84e0f904">In Good Orbit</button>
+                  <button type="button" aria-haspopup="dialog" data-oid="cd84e0f904" {...carouselTitleEditingProps} style={{ whiteSpace: "pre-wrap" }} onClick={() => openProject({ title: "In Good Orbit", notes: <GoodOrbitNotes />, appearance: "video" })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-foreground" data-oid-component="cd84e0f904" data-oid-attr-dynamic="placeholder">In Good Orbit</button>
                 </h3>
                 <p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="e78b92e0b3">Title sequence · Concept</p>
               </div>

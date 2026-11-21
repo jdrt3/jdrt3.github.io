@@ -7,6 +7,7 @@ import { VerticalReelsCarousel } from "./VerticalReelsCarousel";
 import { VideoProjectPreview } from "./VideoProjectPreview";
 import { CityInBlueNotes, EyesOpenNotes, LiveSessionNotes } from "./VideoProjectNotes";
 import { NeonTitleLayers, useNeonTitle } from "./NeonTitleEffect";
+import { carouselTitleEditingProps } from "./carouselTitleEditing";
 
 export function VideoSection() {
   const openProject = useProject();
@@ -76,7 +77,7 @@ export function VideoSection() {
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="34368b52c9">
               <div className="min-w-0" data-oid="34ef3704f7">
                 <p className="type-caption mb-ds-sm uppercase text-foreground/60" data-oid="7177a97d8c" style={{ color: "#ff3500" }}>Podcast / Dad Squad Solutions</p>
-                <h3 className="type-heading" data-oid="4eb3ef66e9"><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "Live Session Podcast EP. 1", notes: <LiveSessionNotes />, appearance: "video", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1z-tqoaxA8rPoPuf4YlDF7f5ICmmjhAZQ/preview" title="Live Session Podcast EP. 1" /> })} className="cursor-pointer text-left hover:underline focus-visible:outline-2 focus-visible:outline-foreground" data-oid="7a7b865e8a">Live Session / EP. 1</button></h3>
+                <h3 className="type-heading" data-oid="4eb3ef66e9"><button type="button" aria-haspopup="dialog" data-oid="7a7b865e8a" {...carouselTitleEditingProps} style={{ whiteSpace: "pre-wrap" }} onClick={() => openProject({ title: "Live Session Podcast EP. 1", notes: <LiveSessionNotes />, appearance: "video", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1z-tqoaxA8rPoPuf4YlDF7f5ICmmjhAZQ/preview" title="Live Session Podcast EP. 1" /> })} className="cursor-pointer text-left hover:underline focus-visible:outline-2 focus-visible:outline-foreground" data-oid-component="7a7b865e8a" data-oid-attr-dynamic="placeholder">Live Session / EP. 1</button></h3>
               </div>
               <span className="type-caption shrink-0 text-foreground/65" data-oid="d9665f7a9a">V—02 <ArrowUpRight className="mt-ds-sm ml-auto size-5" data-oid="8eb8920aba" /></span>
             </div>
@@ -91,7 +92,7 @@ export function VideoSection() {
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="44cbefc602">
               <div className="min-w-0" data-oid="2a26b0e349">
                 <p className="type-caption mb-ds-sm uppercase text-foreground/60" data-oid="0a2f7f8a4f">Brand film / Visual development</p>
-                <h3 className="type-heading" data-oid="7e3ba5546f"><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "City in Blue", notes: <CityInBlueNotes />, appearance: "video" })} className="cursor-pointer text-left hover:underline focus-visible:outline-2 focus-visible:outline-foreground" data-oid="e59f253912">City in Blue</button></h3>
+                <h3 className="type-heading" data-oid="7e3ba5546f"><button type="button" aria-haspopup="dialog" data-oid="e59f253912" {...carouselTitleEditingProps} style={{ whiteSpace: "pre-wrap" }} onClick={() => openProject({ title: "City in Blue", notes: <CityInBlueNotes />, appearance: "video" })} className="cursor-pointer text-left hover:underline focus-visible:outline-2 focus-visible:outline-foreground" data-oid-component="e59f253912" data-oid-attr-dynamic="placeholder">City in Blue</button></h3>
               </div>
               <span className="type-caption text-foreground/65" data-oid="853e02d06c">V—03</span>
             </div>
