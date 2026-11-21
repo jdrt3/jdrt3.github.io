@@ -15,7 +15,7 @@ export function GraphicSection() {
           <PenTool className="size-5" aria-hidden="true" data-oid="b4723c4504" />
         </div>
         <div className="mt-ds-xl grid items-end gap-ds-lg lg:grid-cols-12" data-oid="ecaaeee253">
-          <h2 className="type-heading min-w-0 lg:col-span-8 lg:font-display lg:text-display lg:font-extrabold lg:tracking-[var(--text-display--letter-spacing)]" data-oid="90714a8796">Graphic design<span className="text-accent" data-oid="76288cb0df">.</span></h2>
+          <h2 className="type-heading min-w-0 lg:col-span-8 lg:font-display lg:text-display lg:font-extrabold lg:tracking-[var(--text-display--letter-spacing)]" data-oid="90714a8796">{"GRAPHIC DESIGN"}<span className="text-accent" data-oid="76288cb0df">.</span></h2>
           <p className="type-body max-w-md text-muted-foreground lg:col-span-4" data-oid="ffead58711">Clarity with character. Identities, print and visual systems that know who they are—and aren't afraid to show it.</p>
         </div>
 

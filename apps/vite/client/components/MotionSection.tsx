@@ -19,7 +19,7 @@ export function MotionSection() {
           <MoveUpRight className="size-5" aria-hidden="true" data-oid="282343f9f3" />
         </div>
         <div className="mt-ds-xl grid items-end gap-ds-lg lg:grid-cols-12" data-oid="df4e0c3088">
-          <h2 className="type-heading min-w-0 lg:col-span-8 lg:font-display lg:text-display lg:font-extrabold lg:tracking-[var(--text-display--letter-spacing)]" data-oid="c2b4287674">Motion design<span className="text-secondary" data-oid="34c5918632">.</span></h2>
+          <h2 className="type-heading min-w-0 lg:col-span-8 lg:font-display lg:text-display lg:font-extrabold lg:tracking-[var(--text-display--letter-spacing)]" data-oid="c2b4287674">{"MOTION DESIGN"}<span className="text-secondary" data-oid="34c5918632">.</span></h2>
           <p className="type-body max-w-md text-foreground/80 lg:col-span-4" data-oid="9e63f39c6b">An idea is a good start. Giving it a life of its own? That's where the fun begins. A little rhythm goes a long way.</p>
         </div>
 
@@ -45,7 +45,7 @@ export function MotionSection() {
                     title: 'Crustie Boy "Make it Fizzy"',
                     notes: <MakeItFizzyNotes />,
                     appearance: "video",
-                    preview: <MotionProjectPreview src={assetPath("mercury-assets/urn_aaid_sc_AP_6c304dd7-e3c1-4fed-a162-7b34072f687d-170826_crustieboy_motiongraphic1.mp4")} title={'Crustie Boy "Make it Fizzy"'} />,
+                    preview: <MotionProjectPreview src={assetPath("mercury-assets/urn_aaid_sc_AP_6c304dd7-e3c1-4fed-a162-7b34072f687d-170826_crustieboy_motiongraphic1.mp4")} title={'Crustie Boy "Make it Fizzy"'} />
                   })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-foreground" data-oid="bebaf2144f">{"Crustie Boy \"Make it Fizzy\""}</button>
                 </h3>
                 <p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="7ab01d32ca">Looping · Starts muted</p>
@@ -67,7 +67,7 @@ export function MotionSection() {
                     title: "Dofann Cheese Motion Logo",
                     notes: <DofannNotes />,
                     appearance: "video",
-                    preview: <MotionProjectPreview src={assetPath("mercury-assets/urn_aaid_sc_AP_b2e92d74-5936-4c21-8c53-7a859fb83eb4-burnningconcept_dofanndraft4.mp4")} title="Dofann Cheese Motion Logo" />,
+                    preview: <MotionProjectPreview src={assetPath("mercury-assets/urn_aaid_sc_AP_b2e92d74-5936-4c21-8c53-7a859fb83eb4-burnningconcept_dofanndraft4.mp4")} title="Dofann Cheese Motion Logo" />
                   })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-foreground" data-oid="468e3c025b">Dofann Cheese Motion Logo</button>
                 </h3>
                 <p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="c8a54a97ce">Looping · Starts muted</p>
@@ -97,7 +97,7 @@ export function MotionSection() {
                     title: "Bad Boy Pepperoni Promo",
                     notes: <BadBoyPepperoniNotes />,
                     appearance: "video",
-                    preview: <MotionProjectPreview src={assetPath("mercury-assets/urn_aaid_sc_AP_ec0013bc-61be-4fb6-ae38-f90c4ae995be-291026_CrustieBoy_Halloween_draft3.mp4")} title="Bad Boy Pepperoni Promo" />,
+                    preview: <MotionProjectPreview src={assetPath("mercury-assets/urn_aaid_sc_AP_ec0013bc-61be-4fb6-ae38-f90c4ae995be-291026_CrustieBoy_Halloween_draft3.mp4")} title="Bad Boy Pepperoni Promo" />
                   })} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-foreground" data-oid="9448fa750f">Bad Boy Pepperoni Promo</button>
                 </h3>
                 <p className="type-caption mt-ds-sm uppercase text-foreground/65" data-oid="8770d69488">Looping · Starts muted</p>

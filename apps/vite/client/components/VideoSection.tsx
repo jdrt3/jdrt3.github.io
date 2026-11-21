@@ -20,7 +20,7 @@ export function VideoSection() {
           <p className="type-label uppercase" data-oid="d984356acc">01 / The cut</p><Film className="size-5" aria-hidden="true" data-oid="d9833d0a9b" />
         </div>
         <div className="mt-ds-xl grid items-end gap-ds-lg lg:grid-cols-12" data-oid="efc92a00c0">
-          <h2 className="type-heading min-w-0 lg:col-span-8 lg:font-display lg:text-display lg:font-extrabold lg:tracking-[var(--text-display--letter-spacing)]" data-oid="69a1ad1ecf">Video editing.</h2>
+          <h2 className="type-heading min-w-0 lg:col-span-8 lg:font-display lg:text-display lg:font-extrabold lg:tracking-[var(--text-display--letter-spacing)]" data-oid="69a1ad1ecf">{"VIDEO EDITING."}</h2>
           <p className="type-body max-w-md text-foreground/75 lg:col-span-4" data-oid="b110cb2ea9">Finding the feeling between the frames. Films with rhythm, stories with purpose, and cuts that stay with you.</p>
         </div>
         <div className="mt-ds-xl flex items-center justify-between gap-ds-lg" data-oid="71bfd6f086">
@@ -57,7 +57,7 @@ export function VideoSection() {
           </article>
           <article className="min-w-0 shrink-0 basis-[88%] md:basis-[47%]" data-oid="a611b3ba02">
             <button type="button" aria-haspopup="dialog" aria-label="Explore City in Blue concept and notes" onClick={() => openProject({ title: "City in Blue", notes: <CityInBlueNotes />, appearance: "video" })} className="group relative block aspect-video w-full cursor-pointer overflow-hidden rounded-md border border-foreground/20 bg-muted text-foreground focus-visible:outline-2 focus-visible:outline-foreground" data-oid="1d9ff9b3ad">
-              <img src={assetPath("mercury-stock/adobe-stock-266747790-efcc491ac1ef.jpg")} alt="Sculptural geometry of a contemporary building" loading="lazy" className="h-full w-full object-cover grayscale" onError={(event) => { event.currentTarget.hidden = true; }} data-oid="6157ff8f12" />
+              <img src={assetPath("mercury-stock/adobe-stock-266747790-efcc491ac1ef.jpg")} alt="Sculptural geometry of a contemporary building" loading="lazy" className="h-full w-full object-cover grayscale" onError={(event) => {event.currentTarget.hidden = true;}} data-oid="6157ff8f12" />
               <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" data-oid="faeb581dce" />
               <span className="type-caption absolute bottom-ds-lg left-ds-lg uppercase" data-oid="66807cf6fe">City in Blue / Visual concept</span>
               <ArrowUpRight className="absolute right-ds-lg bottom-ds-lg size-6" data-oid="805b508d8a" />
@@ -77,6 +77,6 @@ export function VideoSection() {
           <p className="type-caption uppercase text-foreground/60" data-oid="aafe9df23f">Premiere Pro / After Effects / Sound & color</p>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 }
