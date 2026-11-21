@@ -34,35 +34,35 @@ export function VideoSection() {
             </div>
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="4a896488be">
               <div data-oid="c4e9284cb3">
-                <p className="type-caption mb-ds-sm uppercase text-foreground/60" data-oid="27b6351587" style={{ color: "#ff4d1f" }}>Music video / THORN</p>
+                <p className="type-caption mb-ds-sm uppercase text-foreground/60" data-oid="27b6351587" style={{ color: "#ff3400" }}>Music video / THORN</p>
                 <h3 className="type-heading" data-oid="f0fcf26057"><button
-                  type="button"
-                  aria-haspopup="dialog"
-                  onKeyDownCapture={(event) => {
-                    if (!event.currentTarget.isContentEditable || event.key !== " " || event.ctrlKey || event.metaKey || event.altKey) return;
-                    // While the visual editor owns this label, insert a space
-                    // instead of letting the native button consume the key.
-                    // insertText preserves the caret, undo history and input events.
-                    event.preventDefault();
-                    event.stopPropagation();
-                    event.currentTarget.ownerDocument.execCommand("insertText", false, " ");
-                  }}
-                  onKeyUpCapture={(event) => {
-                    if (!event.currentTarget.isContentEditable || event.key !== " ") return;
-                    event.preventDefault();
-                    event.stopPropagation();
-                  }}
-                  onClick={(event) => {
-                    if (event.currentTarget.isContentEditable) {
+                    type="button"
+                    aria-haspopup="dialog"
+                    onKeyDownCapture={(event) => {
+                      if (!event.currentTarget.isContentEditable || event.key !== " " || event.ctrlKey || event.metaKey || event.altKey) return;
+                      // While the visual editor owns this label, insert a space
+                      // instead of letting the native button consume the key.
+                      // insertText preserves the caret, undo history and input events.
                       event.preventDefault();
-                      return;
-                    }
-                    openProject({ title: '“Eyes Open” Music Video', notes: <EyesOpenNotes />, appearance: "video", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1e4wBIolycVUZiJWxzBwB796-RpQBVDSK/preview" title="Eyes Open music video" /> });
-                  }}
-                  className="cursor-pointer text-left hover:underline focus-visible:outline-2 focus-visible:outline-foreground"
-                  data-oid="53957f3420"
-                  style={{ width: "914px", whiteSpace: "pre-wrap" }}
-                >“EYES OPEN”</button></h3>
+                      event.stopPropagation();
+                      event.currentTarget.ownerDocument.execCommand("insertText", false, " ");
+                    }}
+                    onKeyUpCapture={(event) => {
+                      if (!event.currentTarget.isContentEditable || event.key !== " ") return;
+                      event.preventDefault();
+                      event.stopPropagation();
+                    }}
+                    onClick={(event) => {
+                      if (event.currentTarget.isContentEditable) {
+                        event.preventDefault();
+                        return;
+                      }
+                      openProject({ title: '“Eyes Open” Music Video', notes: <EyesOpenNotes />, appearance: "video", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1e4wBIolycVUZiJWxzBwB796-RpQBVDSK/preview" title="Eyes Open music video" /> });
+                    }}
+                    className="cursor-pointer text-left hover:underline focus-visible:outline-2 focus-visible:outline-foreground"
+                    data-oid="53957f3420"
+                    style={{ width: "914px", whiteSpace: "pre-wrap" }}>{"“EYES OPEN” "}
+                  </button></h3>
               </div>
               <span className="type-caption shrink-0 text-foreground/65" data-oid="ab9ce24b68">V—01 <ArrowUpRight className="mt-ds-sm ml-auto size-5" data-oid="e7d7f56a77" /></span>
             </div>
@@ -73,7 +73,7 @@ export function VideoSection() {
             </div>
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="34368b52c9">
               <div data-oid="34ef3704f7">
-                <p className="type-caption mb-ds-sm uppercase text-foreground/60" data-oid="7177a97d8c">Podcast / Dad Squad Solutions</p>
+                <p className="type-caption mb-ds-sm uppercase text-foreground/60" data-oid="7177a97d8c" style={{ color: "#ff3500" }}>Podcast / Dad Squad Solutions</p>
                 <h3 className="type-heading" data-oid="4eb3ef66e9"><button type="button" aria-haspopup="dialog" onClick={() => openProject({ title: "Live Session Podcast EP. 1", notes: <LiveSessionNotes />, appearance: "video", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1z-tqoaxA8rPoPuf4YlDF7f5ICmmjhAZQ/preview" title="Live Session Podcast EP. 1" /> })} className="cursor-pointer text-left hover:underline focus-visible:outline-2 focus-visible:outline-foreground" data-oid="7a7b865e8a">Live Session / EP. 1</button></h3>
               </div>
               <span className="type-caption shrink-0 text-foreground/65" data-oid="d9665f7a9a">V—02 <ArrowUpRight className="mt-ds-sm ml-auto size-5" data-oid="8eb8920aba" /></span>
