@@ -1,10 +1,29 @@
-/* Keep one browser-rendered vintage arrow on every site-owned surface.
-   Explicit descendant rules prevent controls, text, and drag states from
-   replacing the inherited cursor. This specificity also wins over the
-   carousel rules imported later, without hiding the real OS pointer or
-   introducing a mouse-following layer that could lag or intercept clicks.
-   Cross-origin iframe documents retain their provider's cursor. */
+/* Outside all media masks/stacking contexts; manual popover also places the
+   decorative arrow above modal previews without intercepting any input. */
+.sol-vintage-pointer {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 2147483647;
+  width: max-content;
+  height: max-content;
+  margin: 0;
+  padding: 0;
+  border: none;
+  overflow: visible;
+  background: transparent;
+  pointer-events: none;
+  opacity: 0;
+  contain: layout style;
+}
+
+.sol-vintage-pointer::backdrop {
+  background: transparent;
+  pointer-events: none;
+}
+
 @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  .sol-vintage-pointer[data-visible="true"] { opacity: 1; }
+
   html:root:has(.sol-portfolio),
   html:root:has(.sol-portfolio) body,
   html:root:has(.sol-portfolio) #root,
@@ -16,5 +35,25 @@
   html:root:has(.sol-portfolio) :is(.sol-portfolio, .sol-project-dialog) *::after,
   html:root:has(.sol-portfolio) .sol-project-dialog::backdrop {
     cursor: var(--sol-vintage-arrow, auto);
+  }
+
+  /* Only hide the native fallback after the overlay has a real position.
+     Additional specificity deliberately beats the carousel drag cursor. */
+  html:root[data-sol-cursor-overlay="true"]:has(.sol-portfolio),
+  html:root[data-sol-cursor-overlay="true"]:has(.sol-portfolio) *,
+  html:root[data-sol-cursor-overlay="true"]:has(.sol-portfolio) *::before,
+  html:root[data-sol-cursor-overlay="true"]:has(.sol-portfolio) *::after,
+  html:root[data-sol-cursor-overlay="true"]:has(.sol-portfolio) .sol-project-dialog::backdrop {
+    cursor: none;
+  }
+
+  html:root[data-sol-cursor-overlay="true"]:has(.sol-portfolio) video::-webkit-media-controls,
+  html:root[data-sol-cursor-overlay="true"]:has(.sol-portfolio) video::-webkit-media-controls-panel,
+  html:root[data-sol-cursor-overlay="true"]:has(.sol-portfolio) video::-webkit-media-controls-play-button,
+  html:root[data-sol-cursor-overlay="true"]:has(.sol-portfolio) video::-webkit-media-controls-timeline,
+  html:root[data-sol-cursor-overlay="true"]:has(.sol-portfolio) video::-webkit-media-controls-mute-button,
+  html:root[data-sol-cursor-overlay="true"]:has(.sol-portfolio) video::-webkit-media-controls-volume-slider,
+  html:root[data-sol-cursor-overlay="true"]:has(.sol-portfolio) video::-webkit-media-controls-fullscreen-button {
+    cursor: none;
   }
 }

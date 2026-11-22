@@ -9,6 +9,7 @@ import { VideoProjectPreview } from "./VideoProjectPreview";
 import { CityInBlueNotes, EyesOpenNotes, LiveSessionNotes } from "./VideoProjectNotes";
 import { NeonTitleLayers, useNeonTitle } from "./NeonTitleEffect";
 import { carouselTitleEditingProps } from "./carouselTitleEditing";
+import { CursorSafeEmbed } from "./CursorSafeEmbed";
 
 export function VideoSection() {
   const openProject = useProject();
@@ -34,7 +35,9 @@ export function VideoSection() {
         <div id="video-projects" ref={carousel.trackRef} onScroll={carousel.onScroll} onKeyDown={carousel.onKeyDown} tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Video editing projects. One project per slide. Use arrow keys to browse." className="sol-project-carousel mx-auto mt-ds-lg flex w-full max-w-[120rem] items-start gap-ds-lg overflow-x-auto overscroll-x-contain py-ds-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground" data-oid="423c8d7a80">
           <article className="min-w-0 shrink-0 basis-full" data-oid="622eab2c0d">
             <div className="aspect-video w-full overflow-hidden rounded-md border border-foreground/20 bg-muted" data-oid="df703b7350">
-              <iframe src="https://drive.google.com/file/d/1e4wBIolycVUZiJWxzBwB796-RpQBVDSK/preview" title="Eyes Open music video — play preview" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen className="block h-full w-full border-0" data-oid="9052e6a3e3" />
+              <CursorSafeEmbed>
+                <iframe src="https://drive.google.com/file/d/1e4wBIolycVUZiJWxzBwB796-RpQBVDSK/preview" title="Eyes Open music video — play preview" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen className="block h-full w-full border-0" data-oid="9052e6a3e3" />
+              </CursorSafeEmbed>
             </div>
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="4a896488be">
               <div className="min-w-0" data-oid="c4e9284cb3">
@@ -73,7 +76,9 @@ export function VideoSection() {
           </article>
           <article className="min-w-0 shrink-0 basis-full" data-oid="bfe49a584c">
             <div className="aspect-video w-full overflow-hidden rounded-md border border-foreground/20 bg-muted" data-oid="bcc8991a25">
-              <iframe src="https://drive.google.com/file/d/1z-tqoaxA8rPoPuf4YlDF7f5ICmmjhAZQ/preview" title="Live Session Podcast EP. 1 — play preview" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen className="block h-full w-full border-0" data-oid="8fdd70f68d" />
+              <CursorSafeEmbed>
+                <iframe src="https://drive.google.com/file/d/1z-tqoaxA8rPoPuf4YlDF7f5ICmmjhAZQ/preview" title="Live Session Podcast EP. 1 — play preview" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen className="block h-full w-full border-0" data-oid="8fdd70f68d" />
+              </CursorSafeEmbed>
             </div>
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md" data-oid="34368b52c9">
               <div className="min-w-0" data-oid="34ef3704f7">
