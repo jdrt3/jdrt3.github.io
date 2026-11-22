@@ -4,7 +4,6 @@ import "./vintage-cursor.css";
 // Native cursor images keep the hotspot locked to the actual mouse, including
 // during scrollbar drags, without another full-screen mouse-following layer.
 const arrow = "M6 4H8V6H10V8H12V10H14V12H16V14H18V16H20V18H22V20H24V22H16V24H18V28H20V32H16V30H14V26H12V24H10V26H8V28H6Z";
-const hand = "M12 18V6H14V4H16V6H18V16H20V14H22V16H26V18H28V28H26V32H24V34H14V32H12V28H10V26H8V22H6V18H8V16H10V18Z";
 
 export function VintageCursor() {
   const [cursorStyles, setCursorStyles] = useState("");
@@ -38,9 +37,10 @@ export function VintageCursor() {
         return `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${hotspot}`;
       };
 
-      setCursorStyles(`:is(.sol-portfolio, .sol-project-dialog) {
-        --sol-vintage-arrow: ${image(arrow, "6 4")};
-        --sol-vintage-hand: ${image(hand, "14 4")};
+      // Root ownership also covers whitespace and the native dialog backdrop.
+      // The stylesheet still restricts this treatment to this portfolio route.
+      setCursorStyles(`html:has(.sol-portfolio) {
+        --sol-vintage-arrow: ${image(arrow, "6 4")}, auto;
       }`);
     };
 
