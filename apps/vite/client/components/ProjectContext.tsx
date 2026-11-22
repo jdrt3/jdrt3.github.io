@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowUpRight, X } from "lucide-react";
+import { CrtOverlay } from "./CrtOverlay";
 
 type Project = {
   title: string;
@@ -30,6 +31,7 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
       {children}
       <dialog ref={dialog} aria-label={project?.title || "Project preview"} aria-describedby="project-description" data-has-preview={Boolean(project?.preview)} onClose={() => setProject(null)} onClick={(event) => { if (event.target === event.currentTarget) closeProject(); }} className="sol-project-dialog fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%_-_var(--ds-space-xl))] max-w-2xl overflow-y-auto overscroll-contain rounded-lg border border-border bg-background p-ds-lg text-foreground backdrop:bg-background/80 backdrop:backdrop-blur-md data-[has-preview=true]:max-w-6xl md:p-ds-xl" data-oid="cf775bf87b">
         {project && <>
+          <CrtOverlay layer="preview" />
           <div className="flex items-center justify-between gap-ds-md border-b border-border pb-ds-lg" data-oid="c44a2aff99">
             <p className="type-label uppercase text-muted-foreground" data-oid="248a52d0ad"><span className="text-primary" data-oid="9d524e7c47">SOL</span> / Project notes</p>
             <button autoFocus type="button" onClick={closeProject} className="ds-button ds-button-secondary size-12 shrink-0 border-border bg-transparent p-ds-sm text-foreground hover:bg-muted hover:text-foreground" aria-label="Close project" data-oid="f4f146c63d"><X className="size-5" data-oid="4b0f6e18f7" /></button>

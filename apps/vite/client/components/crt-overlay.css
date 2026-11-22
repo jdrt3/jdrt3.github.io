@@ -1,0 +1,108 @@
+/* Optical surface only: no filters, transforms or layout changes on the site.
+   Strengths are deliberately restrained so footage and editable text stay clear. */
+.sol-crt-overlay {
+  --crt-scanline-strength: 0.44;
+  --crt-grain-strength: 0.18;
+  --crt-tracking-strength: 0.45;
+  contain: strict;
+  pointer-events: none;
+}
+
+.sol-crt-overlay::before,
+.sol-crt-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Horizontal scanlines and a faint RGB phosphor grille. Signal dimensions
+   derive from the smallest rhythm token rather than scaling the actual page. */
+.sol-crt-overlay::before {
+  z-index: 1;
+  opacity: var(--crt-scanline-strength);
+  background-image:
+    repeating-linear-gradient(to bottom,
+      transparent 0,
+      transparent calc(var(--ds-space-xs) * 0.6),
+      color-mix(in srgb, var(--background) 45%, transparent) calc(var(--ds-space-xs) * 0.6),
+      color-mix(in srgb, var(--background) 45%, transparent) var(--ds-space-xs)),
+    repeating-linear-gradient(to right,
+      color-mix(in srgb, var(--primary) 12%, transparent) 0,
+      color-mix(in srgb, var(--primary) 12%, transparent) calc(var(--ds-space-xs) / 3),
+      color-mix(in srgb, var(--success) 10%, transparent) calc(var(--ds-space-xs) / 3),
+      color-mix(in srgb, var(--success) 10%, transparent) calc(var(--ds-space-xs) * 2 / 3),
+      color-mix(in srgb, var(--accent) 12%, transparent) calc(var(--ds-space-xs) * 2 / 3),
+      color-mix(in srgb, var(--accent) 12%, transparent) var(--ds-space-xs));
+}
+
+/* Rounded-tube falloff and glass reflection, without adding a TV bezel. */
+.sol-crt-overlay::after {
+  z-index: 3;
+  background-image:
+    radial-gradient(ellipse at 50% 47%,
+      transparent 48%,
+      color-mix(in srgb, var(--background) 18%, transparent) 77%,
+      color-mix(in srgb, var(--background) 64%, transparent) 115%),
+    linear-gradient(118deg,
+      color-mix(in srgb, var(--foreground) 2%, transparent),
+      transparent 32%, transparent 76%,
+      color-mix(in srgb, var(--accent) 2%, transparent));
+}
+
+.sol-crt-grain {
+  inset: calc(var(--ds-space-md) * -1);
+  z-index: 2;
+  background-image: var(--crt-grain-texture, none);
+  background-repeat: repeat;
+  opacity: var(--crt-grain-strength);
+  animation: sol-crt-grain-shift 0.8s steps(1, end) infinite;
+}
+
+.sol-crt-tracking {
+  inset-inline: 0;
+  top: calc(var(--ds-space-3xl) * -1);
+  height: var(--ds-space-3xl);
+  z-index: 2;
+  opacity: var(--crt-tracking-strength);
+  background: linear-gradient(to bottom,
+    transparent,
+    color-mix(in srgb, var(--foreground) 3%, transparent) 40%,
+    color-mix(in srgb, var(--foreground) 7%, transparent) 72%,
+    color-mix(in srgb, var(--background) 9%, transparent) 73%,
+    transparent 82%);
+  animation: sol-crt-tracking-roll 14s linear infinite;
+  animation-delay: -5s;
+}
+
+@keyframes sol-crt-grain-shift {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(var(--ds-space-xs), calc(var(--ds-space-sm) * -1)); }
+  50% { transform: translate(calc(var(--ds-space-sm) * -1), var(--ds-space-xs)); }
+  75% { transform: translate(var(--ds-space-sm), var(--ds-space-sm)); }
+}
+
+@keyframes sol-crt-tracking-roll {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(100dvh + var(--ds-space-3xl) * 2)); }
+}
+
+.sol-crt-overlay[data-paused="true"] > * {
+  animation-play-state: paused;
+}
+
+/* Native modal dialogs occupy the browser's top layer. Their own instance
+   keeps the screen treatment above the preview without doubling the effect. */
+body:has(.sol-project-dialog[open]) .sol-crt-overlay[data-crt-layer="page"] {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sol-crt-overlay::before { opacity: 0.28; }
+  .sol-crt-grain { animation: none; opacity: 0.1; }
+  .sol-crt-tracking { display: none; animation: none; }
+}
+
+@media (forced-colors: active) {
+  .sol-crt-overlay { display: none; }
+}

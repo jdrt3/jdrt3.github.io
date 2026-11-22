@@ -86,7 +86,7 @@ export function GraphicAdditionalProjects() {
       {studies.map((study, index) => {
         // Reuse the actual composition in its preview, rather than an unrelated image.
         const artwork = (
-          <span className={`relative flex min-h-[calc(var(--ds-space-3xl)*4)] w-full flex-1 flex-col justify-between gap-ds-xl overflow-hidden rounded-md p-ds-lg text-left md:p-ds-xl ${study.surfaceClassName}`} data-oid="78ba5d46b1" data-oid-shared="true" data-oid-instance-targetable="true" data-oid-text-editable="false" data-oid-text-source="element:span|expression:a505c0cf2f41|expression:9be5bf337be5|expression:1ab09e7a4048|expression:d161ccacbaee|expression:8115dc8aa00e|expression:54d75fee8c19|expression:cd355d9095a1|expression:d0eca3437563|expression:a479424ba7da|expression:6c3f1ff7c602|expression:494582abf40b|expression:7c6d066322c4|element:span" data-oid-classname-dynamic="true">
+          <span className={`relative flex min-h-[calc(var(--ds-space-3xl)*4)] w-full flex-1 flex-col justify-between gap-ds-xl overflow-hidden rounded-md p-ds-lg text-left md:p-ds-xl ${study.surfaceClassName}`} data-oid="78ba5d46b1" data-oid-shared="true" data-oid-instance-targetable="true" data-oid-text-editable="false" data-oid-text-source="element:span|expression:622d91a4f3c2|expression:9b4159771162|expression:fd092dc2b0e1|expression:304f6249e50a|expression:ca6c7608894d|expression:a36aca5426da|expression:f2d4d410ebf5|expression:e23823ebb2da|expression:c39943c2251b|expression:cfd41f79163f|expression:a94f5cc7a3ed|expression:a5fee04196c4|element:span" data-oid-classname-dynamic="true">
             <span className="type-caption flex items-start justify-between gap-ds-md uppercase" data-oid="f4043af2a7" data-oid-shared="true" data-oid-instance-targetable="true">
               <span data-oid="dc1958f107" data-oid-shared="true" data-oid-instance-targetable="true" data-oid-text-editable="false" data-oid-text-source="expression:a91fb7ce1a64|text">{study.title} / Design study</span>
               <ArrowUpRight className="size-5 shrink-0" aria-hidden="true" data-oid="29092c5d7e" data-oid-shared="true" data-oid-instance-targetable="true" />
@@ -95,7 +95,7 @@ export function GraphicAdditionalProjects() {
             {study.id === "G—07" && (
               <span className="grid flex-1 items-center gap-ds-xl sm:grid-cols-2" data-oid="ff19caa385" data-oid-shared="true">
                 <span className="type-heading uppercase" data-oid="5a97fc6032" data-oid-shared="true">Off<br data-oid="21b5863940" data-oid-shared="true" />the grid.</span>
-                <span className="relative mx-auto grid aspect-square w-full max-w-xs grid-cols-4 overflow-hidden" aria-hidden="true" data-oid="fb1ae2b2cf" data-oid-shared="true" data-oid-text-editable="false" data-oid-text-source="expression:7283a15510b5|element:span">
+                <span className="relative mx-auto grid aspect-square w-full max-w-xs grid-cols-4 overflow-hidden" aria-hidden="true" data-oid="fb1ae2b2cf" data-oid-shared="true" data-oid-text-editable="false" data-oid-text-source="expression:c29e6323b3ae|element:span">
                   {Array.from({ length: 16 }, (_, cell) => (
                     <span key={cell} data-filled={(Math.floor(cell / 4) + cell % 4) % 2 === 0} className="aspect-square bg-transparent data-[filled=true]:bg-accent" data-oid="f74bfb54e5" data-oid-shared="true" />
                   ))}
