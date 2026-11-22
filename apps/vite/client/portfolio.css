@@ -49,6 +49,14 @@
   mask-repeat: no-repeat;
 }
 
+.sol-portfolio .sol-project-carousel[data-carousel-scrolling="true"] {
+  /* Let native scrolling composite the media directly while moving. A large
+     alpha mask over live video forces costly offscreen rasterization. The
+     edge treatment returns at the settled position, not on every frame. */
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
 .sol-portfolio .sol-project-carousel::-webkit-scrollbar {
   height: var(--ds-space-sm);
 }
@@ -69,15 +77,11 @@
 }
 
 .sol-portfolio #video-projects {
-  /* A single complete film per page, with no fade across its edges. */
-  scroll-snap-type: x mandatory;
+  /* Keep the single-film layout and slide-aligned arrow navigation without
+     mandatory snapping fighting the scrollbar thumb during a manual drag. */
+  scroll-snap-type: none;
   -webkit-mask-image: none;
   mask-image: none;
-}
-
-.sol-portfolio #video-projects > article {
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
 
 /* Keep the authored desktop composition, but release its fixed copy width
