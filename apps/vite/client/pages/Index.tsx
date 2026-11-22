@@ -7,12 +7,14 @@ import { GraphicSection } from "../components/GraphicSection"
 import { ContactFooter } from "../components/ContactFooter"
 import { ProjectProvider } from "../components/ProjectContext"
 import { GlitchCursorTrail } from "../components/GlitchCursorTrail"
+import { VintageCursor } from "../components/VintageCursor"
 import { CrtOverlay } from "../components/CrtOverlay"
 import "../portfolio.css"
 
 export default function Index() {
   return (
     <ProjectProvider>
+    <VintageCursor />
     <GlitchCursorTrail />
     <CrtOverlay />
     <main className="sol-portfolio relative isolate min-h-screen bg-background text-foreground" data-oid="2b8a8dd2a5">
