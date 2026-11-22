@@ -1,7 +1,7 @@
 /* Analog VHS treatment shared by the page and native project previews.
    One master opacity controls the whole effect, not the underlying content. */
 .sol-crt-overlay {
-  --vhs-opacity: 0.7;
+  --vhs-opacity: 0.5;
   --vhs-texture-mask: radial-gradient(ellipse at 50% 48%,
     color-mix(in srgb, var(--foreground) 48%, transparent) 0%,
     color-mix(in srgb, var(--foreground) 54%, transparent) 34%,
