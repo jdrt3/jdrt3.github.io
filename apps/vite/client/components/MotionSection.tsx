@@ -5,6 +5,7 @@ import { MotionProjectPreview } from "./MotionProjectPreview";
 import { BadBoyPepperoniNotes, DofannNotes, GoodOrbitNotes, MakeItFizzyNotes } from "./MotionProjectNotes";
 import { useProject } from "./ProjectContext";
 import { useProjectCarousel } from "./useProjectCarousel";
+import { ProjectCarouselScrollbar } from "./ProjectCarouselScrollbar";
 import { useLoopingMotionVideo } from "./useLoopingMotionVideo";
 import { NeonTitleLayers, useNeonTitle } from "./NeonTitleEffect";
 import { carouselTitleEditingProps } from "./carouselTitleEditing";
@@ -161,6 +162,7 @@ export function MotionSection() {
             </div>
           </article>
         </div>
+        <ProjectCarouselScrollbar trackRef={carousel.trackRef} controls="motion-projects" label="Scroll motion design projects" />
         <div className="mt-ds-2xl flex flex-wrap items-center justify-between gap-ds-md border-t border-foreground/30 pt-ds-lg" data-oid="9a81a86eca">
           <p className="type-caption uppercase text-foreground/70" data-oid="97b3a1eac0">Nothing stands still. Especially a good idea.</p>
           <p className="type-caption uppercase" data-oid="4c4cda2438">After Effects / Illustrator</p>

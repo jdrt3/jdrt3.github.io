@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Film } from "lucide-react";
 import { assetPath } from "../lib/assetPath";
 import { useProject } from "./ProjectContext";
 import { useProjectCarousel } from "./useProjectCarousel";
+import { ProjectCarouselScrollbar } from "./ProjectCarouselScrollbar";
 import { VerticalReelsCarousel } from "./VerticalReelsCarousel";
 import { VideoProjectPreview } from "./VideoProjectPreview";
 import { CityInBlueNotes, EyesOpenNotes, LiveSessionNotes } from "./VideoProjectNotes";
@@ -98,6 +99,7 @@ export function VideoSection() {
             </div>
           </article>
         </div>
+        <ProjectCarouselScrollbar trackRef={carousel.trackRef} controls="video-projects" label="Scroll video editing projects" className="mx-auto max-w-[120rem]" />
         <VerticalReelsCarousel />
         <div className="mt-ds-xl flex flex-wrap justify-between gap-ds-md border-t border-foreground/20 pt-ds-lg" data-oid="d7bec8dbe8">
           <p className="type-caption uppercase text-foreground/60" data-oid="2074fdbc3c">Every cut has a reason.</p>

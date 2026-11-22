@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useProjectCarousel } from "./useProjectCarousel";
+import { ProjectCarouselScrollbar } from "./ProjectCarouselScrollbar";
 import { useProject } from "./ProjectContext";
 import { VideoProjectPreview } from "./VideoProjectPreview";
 import { AdjustmentNotes, RedBullNotes, ReelFiveNotes, StorefrontNotes, SwingTradingNotes } from "./ReelProjectNotes";
@@ -61,6 +62,7 @@ export function VerticalReelsCarousel() {
           <h4 className="type-body font-bold" data-oid="098ef019c8"><button type="button" aria-haspopup="dialog" data-oid="67004617e9" {...carouselTitleEditingProps} style={{ whiteSpace: "pre-wrap" }} onClick={() => openProject({ title: "Reel 05", notes: <ReelFiveNotes />, appearance: "video", preview: <VideoProjectPreview src="https://drive.google.com/file/d/1kEVwq6RLlNdy3FbV_UQifbBj5NBHsFhH/preview" title="Reel 05" portrait /> })} className="flex w-full cursor-pointer items-start justify-between gap-ds-sm text-left text-foreground hover:underline" data-oid-component="67004617e9" data-oid-attr-dynamic="placeholder">{"DESIGNING A COFFEE BRAND'S IDENTITY"}<ArrowUpRight className="size-5 shrink-0" data-oid="65d792aae7" /></button></h4>
         </article>
       </div>
+      <ProjectCarouselScrollbar trackRef={carousel.trackRef} controls="vertical-reels" label="Scroll vertical reels" />
     </section>);
 
 }

@@ -1,9 +1,8 @@
 .sol-portfolio .sol-project-carousel {
-  /* Use the browser's own drag/keyboard behavior rather than a second,
-     synchronized scroller. Vertical wheel input stays with the document. */
-  overflow-x: scroll;
-  scrollbar-width: auto;
-  scrollbar-color: var(--primary) var(--muted);
+  /* The dedicated, pointer-captured control below owns scrollbar dragging.
+     Keep native touch/trackpad navigation without a second, tiny hit target. */
+  overflow-x: auto;
+  scrollbar-width: none;
   scroll-snap-type: none;
   scroll-behavior: auto;
   --carousel-fade-width: min(calc(var(--ds-space-3xl) * 2), 20%);
@@ -36,20 +35,21 @@
     color-mix(in srgb, currentColor 0.86%, transparent) calc(100% - var(--carousel-fade-right) * 0.1),
     transparent 100%
   );
-  /* Fade only the project area. A separate opaque bottom strip keeps the
-     native scrollbar visible and usable all the way to either endpoint. */
-  -webkit-mask-image: var(--carousel-edge-mask), linear-gradient(currentColor, currentColor);
-  mask-image: var(--carousel-edge-mask), linear-gradient(currentColor, currentColor);
+  /* Only media/content is masked. The dedicated scrollbar is a sibling,
+     outside this composited surface and its edge fade. */
+  -webkit-mask-image: var(--carousel-edge-mask);
+  mask-image: var(--carousel-edge-mask);
   mask-mode: alpha;
-  -webkit-mask-size: 100% calc(100% - var(--ds-space-lg)), 100% var(--ds-space-lg);
-  mask-size: 100% calc(100% - var(--ds-space-lg)), 100% var(--ds-space-lg);
-  -webkit-mask-position: left top, left bottom;
-  mask-position: left top, left bottom;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-position: left top;
+  mask-position: left top;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
 }
 
-.sol-portfolio .sol-project-carousel[data-carousel-scrolling="true"] {
+.sol-portfolio .sol-project-carousel[data-carousel-scrolling="true"],
+.sol-portfolio .sol-project-carousel[data-carousel-dragging="true"] {
   /* Let native scrolling composite the media directly while moving. A large
      alpha mask over live video forces costly offscreen rasterization. The
      edge treatment returns at the settled position, not on every frame. */
@@ -58,22 +58,47 @@
 }
 
 .sol-portfolio .sol-project-carousel::-webkit-scrollbar {
+  display: none;
+  height: 0;
+}
+
+.sol-portfolio .sol-carousel-scrollbar {
+  height: var(--ds-space-xl);
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.sol-portfolio .sol-carousel-scrollbar-rail,
+.sol-portfolio .sol-carousel-scrollbar-thumb {
   height: var(--ds-space-sm);
 }
 
-.sol-portfolio .sol-project-carousel::-webkit-scrollbar-track {
-  background: var(--muted);
-  border-radius: var(--radius);
+.sol-portfolio .sol-carousel-scrollbar-thumb {
+  width: var(--carousel-thumb-size, 100%);
+  transform: translateX(var(--carousel-thumb-offset, 0px));
+  /* Never transition a dragged thumb; interpolation makes it lag behind. */
+  transition: none;
 }
 
-.sol-portfolio .sol-project-carousel::-webkit-scrollbar-thumb {
-  min-width: var(--ds-space-xl);
-  background: var(--primary);
-  border-radius: var(--radius);
+.sol-portfolio .sol-carousel-scrollbar[data-dragging="true"] {
+  cursor: grabbing;
 }
 
-.sol-portfolio .sol-project-carousel::-webkit-scrollbar-thumb:hover {
-  background: var(--foreground);
+.sol-portfolio .sol-carousel-scrollbar[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.sol-portfolio:has(.sol-carousel-scrollbar[data-dragging="true"]) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.sol-portfolio .sol-project-carousel[data-carousel-dragging="true"] iframe {
+  /* Cross-origin video players must not steal an in-progress drag. */
+  pointer-events: none;
 }
 
 .sol-portfolio #video-projects {

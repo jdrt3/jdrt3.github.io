@@ -145,6 +145,8 @@ export function GlitchCursorTrail() {
 
     const move = (event: PointerEvent) => {
       if (event.pointerType !== "mouse" || !enabled()) return;
+      // Let scrollbar dragging own the frame budget; resume on normal hover.
+      if (event.buttons !== 0) { clear(); return; }
       const target = event.target;
       if (target instanceof Element && target.closest(
         'input, textarea, [contenteditable="true"], dialog[open]',
