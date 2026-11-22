@@ -82,6 +82,10 @@
   transition: none;
 }
 
+.sol-portfolio .sol-carousel-scrollbar[aria-controls="motion-projects"] .sol-carousel-scrollbar-thumb {
+  background-color: var(--secondary);
+}
+
 .sol-portfolio .sol-carousel-scrollbar[data-dragging="true"] {
   cursor: grabbing;
 }
