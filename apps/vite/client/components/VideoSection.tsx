@@ -11,7 +11,7 @@ import { carouselTitleEditingProps } from "./carouselTitleEditing";
 
 export function VideoSection() {
   const openProject = useProject();
-  const carousel = useProjectCarousel({ paged: true });
+  const carousel = useProjectCarousel();
   const titleEffect = useNeonTitle();
   return (
     <section id="video" className="relative isolate scroll-mt-ds-2xl overflow-hidden bg-transparent py-ds-2xl text-foreground lg:py-ds-3xl" style={{ "--accent": "var(--foreground)", "--ring": "var(--foreground)" } as CSSProperties} data-oid="e193721606" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">

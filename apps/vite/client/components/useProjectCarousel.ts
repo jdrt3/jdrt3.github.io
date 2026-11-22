@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import type { KeyboardEvent } from "react"
 
-export function useProjectCarousel({ paged = false }: { paged?: boolean } = {}) {
+export function useProjectCarousel() {
   const trackRef = useRef<HTMLDivElement>(null)
   const [canGoBack, setCanGoBack] = useState(false)
   const [canGoForward, setCanGoForward] = useState(false)
@@ -49,88 +49,6 @@ export function useProjectCarousel({ paged = false }: { paged?: boolean } = {}) 
     updateControls()
     return () => observer.disconnect()
   }, [updateControls])
-
-  useEffect(() => {
-    const track = trackRef.current
-    if (!track) return
-
-    let frame: number | null = null
-    let pendingLeft: number | null = null
-    let wheelIdleTimer: number | undefined
-    let wheelDistance = 0
-    let wheelLocked = false
-
-    function releaseAfterGesture() {
-      window.clearTimeout(wheelIdleTimer)
-      wheelIdleTimer = window.setTimeout(() => {
-        wheelDistance = 0
-        wheelLocked = false
-      }, 220)
-    }
-
-    function onWheel(event: WheelEvent) {
-      // Leave browser zoom and editable controls alone. Use a native,
-      // non-passive listener so the page doesn't move alongside the track.
-      if (event.ctrlKey || event.defaultPrevented || !event.cancelable) return
-      if (event.target instanceof Element &&
-        event.target.closest('input, textarea, select, [contenteditable="true"]')) return
-
-      const maxScroll = Math.max(0, track!.scrollWidth - track!.clientWidth)
-      if (maxScroll === 0) return
-
-      const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY)
-        ? event.deltaX
-        : event.deltaY
-      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? track!.clientWidth : 1
-
-      if (paged) {
-        if (!delta) return
-        // Treat a wheel/trackpad gesture as one slide, including its momentum.
-        // Other portfolio carousels retain their continuous scrolling behavior.
-        if (wheelLocked) {
-          event.preventDefault()
-          releaseAfterGesture()
-          return
-        }
-        const direction = delta > 0 ? 1 : -1
-        const left = track!.scrollLeft
-        if ((direction === -1 && left <= 2) || (direction === 1 && left >= maxScroll - 2)) return
-        event.preventDefault()
-        releaseAfterGesture()
-        wheelDistance += delta * unit
-        if (Math.abs(wheelDistance) >= 24) {
-          wheelLocked = true
-          move(wheelDistance > 0 ? 1 : -1)
-        }
-        return
-      }
-
-      const currentLeft = pendingLeft ?? track!.scrollLeft
-      const nextLeft = Math.max(0, Math.min(maxScroll, currentLeft + delta * unit))
-
-      // At either end, let vertical wheel input scroll the document again.
-      if (Math.abs(nextLeft - currentLeft) < 0.01) return
-      event.preventDefault()
-      pendingLeft = nextLeft
-
-      // Apply at most once per paint, without queuing smooth-scroll animations
-      // or snapping back to cards between consecutive wheel events.
-      if (frame === null) {
-        frame = window.requestAnimationFrame(() => {
-          if (pendingLeft !== null) track!.scrollLeft = pendingLeft
-          pendingLeft = null
-          frame = null
-        })
-      }
-    }
-
-    track.addEventListener("wheel", onWheel, { passive: false })
-    return () => {
-      track.removeEventListener("wheel", onWheel)
-      if (frame !== null) window.cancelAnimationFrame(frame)
-      window.clearTimeout(wheelIdleTimer)
-    }
-  }, [paged, move])
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.target !== event.currentTarget) return

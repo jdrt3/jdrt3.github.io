@@ -1,5 +1,9 @@
 .sol-portfolio .sol-project-carousel {
-  scrollbar-width: none;
+  /* Use the browser's own drag/keyboard behavior rather than a second,
+     synchronized scroller. Vertical wheel input stays with the document. */
+  overflow-x: scroll;
+  scrollbar-width: auto;
+  scrollbar-color: var(--primary) var(--muted);
   scroll-snap-type: none;
   scroll-behavior: auto;
   --carousel-fade-width: min(calc(var(--ds-space-3xl) * 2), 20%);
@@ -32,18 +36,36 @@
     color-mix(in srgb, currentColor 0.86%, transparent) calc(100% - var(--carousel-fade-right) * 0.1),
     transparent 100%
   );
-  /* Alpha-only masking blends into any section, without a blocking overlay. */
-  -webkit-mask-image: var(--carousel-edge-mask);
-  mask-image: var(--carousel-edge-mask);
+  /* Fade only the project area. A separate opaque bottom strip keeps the
+     native scrollbar visible and usable all the way to either endpoint. */
+  -webkit-mask-image: var(--carousel-edge-mask), linear-gradient(currentColor, currentColor);
+  mask-image: var(--carousel-edge-mask), linear-gradient(currentColor, currentColor);
   mask-mode: alpha;
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
+  -webkit-mask-size: 100% calc(100% - var(--ds-space-lg)), 100% var(--ds-space-lg);
+  mask-size: 100% calc(100% - var(--ds-space-lg)), 100% var(--ds-space-lg);
+  -webkit-mask-position: left top, left bottom;
+  mask-position: left top, left bottom;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
 }
 
 .sol-portfolio .sol-project-carousel::-webkit-scrollbar {
-  display: none;
+  height: var(--ds-space-sm);
+}
+
+.sol-portfolio .sol-project-carousel::-webkit-scrollbar-track {
+  background: var(--muted);
+  border-radius: var(--radius);
+}
+
+.sol-portfolio .sol-project-carousel::-webkit-scrollbar-thumb {
+  min-width: var(--ds-space-xl);
+  background: var(--primary);
+  border-radius: var(--radius);
+}
+
+.sol-portfolio .sol-project-carousel::-webkit-scrollbar-thumb:hover {
+  background: var(--foreground);
 }
 
 .sol-portfolio #video-projects {
