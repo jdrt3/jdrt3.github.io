@@ -1,8 +1,20 @@
-/* Mid-1980s color CRT: a stable raster, RGB phosphor grille, and thick glass.
-   No tape noise, tracking rolls, page filters, duplicated content, or bezel. */
+/* A single viewport-sized glass treatment, with a broad clear viewing area.
+   Texture cycles meet at transparent stops rather than hard tile boundaries. */
 .sol-crt-overlay {
-  --crt-scanline-strength: 0.62;
-  --crt-phosphor-strength: 0.36;
+  --crt-scanline-strength: 0.4;
+  --crt-phosphor-strength: 0.22;
+  /* Smooth, eased falloff: no rectangular patches or small repeating masks.
+     Keep the central viewing area almost untouched, even on wide displays. */
+  --crt-texture-mask: radial-gradient(ellipse at 50% 48%,
+    transparent 0%,
+    transparent 36%,
+    color-mix(in srgb, var(--foreground) 1%, transparent) 45%,
+    color-mix(in srgb, var(--foreground) 4%, transparent) 53%,
+    color-mix(in srgb, var(--foreground) 12%, transparent) 62%,
+    color-mix(in srgb, var(--foreground) 27%, transparent) 72%,
+    color-mix(in srgb, var(--foreground) 46%, transparent) 82%,
+    color-mix(in srgb, var(--foreground) 67%, transparent) 93%,
+    color-mix(in srgb, var(--foreground) 82%, transparent) 106%);
   contain: strict;
   pointer-events: none;
 }
@@ -15,35 +27,48 @@
   pointer-events: none;
 }
 
-/* Fixed-pitch raster, independent of viewport width. A softened dark trough
-   gives each illuminated row a rounded profile rather than a VHS stripe. */
+/* Apply one continuous elliptical fade to each optical layer, not a tiled
+   texture. Explicit no-repeat also covers Safari's prefixed mask path. */
+.sol-crt-overlay::before,
+.sol-crt-phosphors,
+.sol-crt-bloom {
+  -webkit-mask-image: var(--crt-texture-mask);
+  mask-image: var(--crt-texture-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  mask-mode: alpha;
+  background-repeat: no-repeat;
+}
+
+/* Soft raster troughs return to transparent at BOTH ends of every cycle.
+   No bright-to-dark jump where a texture would otherwise wrap. */
 .sol-crt-overlay::before {
   z-index: 2;
   opacity: var(--crt-scanline-strength);
   background: repeating-linear-gradient(to bottom,
-    color-mix(in srgb, var(--foreground) 6%, transparent) 0,
-    transparent calc(var(--ds-space-xs) * 0.25),
-    transparent calc(var(--ds-space-xs) * 0.44),
-    color-mix(in srgb, var(--background) 38%, transparent) calc(var(--ds-space-xs) * 0.61),
-    color-mix(in srgb, var(--background) 82%, transparent) calc(var(--ds-space-xs) * 0.8),
-    color-mix(in srgb, var(--background) 36%, transparent) var(--ds-space-xs));
+    transparent 0,
+    color-mix(in srgb, var(--background) 20%, transparent) calc(var(--ds-space-xs) * 0.25),
+    color-mix(in srgb, var(--background) 58%, transparent) calc(var(--ds-space-xs) * 0.5),
+    color-mix(in srgb, var(--background) 20%, transparent) calc(var(--ds-space-xs) * 0.75),
+    transparent var(--ds-space-xs));
 }
 
-/* Fine colored phosphor columns and their dark separation. Static by design:
-   CRT texture stays attached to the glass as the content scrolls behind it. */
+/* Soft phosphor peaks replace hard one-third-pixel color stops and dark
+   separators, avoiding the conspicuous crosshatch/moire of the old grille.
+   Static and screen-anchored; no moving noise or per-frame canvas work. */
 .sol-crt-phosphors {
   z-index: 1;
   opacity: var(--crt-phosphor-strength);
   background: repeating-linear-gradient(to right,
-    color-mix(in srgb, var(--primary) 24%, transparent) 0,
-    color-mix(in srgb, var(--primary) 24%, transparent) calc(var(--ds-space-xs) * 0.25),
-    color-mix(in srgb, var(--background) 36%, transparent) calc(var(--ds-space-xs) / 3),
-    color-mix(in srgb, var(--success) 20%, transparent) calc(var(--ds-space-xs) / 3),
-    color-mix(in srgb, var(--success) 20%, transparent) calc(var(--ds-space-xs) * 0.58),
-    color-mix(in srgb, var(--background) 36%, transparent) calc(var(--ds-space-xs) * 2 / 3),
-    color-mix(in srgb, var(--accent) 26%, transparent) calc(var(--ds-space-xs) * 2 / 3),
-    color-mix(in srgb, var(--accent) 26%, transparent) calc(var(--ds-space-xs) * 0.92),
-    color-mix(in srgb, var(--background) 36%, transparent) var(--ds-space-xs));
+    transparent 0,
+    color-mix(in srgb, var(--primary) 20%, transparent) calc(var(--ds-space-xs) * 0.25),
+    transparent calc(var(--ds-space-xs) * 0.5),
+    color-mix(in srgb, var(--success) 16%, transparent) calc(var(--ds-space-xs) * 0.75),
+    transparent var(--ds-space-xs),
+    color-mix(in srgb, var(--accent) 22%, transparent) calc(var(--ds-space-xs) * 1.25),
+    transparent calc(var(--ds-space-xs) * 1.5));
 }
 
 /* Low-intensity warm phosphor light; opacity alone animates, never the page
@@ -52,11 +77,11 @@
   z-index: 0;
   opacity: 0.9;
   background:
-    radial-gradient(ellipse at 50% 44%,
-      color-mix(in srgb, var(--foreground) 5%, transparent),
-      color-mix(in srgb, var(--foreground) 2%, transparent) 48%,
-      transparent 76%),
-    radial-gradient(ellipse at 50% 56%,
+    radial-gradient(ellipse at 28% 8%,
+      color-mix(in srgb, var(--foreground) 4%, transparent),
+      color-mix(in srgb, var(--foreground) 1%, transparent) 42%,
+      transparent 78%),
+    radial-gradient(ellipse at 76% 88%,
       color-mix(in srgb, var(--warning) 2%, transparent),
       transparent 72%);
   mix-blend-mode: screen;
@@ -69,17 +94,17 @@
   z-index: 3;
   background:
     radial-gradient(ellipse at 50% 48%,
-      transparent 36%,
-      color-mix(in srgb, var(--background) 12%, transparent) 62%,
-      color-mix(in srgb, var(--background) 42%, transparent) 82%,
-      color-mix(in srgb, var(--background) 88%, transparent) 108%),
-    radial-gradient(ellipse at 50% 50%,
-      transparent 68%,
-      color-mix(in srgb, var(--background) 32%, transparent) 100%),
-    radial-gradient(ellipse at 26% 0%,
-      color-mix(in srgb, var(--foreground) 7%, transparent),
-      color-mix(in srgb, var(--foreground) 2%, transparent) 28%,
-      transparent 56%);
+      transparent 44%,
+      color-mix(in srgb, var(--background) 2%, transparent) 55%,
+      color-mix(in srgb, var(--background) 7%, transparent) 65%,
+      color-mix(in srgb, var(--background) 16%, transparent) 76%,
+      color-mix(in srgb, var(--background) 30%, transparent) 90%,
+      color-mix(in srgb, var(--background) 54%, transparent) 110%),
+    radial-gradient(ellipse at 24% -24%,
+      color-mix(in srgb, var(--foreground) 4%, transparent),
+      color-mix(in srgb, var(--foreground) 1%, transparent) 34%,
+      transparent 60%);
+  background-repeat: no-repeat;
 }
 
 @keyframes sol-crt-phosphor-breathe {
