@@ -4,6 +4,7 @@ import { DaybreakNotes, GoodFormNotes, InTheLoopNotes, LessButLouderNotes, OpenP
 import { useProject } from "./ProjectContext";
 import { SunMark } from "./SunMark";
 import { NeonTitleLayers, useNeonTitle } from "./NeonTitleEffect";
+import { GraphicAdditionalProjects } from "./GraphicAdditionalProjects";
 
 export function GraphicSection() {
   const openProject = useProject();
@@ -21,7 +22,7 @@ export function GraphicSection() {
           <p className="type-body max-w-md text-accent-foreground/80 lg:col-span-4" data-oid="e4127fc163">Strong type. Clear ideas. A little unexpected energy. Visual identities and graphic stories made to leave an impression.</p>
         </div>
         <div className="mt-ds-xl" data-oid="56a2936935">
-          <p className="type-caption uppercase text-accent-foreground/80" data-oid="559e526b32">06 projects / Click a project name for preview + notes</p>
+          <p className="type-caption uppercase text-accent-foreground/80" data-oid="559e526b32">18 projects / Click a project name for preview + notes</p>
         </div>
         <div id="graphic-projects" role="region" aria-label="Graphic design project gallery" className="mt-ds-lg grid grid-cols-1 gap-ds-xl sm:grid-cols-2 xl:auto-rows-fr xl:grid-cols-6" data-oid="a4b9ce6f1a">
           <article className="flex min-w-0 flex-col xl:col-span-2 xl:row-span-2" data-oid="899dccab51">
@@ -130,6 +131,7 @@ export function GraphicSection() {
               <span className="type-caption shrink-0 pt-ds-sm" data-oid="c5c05601fa">G—06</span>
             </div>
           </article>
+          <GraphicAdditionalProjects />
         </div>
         <div className="mt-ds-2xl flex flex-wrap items-center justify-between gap-ds-md border-t border-accent-foreground/30 pt-ds-lg" data-oid="0c3b831ab3">
           <p className="type-caption uppercase text-accent-foreground/70" data-oid="39440b513d">A clear idea. A lasting impression.</p>
