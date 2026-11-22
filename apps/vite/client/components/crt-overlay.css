@@ -1,20 +1,17 @@
-/* A single viewport-sized glass treatment, with a broad clear viewing area.
-   Texture cycles meet at transparent stops rather than hard tile boundaries. */
+/* Analog VHS treatment shared by the page and native project previews.
+   One master opacity controls the whole effect, not the underlying content. */
 .sol-crt-overlay {
-  --crt-scanline-strength: 0.4;
-  --crt-phosphor-strength: 0.22;
-  /* Smooth, eased falloff: no rectangular patches or small repeating masks.
-     Keep the central viewing area almost untouched, even on wide displays. */
-  --crt-texture-mask: radial-gradient(ellipse at 50% 48%,
-    transparent 0%,
-    transparent 36%,
-    color-mix(in srgb, var(--foreground) 1%, transparent) 45%,
-    color-mix(in srgb, var(--foreground) 4%, transparent) 53%,
-    color-mix(in srgb, var(--foreground) 12%, transparent) 62%,
-    color-mix(in srgb, var(--foreground) 27%, transparent) 72%,
-    color-mix(in srgb, var(--foreground) 46%, transparent) 82%,
-    color-mix(in srgb, var(--foreground) 67%, transparent) 93%,
-    color-mix(in srgb, var(--foreground) 82%, transparent) 106%);
+  --vhs-opacity: 0.7;
+  --vhs-texture-mask: radial-gradient(ellipse at 50% 48%,
+    color-mix(in srgb, var(--foreground) 48%, transparent) 0%,
+    color-mix(in srgb, var(--foreground) 54%, transparent) 34%,
+    color-mix(in srgb, var(--foreground) 72%, transparent) 64%,
+    var(--foreground) 100%);
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  opacity: var(--vhs-opacity);
+  overflow: hidden;
   contain: strict;
   pointer-events: none;
 }
@@ -27,90 +24,102 @@
   pointer-events: none;
 }
 
-/* Apply one continuous elliptical fade to each optical layer, not a tiled
-   texture. Explicit no-repeat also covers Safari's prefixed mask path. */
+/* Continuous, viewport-sized falloff keeps the middle readable without
+   removing the VHS texture there or introducing rectangular tile seams. */
 .sol-crt-overlay::before,
 .sol-crt-phosphors,
-.sol-crt-bloom {
-  -webkit-mask-image: var(--crt-texture-mask);
-  mask-image: var(--crt-texture-mask);
+.sol-vhs-grain {
+  -webkit-mask-image: var(--vhs-texture-mask);
+  mask-image: var(--vhs-texture-mask);
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   mask-mode: alpha;
-  background-repeat: no-repeat;
 }
 
-/* Soft raster troughs return to transparent at BOTH ends of every cycle.
-   No bright-to-dark jump where a texture would otherwise wrap. */
+/* Soft horizontal tape raster rather than the CRT's vertical RGB grille. */
 .sol-crt-overlay::before {
   z-index: 2;
-  opacity: var(--crt-scanline-strength);
+  opacity: 0.48;
   background: repeating-linear-gradient(to bottom,
     transparent 0,
-    color-mix(in srgb, var(--background) 20%, transparent) calc(var(--ds-space-xs) * 0.25),
-    color-mix(in srgb, var(--background) 58%, transparent) calc(var(--ds-space-xs) * 0.5),
-    color-mix(in srgb, var(--background) 20%, transparent) calc(var(--ds-space-xs) * 0.75),
+    color-mix(in srgb, var(--background) 46%, transparent) calc(var(--ds-space-xs) * 0.5),
     transparent var(--ds-space-xs));
 }
 
-/* Soft phosphor peaks replace hard one-third-pixel color stops and dark
-   separators, avoiding the conspicuous crosshatch/moire of the old grille.
-   Static and screen-anchored; no moving noise or per-frame canvas work. */
+/* Broad, low-level chroma bleed; no blur/filter is applied to page content. */
 .sol-crt-phosphors {
   z-index: 1;
-  opacity: var(--crt-phosphor-strength);
-  background: repeating-linear-gradient(to right,
-    transparent 0,
-    color-mix(in srgb, var(--primary) 20%, transparent) calc(var(--ds-space-xs) * 0.25),
-    transparent calc(var(--ds-space-xs) * 0.5),
-    color-mix(in srgb, var(--success) 16%, transparent) calc(var(--ds-space-xs) * 0.75),
-    transparent var(--ds-space-xs),
-    color-mix(in srgb, var(--accent) 22%, transparent) calc(var(--ds-space-xs) * 1.25),
-    transparent calc(var(--ds-space-xs) * 1.5));
+  opacity: 0.42;
+  background:
+    linear-gradient(to right,
+      color-mix(in srgb, var(--primary) 14%, transparent),
+      transparent 24%, transparent 76%,
+      color-mix(in srgb, var(--accent) 16%, transparent)),
+    linear-gradient(to bottom,
+      transparent 71%,
+      color-mix(in srgb, var(--accent) 8%, transparent) 87%,
+      color-mix(in srgb, var(--primary) 10%, transparent) 98%,
+      transparent 100%);
 }
 
-/* Low-intensity warm phosphor light; opacity alone animates, never the page
-   or an expensive full-viewport backdrop blur over the embedded videos. */
+.sol-vhs-grain {
+  z-index: 3;
+  opacity: 0.64;
+  pointer-events: none;
+}
+
+/* Warm analog haze with gentle luminance drift, never a hard strobe. */
 .sol-crt-bloom {
   z-index: 0;
-  opacity: 0.9;
+  opacity: 0.8;
   background:
     radial-gradient(ellipse at 28% 8%,
-      color-mix(in srgb, var(--foreground) 4%, transparent),
-      color-mix(in srgb, var(--foreground) 1%, transparent) 42%,
+      color-mix(in srgb, var(--foreground) 7%, transparent),
       transparent 78%),
     radial-gradient(ellipse at 76% 88%,
-      color-mix(in srgb, var(--warning) 2%, transparent),
+      color-mix(in srgb, var(--warning) 4%, transparent),
       transparent 72%);
-  mix-blend-mode: screen;
-  animation: sol-crt-phosphor-breathe 8s ease-in-out infinite;
+  animation: sol-vhs-luminance 7s ease-in-out infinite;
 }
 
-/* Bowed-glass shading: broad elliptical falloff, denser corners and a soft
-   upper-left reflection. Optical treatment only; no shell or layout clipping. */
+/* A feathered tracking band crosses the screen slowly. Transform-only motion
+   avoids repainting/filtering live video and never displaces editable text. */
+.sol-vhs-tracking {
+  z-index: 4;
+  bottom: auto;
+  height: 16%;
+  opacity: 0.65;
+  background: linear-gradient(to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--foreground) 2%, transparent) 32%,
+    color-mix(in srgb, var(--foreground) 8%, transparent) 48%,
+    color-mix(in srgb, var(--accent) 6%, transparent) 50%,
+    color-mix(in srgb, var(--background) 12%, transparent) 55%,
+    transparent 100%);
+  animation: sol-vhs-tracking-drift 13s linear infinite;
+}
+
 .sol-crt-overlay::after {
-  z-index: 3;
-  background:
-    radial-gradient(ellipse at 50% 48%,
-      transparent 44%,
-      color-mix(in srgb, var(--background) 2%, transparent) 55%,
-      color-mix(in srgb, var(--background) 7%, transparent) 65%,
-      color-mix(in srgb, var(--background) 16%, transparent) 76%,
-      color-mix(in srgb, var(--background) 30%, transparent) 90%,
-      color-mix(in srgb, var(--background) 54%, transparent) 110%),
-    radial-gradient(ellipse at 24% -24%,
-      color-mix(in srgb, var(--foreground) 4%, transparent),
-      color-mix(in srgb, var(--foreground) 1%, transparent) 34%,
-      transparent 60%);
+  z-index: 5;
+  background: radial-gradient(ellipse at 50% 48%,
+    transparent 38%,
+    color-mix(in srgb, var(--background) 6%, transparent) 60%,
+    color-mix(in srgb, var(--background) 20%, transparent) 82%,
+    color-mix(in srgb, var(--background) 46%, transparent) 110%);
   background-repeat: no-repeat;
 }
 
-@keyframes sol-crt-phosphor-breathe {
-  0%, 100% { opacity: 0.86; }
-  45% { opacity: 1; }
-  72% { opacity: 0.92; }
+@keyframes sol-vhs-luminance {
+  0%, 100% { opacity: 0.72; }
+  38% { opacity: 0.9; }
+  64% { opacity: 0.78; }
+}
+
+@keyframes sol-vhs-tracking-drift {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(725%); }
 }
 
 .sol-crt-overlay[data-paused="true"] > * {
@@ -123,7 +132,8 @@ body:has(.sol-project-dialog[open]) .sol-crt-overlay[data-crt-layer="page"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sol-crt-bloom { animation: none; opacity: 0.9; }
+  .sol-crt-bloom { animation: none; opacity: 0.8; }
+  .sol-vhs-tracking { animation: none; display: none; }
 }
 
 @media (forced-colors: active), print {
