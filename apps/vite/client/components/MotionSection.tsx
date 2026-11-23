@@ -9,6 +9,7 @@ import { ProjectCarouselScrollbar } from "./ProjectCarouselScrollbar";
 import { useLoopingMotionVideo } from "./useLoopingMotionVideo";
 import { NeonTitleLayers, useNeonTitle } from "./NeonTitleEffect";
 import { carouselTitleEditingProps } from "./carouselTitleEditing";
+import { BufferedLoopVideo } from "./BufferedLoopVideo";
 
 export function MotionSection() {
   const openProject = useProject();
@@ -39,10 +40,9 @@ export function MotionSection() {
         <div id="motion-projects" ref={carousel.trackRef} onScroll={carousel.onScroll} onKeyDown={carousel.onKeyDown} tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Motion design projects. Scroll horizontally or use the left and right arrow keys." className="sol-project-carousel mt-ds-lg flex snap-x snap-mandatory items-start gap-ds-lg overflow-x-auto overscroll-x-contain py-ds-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground" data-oid="1a471931ec">
           {/* The replacement poster fills the shared portrait frame without stretching. */}
           <article className="min-w-0 shrink-0 basis-[70%] snap-start sm:basis-[48.375%] lg:basis-[25.3125%]" data-oid="b1d2a0e50e">
-            <MotionMedia
-              kind="video"
+            <BufferedLoopVideo
               src={assetPath("mercury-assets/urn_aaid_sc_AP_6c304dd7-e3c1-4fed-a162-7b34072f687d-170826_crustieboy_motiongraphic1.mp4")}
-              title="Motion Study 01" />
+              title={'Crustie Boy "Make it Fizzy"'} />
             
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md max-sm:flex-col max-sm:gap-ds-sm" data-oid="0ca8ff61df">
               <div data-oid="bdbf614dab">
@@ -69,7 +69,7 @@ export function MotionSection() {
                       title: 'Crustie Boy "Make it Fizzy"',
                       notes: <MakeItFizzyNotes />,
                       appearance: "video",
-                      preview: <MotionProjectPreview src={assetPath("mercury-assets/urn_aaid_sc_AP_6c304dd7-e3c1-4fed-a162-7b34072f687d-170826_crustieboy_motiongraphic1.mp4")} title={'Crustie Boy "Make it Fizzy"'} />
+                      preview: <BufferedLoopVideo src={assetPath("mercury-assets/urn_aaid_sc_AP_6c304dd7-e3c1-4fed-a162-7b34072f687d-170826_crustieboy_motiongraphic1.mp4")} title={'Crustie Boy "Make it Fizzy" — motion design preview'} presentation="preview" />
                     });
                   }} className="ds-button ds-button-secondary type-heading min-h-0 justify-start whitespace-normal rounded-none border-0 bg-transparent p-0 text-left text-inherit hover:translate-y-0 hover:bg-transparent hover:text-inherit hover:underline focus-visible:outline-foreground" style={{ whiteSpace: "pre-wrap", fontFamily: "Montserrat" }} data-oid="bebaf2144f">{"MAKE IT FIZZY"}</button>
                 </h3>

@@ -27,7 +27,7 @@ export function CursorSafeEmbed({ children, className = "relative h-full w-full"
   }, [controls]);
 
   return (
-    <div ref={frame} className={`isolate ${className}`} onPointerLeave={() => setControls(false)} data-oid="7028f25a0f" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-callsite-editable="true" data-oid-text-editable="false" data-oid-text-source="element:div|expression:4e075ddc1cf7|expression:dcb0d2467e44" data-oid-classname-dynamic="true">
+    <div ref={frame} className={`isolate ${className}`} onPointerLeave={() => setControls(false)} data-oid="7028f25a0f" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-callsite-editable="true" data-oid-text-editable="false" data-oid-text-source="element:div|expression:4f9ec7a258d0|expression:de2a4e4ec37a" data-oid-classname-dynamic="true">
       <div className="h-full w-full" style={{ pointerEvents: protectedPreview ? "none" : "auto" }} data-oid="eb2a7b2079" data-oid-callsite-deletable="true" data-oid-callsite-editable="true" data-oid-style-dynamic="pointerEvents">
         {cloneElement(children, { tabIndex: protectedPreview ? -1 : (children.props.tabIndex ?? 0) })}
       </div>

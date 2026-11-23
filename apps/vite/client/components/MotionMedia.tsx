@@ -20,7 +20,7 @@ export function MotionMedia({ kind, src, title, describedBy, aspectRatio, fit = 
   return (
     <div
       className="relative w-full overflow-hidden rounded-md bg-muted"
-      style={{ aspectRatio }} data-oid="e42e9d8681" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-text-editable="false" data-oid-text-source="expression:e545bca0137b|expression:92dfe20caeff|expression:fe55dac928f6" data-oid-style-dynamic="aspectRatio"
+      style={{ aspectRatio }} data-oid="e42e9d8681" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-text-editable="false" data-oid-text-source="expression:e545bca0137b|expression:92dfe20caeff|expression:fe55dac928f6" data-oid-style-dynamic="aspectRatio" data-oid-callsite-single="true"
     >
       {kind === "drive" && (
         <CursorSafeEmbed className="absolute inset-0 h-full w-full">
