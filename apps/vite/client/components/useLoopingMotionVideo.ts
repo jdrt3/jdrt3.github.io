@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-/** Recover browser-suspended motion loops without remounting or reloading media. */
+/** Decode only visible motion loops, leaving resources for the active player. */
 export function useLoopingMotionVideo(src: string) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -17,10 +17,14 @@ export function useLoopingMotionVideo(src: string) {
     let lastSeek = -Infinity;
     let pausedBeforeInput = false;
 
+    function canPlayHere() {
+      const modal = document.querySelector("dialog[open]");
+      return inView && !document.hidden && (!modal || modal.contains(video!));
+    }
+
     function resume() {
       // Never fight the native controls, scrubbing, or a deliberate pause.
-      // Visibility only gates recovery; scrolling away never pauses a video.
-      if (disposed || !inView || document.hidden || userPaused || playPending ||
+      if (disposed || !canPlayHere() || userPaused || playPending ||
         pauseCheck !== undefined || performance.now() - lastControlInput < 800 ||
         video!.seeking || video!.error || !video!.paused) return;
 
@@ -33,6 +37,15 @@ export function useLoopingMotionVideo(src: string) {
     function clearPauseCheck() {
       if (pauseCheck !== undefined) window.clearTimeout(pauseCheck);
       pauseCheck = undefined;
+    }
+
+    function updateVisibility() {
+      if (disposed) return;
+      if (canPlayHere()) resume();
+      else {
+        clearPauseCheck();
+        video!.pause();
+      }
     }
 
     function onControlInput(event: Event) {
@@ -51,11 +64,13 @@ export function useLoopingMotionVideo(src: string) {
 
     function onPause() {
       clearPauseCheck();
+      // Our own offscreen/dialog pauses aren't native-control pause commands.
+      if (!canPlayHere()) return;
       // Native controls can pause briefly while seeking. Wait for their action
       // to settle before distinguishing it from an involuntary browser pause.
       pauseCheck = window.setTimeout(() => {
         pauseCheck = undefined;
-        if (!video!.paused || video!.ended || video!.seeking) return;
+        if (!canPlayHere() || !video!.paused || video!.ended || video!.seeking) return;
         const now = performance.now();
         if (!document.hidden && now - lastControlInput < 800 && now - lastSeek > 800) {
           userPaused = true;
@@ -66,8 +81,9 @@ export function useLoopingMotionVideo(src: string) {
     }
 
     function onPlay() {
-      userPaused = false;
       clearPauseCheck();
+      if (!canPlayHere()) video!.pause();
+      else userPaused = false;
     }
 
     function onSeeking() {
@@ -93,9 +109,11 @@ export function useLoopingMotionVideo(src: string) {
 
     const observer = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
-      if (inView) resume();
+      updateVisibility();
     }, { threshold: 0 });
     observer.observe(video);
+    const dialogs = new MutationObserver(updateVisibility);
+    dialogs.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] });
 
     video.addEventListener("pointerdown", onControlInput, true);
     video.addEventListener("pointercancel", onPointerCancel, true);
@@ -108,10 +126,10 @@ export function useLoopingMotionVideo(src: string) {
     video.addEventListener("ended", onEnded);
     video.addEventListener("loadeddata", resume);
     video.addEventListener("canplay", resume);
-    document.addEventListener("visibilitychange", resume);
+    document.addEventListener("visibilitychange", updateVisibility);
     document.addEventListener("pointerup", resume);
     document.addEventListener("keyup", resume);
-    window.addEventListener("pageshow", resume);
+    window.addEventListener("pageshow", updateVisibility);
     window.addEventListener("online", resume);
 
     // Some engines suspend a video without another canplay event. This light
@@ -124,6 +142,7 @@ export function useLoopingMotionVideo(src: string) {
       clearPauseCheck();
       window.clearInterval(recovery);
       observer.disconnect();
+      dialogs.disconnect();
       video.removeEventListener("pointerdown", onControlInput, true);
       video.removeEventListener("pointercancel", onPointerCancel, true);
       video.removeEventListener("click", onControlInput, true);
@@ -135,10 +154,10 @@ export function useLoopingMotionVideo(src: string) {
       video.removeEventListener("ended", onEnded);
       video.removeEventListener("loadeddata", resume);
       video.removeEventListener("canplay", resume);
-      document.removeEventListener("visibilitychange", resume);
+      document.removeEventListener("visibilitychange", updateVisibility);
       document.removeEventListener("pointerup", resume);
       document.removeEventListener("keyup", resume);
-      window.removeEventListener("pageshow", resume);
+      window.removeEventListener("pageshow", updateVisibility);
       window.removeEventListener("online", resume);
     };
   }, [src]);
