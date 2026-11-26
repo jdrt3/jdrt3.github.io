@@ -119,8 +119,8 @@ export function GraphicProjectDetailView({ title, notes, preview }: { title: str
   const concept = conceptNotes[title];
 
   return (
-    <article className="p-ds-lg md:p-ds-2xl 2xl:p-ds-3xl" data-oid="cffcbc35f5" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="element:div|expression:583ad7ce315c|expression:d4a682aee14b|element:footer">
-      <div className="grid items-stretch gap-ds-xl lg:grid-cols-12 lg:gap-ds-2xl 2xl:gap-ds-3xl" data-oid="c9b3b323fc" data-oid-text-editable="false" data-oid-text-source="expression:ec06783be949|element:div">
+    <article className="p-ds-lg md:p-ds-2xl 2xl:p-ds-3xl" data-oid="cffcbc35f5" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="element:div|expression:33f8e2754752|expression:d4a682aee14b|element:footer">
+      <div className="grid items-stretch gap-ds-xl lg:grid-cols-12 lg:gap-ds-2xl 2xl:gap-ds-3xl" data-oid="c9b3b323fc" data-oid-text-editable="false" data-oid-text-source="expression:b0750ae04efc|element:div">
         {preview && (
           <figure aria-label={`${title} main artwork`} className="grid min-w-0 overflow-hidden rounded-md bg-card lg:col-span-7" data-oid="1150d6d388">
             {preview}

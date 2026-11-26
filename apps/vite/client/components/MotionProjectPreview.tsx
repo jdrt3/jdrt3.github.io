@@ -13,7 +13,7 @@ export function MotionProjectPreview({ src, title }: { src: string; title: strin
         controls
         playsInline
         preload="none"
-        className="block h-auto max-h-[60dvh] w-auto max-w-full" data-oid="e37e602e66"
+        className="block h-auto max-h-[70dvh] w-auto max-w-full" data-oid="e37e602e66"
       />
     </div>
   );

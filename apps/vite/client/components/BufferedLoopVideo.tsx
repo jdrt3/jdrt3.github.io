@@ -85,7 +85,7 @@ export function BufferedLoopVideo({ src, title, presentation = "carousel" }: Pro
     <div
       ref={frameRef}
       data-presentation={presentation}
-      className="relative aspect-[9/16] w-full overflow-hidden rounded-md bg-muted data-[presentation=preview]:flex data-[presentation=preview]:max-h-[60dvh] data-[presentation=preview]:items-center data-[presentation=preview]:justify-center data-[presentation=preview]:bg-background" data-oid="0c2c965278" data-oid-component-root="true" data-oid-text-editable="false" data-oid-text-source="element:video|expression:fe52ce3a4037|expression:be67d00c28d7|expression:ef1605c2cc0f"
+      className="relative aspect-[9/16] w-full overflow-hidden rounded-md bg-muted data-[presentation=preview]:flex data-[presentation=preview]:aspect-auto data-[presentation=preview]:max-h-[70dvh] data-[presentation=preview]:items-center data-[presentation=preview]:justify-center data-[presentation=preview]:bg-background" data-oid="0c2c965278" data-oid-component-root="true" data-oid-text-editable="false" data-oid-text-source="element:video|expression:fe52ce3a4037|expression:be67d00c28d7|expression:ef1605c2cc0f"
     >
       <video
         ref={videoRef}
@@ -105,7 +105,7 @@ export function BufferedLoopVideo({ src, title, presentation = "carousel" }: Pro
         onLoadedData={() => setLoading(false)}
         onCanPlay={() => setLoading(false)}
         onError={() => { setLoading(false); setError("Playback couldn’t start. Retry or prepare a lighter copy."); }}
-        className="block h-auto w-full data-[presentation=preview]:max-h-[60dvh] data-[presentation=preview]:w-auto data-[presentation=preview]:max-w-full" data-oid="b69f4b6474"
+        className="block h-auto w-full data-[presentation=preview]:max-h-[70dvh] data-[presentation=preview]:w-auto data-[presentation=preview]:max-w-full" data-oid="b69f4b6474"
       />
       {!requested && (
         <div className="group pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-ds-md p-ds-lg" data-oid="9311f6d41a">

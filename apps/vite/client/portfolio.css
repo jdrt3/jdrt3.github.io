@@ -140,15 +140,15 @@
   .sol-project-dialog {
     width: calc(100% - var(--ds-space-md) * 2);
     max-height: calc(100dvh - var(--ds-space-md) * 2);
-    padding: var(--ds-space-md);
+    padding: 0;
     border-radius: var(--radius-lg);
     overflow-wrap: anywhere;
     scroll-padding-block: var(--ds-space-3xl);
   }
 
   .sol-project-dialog iframe[data-portrait="true"] {
-    width: min(100%, calc(60dvh * 9 / 16));
-    height: auto;
+    width: 100%;
+    height: 100%;
     aspect-ratio: 9 / 16;
   }
 }
