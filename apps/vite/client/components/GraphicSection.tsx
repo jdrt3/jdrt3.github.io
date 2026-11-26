@@ -1,13 +1,13 @@
 import { ArrowUpRight, MoveUpRight } from "lucide-react";
 import { GraphicProjectPreview } from "./GraphicProjectPreview";
 import { DaybreakNotes, GoodFormNotes, InTheLoopNotes, LessButLouderNotes, OpenPagesNotes, SolStudioNotes } from "./GraphicProjectNotes";
-import { useProject } from "./ProjectContext";
+import { useGraphicProject } from "./ProjectContext";
 import { SunMark } from "./SunMark";
 import { NeonTitleLayers, useNeonTitle } from "./NeonTitleEffect";
 import { GraphicAdditionalProjects } from "./GraphicAdditionalProjects";
 
 export function GraphicSection() {
-  const openProject = useProject();
+  const openProject = useGraphicProject();
   const titleEffect = useNeonTitle();
 
   return (

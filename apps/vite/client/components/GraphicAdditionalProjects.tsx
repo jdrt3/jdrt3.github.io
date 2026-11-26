@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { useProject } from "./ProjectContext";
+import { useGraphicProject } from "./ProjectContext";
 import { SunMark } from "./SunMark";
 
 // Each study owns its copy, bento footprint and surface treatment independently.
@@ -79,7 +79,7 @@ const studies = [
 ];
 
 export function GraphicAdditionalProjects() {
-  const openProject = useProject();
+  const openProject = useGraphicProject();
 
   return (
     <>
@@ -234,7 +234,7 @@ export function GraphicAdditionalProjects() {
             preview: <div className="flex min-h-full" data-oid="08065b0b4f" data-oid-shared="true" data-oid-component-root="true">{artwork}</div>,
             notes: <>
               <p className="type-caption mt-ds-xl uppercase" data-oid="556cc24fee" data-oid-shared="true">Graphic design / Concept study</p>
-              <h2 id="project-title" className="type-heading mt-ds-md" data-oid="835f3d4d59" data-oid-shared="true">{study.title}</h2>
+              <h2 id="project-title" className="type-heading mt-ds-md break-words xl:font-display xl:text-display xl:font-extrabold xl:tracking-[var(--text-display--letter-spacing)]" data-oid="835f3d4d59" data-oid-shared="true">{study.title}</h2>
               <p id="project-description" className="type-body mt-ds-lg whitespace-pre-wrap text-accent/80" data-oid="8fb9c336dd" data-oid-shared="true">{study.description}</p>
               <dl className="my-ds-xl grid grid-cols-2 gap-ds-lg border-y border-accent/25 py-ds-lg" data-oid="6856f935dd" data-oid-shared="true">
                 <div data-oid="8522646dd6" data-oid-shared="true"><dt className="type-caption uppercase text-accent/65" data-oid="a2187b5c6a" data-oid-shared="true">Format</dt><dd className="type-body mt-ds-xs" data-oid="e0b769030b" data-oid-shared="true">{study.format}</dd></div>

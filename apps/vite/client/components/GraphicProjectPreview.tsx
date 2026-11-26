@@ -60,7 +60,7 @@ export function GraphicProjectPreview({ design }: { design: "poster" | "identity
   if (design === "poster") {
     return (
       <div className="flex min-h-full items-center justify-center bg-accent p-ds-md text-foreground sm:p-ds-xl md:p-ds-2xl" data-oid="d4b7b81a37" data-oid-component-root="true">
-        <div className="flex aspect-[3/4] w-full max-w-md flex-col justify-between border border-accent/20 bg-foreground p-ds-lg text-accent shadow-xl md:p-ds-xl" data-oid="f748415b72">
+        <div className="flex aspect-[3/4] w-full max-w-2xl flex-col justify-between border border-accent/20 bg-foreground p-ds-lg text-accent shadow-xl md:p-ds-xl" data-oid="f748415b72">
           <p className="type-caption flex items-center justify-between uppercase" data-oid="6b2e4ec1ee">An independent poster study <ArrowUpRight className="size-5" aria-hidden="true" data-oid="887168e4b4" /></p>
           <p className="type-heading uppercase" data-oid="cfcffa0dc3">Less,<br data-oid="b8342f9bed" />but<br data-oid="19eb5dc189" />louder.</p>
           <div className="flex flex-wrap items-end justify-between gap-ds-md border-t border-accent/25 pt-ds-lg sm:flex-nowrap" data-oid="1ac7fc9ef5">
