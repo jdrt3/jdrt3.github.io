@@ -23,7 +23,9 @@ export function BufferedLoopVideo({ src, title, presentation = "carousel" }: Pro
   const [attempt, setAttempt] = useState(0);
   const [optimize, setOptimize] = useState(false);
   const [userStarted, setUserStarted] = useState(presentation === "preview");
-  const videoRef = useLoopingMotionVideo(localSource || "", userStarted);
+  // Load only enough of a visible source to show its first frame before play.
+  // Keep this preview out of the autoplay budget until explicitly requested.
+  const videoRef = useLoopingMotionVideo(localSource || src, userStarted, !userStarted);
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -83,29 +85,36 @@ export function BufferedLoopVideo({ src, title, presentation = "carousel" }: Pro
     <div
       ref={frameRef}
       data-presentation={presentation}
-      className="relative aspect-[9/16] w-full overflow-hidden rounded-md bg-muted data-[presentation=preview]:flex data-[presentation=preview]:max-h-[60dvh] data-[presentation=preview]:items-center data-[presentation=preview]:justify-center data-[presentation=preview]:bg-background" data-oid="0c2c965278" data-oid-component-root="true" data-oid-text-editable="false" data-oid-text-source="element:video|expression:0294ea61e21c|expression:c648e76a66eb|expression:6f15079f71e4"
+      className="relative aspect-[9/16] w-full overflow-hidden rounded-md bg-muted data-[presentation=preview]:flex data-[presentation=preview]:max-h-[60dvh] data-[presentation=preview]:items-center data-[presentation=preview]:justify-center data-[presentation=preview]:bg-background" data-oid="0c2c965278" data-oid-component-root="true" data-oid-text-editable="false" data-oid-text-source="element:video|expression:fe52ce3a4037|expression:be67d00c28d7|expression:ef1605c2cc0f"
     >
       <video
         ref={videoRef}
         aria-label={title}
         aria-busy={loading}
         data-presentation={presentation}
-        muted loop controls playsInline preload="none"
-        onLoadedMetadata={() => setLoading(false)}
+        muted loop controls={requested} playsInline preload="none"
+        onLoadedMetadata={(event) => {
+          setLoading(false);
+          const video = event.currentTarget;
+          // A tiny paused seek makes metadata-only previews paint a real
+          // frame on browsers that otherwise leave the video surface blank.
+          if (!userStarted && Number.isFinite(video.duration) && video.duration > 0) {
+            video.currentTime = Math.min(0.1, video.duration / 2);
+          }
+        }}
         onLoadedData={() => setLoading(false)}
         onCanPlay={() => setLoading(false)}
         onError={() => { setLoading(false); setError("Playback couldn’t start. Retry or prepare a lighter copy."); }}
         className="block h-auto w-full data-[presentation=preview]:max-h-[60dvh] data-[presentation=preview]:w-auto data-[presentation=preview]:max-w-full" data-oid="b69f4b6474"
       />
       {!requested && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-ds-md bg-muted p-ds-lg" data-oid="9311f6d41a">
-          <button type="button" onClick={start} className="ds-button ds-button-secondary gap-ds-sm" aria-label={`Play ${title}`} data-oid="c40ff02c50"><Play aria-hidden="true" className="size-5" data-oid="b77a6ac18f" />Play video</button>
-          <p className="type-caption text-center text-muted-foreground" data-oid="8dbe6f38a9">Loads when you’re ready.</p>
-          <button type="button" onClick={() => { setUserStarted(true); setRequested(true); setOptimize(true); }} className="ds-button ds-button-secondary" data-oid="5c6aa10bd6">Prepare lighter 1080p copy</button>
+        <div className="group pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-ds-md p-ds-lg" data-oid="9311f6d41a">
+          <button type="button" onClick={start} className="ds-button ds-button-secondary pointer-events-auto size-14 rounded-full bg-background/80 p-ds-md" aria-label={`Play ${title}`} data-oid="c40ff02c50"><Play aria-hidden="true" className="size-5" data-oid="b77a6ac18f" /></button>
+          <button type="button" onClick={() => { setUserStarted(true); setRequested(true); setOptimize(true); }} className="ds-button ds-button-secondary pointer-events-auto absolute bottom-ds-md bg-background/90 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100" data-oid="5c6aa10bd6">Prepare lighter 1080p copy</button>
         </div>
       )}
       {loading && !error && (
-        <div role="status" className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-ds-md bg-muted p-ds-lg" data-oid="d6844bcd75" data-oid-text-editable="false" data-oid-text-source="element:p|expression:881a6014fc58">
+        <div role="status" className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-ds-md bg-muted p-ds-lg" data-oid="d6844bcd75" data-oid-text-editable="false" data-oid-text-source="element:p|expression:ed511b141ae9">
           <p className="type-caption text-center text-muted-foreground" data-oid="c7f9aee060">{optimize ? `Preparing 1080p copy… ${progress}%` : "Loading video…"}</p>
           {optimize && <><p className="type-caption text-center text-muted-foreground" data-oid="cdc5131751">One-time conversion on this device. This may take a while.</p><button type="button" onClick={() => { setOptimize(false); setRequested(false); setLoading(false); }} className="ds-button ds-button-secondary pointer-events-auto" data-oid="7fe767bfe3">Cancel preparation</button></>}
         </div>

@@ -7,13 +7,14 @@ type Loop = {
   visible: boolean;
   pausedByUser: boolean;
   manual: boolean;
+  previewOnly: boolean;
   allow: (value: boolean) => void;
 };
 const loops = new Set<Loop>();
 let releasePressure: (() => void) | undefined;
 
 function scheduleLoops() {
-  const visible = [...loops].filter((item) => item.visible && !item.pausedByUser);
+  const visible = [...loops].filter((item) => item.visible && !item.pausedByUser && !item.previewOnly);
   // An intentional player interaction gets the entire decoder budget.
   const manual = visible.find((item) => item.manual);
   const selected = new Set(externalMediaBusy() ? [] : manual ? [manual] : visible.slice(0, readMediaPolicy().autoplayLimit));
@@ -22,7 +23,7 @@ function scheduleLoops() {
 
 /** Sources are attached only inside the viewport (including carousel clipping).
  * Native looping owns playback; there are no polling timers or recovery seeks. */
-export function useLoopingMotionVideo(src: string, requestedPlayback = false) {
+export function useLoopingMotionVideo(src: string, requestedPlayback = false, previewOnly = false) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -48,7 +49,7 @@ export function useLoopingMotionVideo(src: string, requestedPlayback = false) {
     }
 
     const item: Loop = {
-      video, visible: false, pausedByUser: false, manual: requestedPlayback,
+      video, visible: false, pausedByUser: false, manual: requestedPlayback, previewOnly,
       allow(value) {
         allowed = value;
         if (value) {
@@ -82,6 +83,7 @@ export function useLoopingMotionVideo(src: string, requestedPlayback = false) {
       if (performance.now() - lastInput < 1000) {
         loops.forEach((loop) => { loop.manual = loop === item; });
         item.pausedByUser = false;
+        item.previewOnly = false;
         scheduleLoops();
       }
       if (!allowed) video!.pause();
@@ -140,7 +142,7 @@ export function useLoopingMotionVideo(src: string, requestedPlayback = false) {
       video.load();
       scheduleLoops();
     };
-  }, [src, requestedPlayback]);
+  }, [src, requestedPlayback, previewOnly]);
 
   return videoRef;
 }
