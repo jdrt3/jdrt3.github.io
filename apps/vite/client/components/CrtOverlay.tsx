@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from "react";
+import { observeMediaVisibility } from "../lib/mediaVisibility";
+import { usePerformanceBudget } from "../lib/performanceBudget";
 import "./crt-overlay.css";
 
 export function CrtOverlay({ layer = "page" }: { layer?: "page" | "preview" }) {
   const [paused, setPaused] = useState(false);
   const grain = useRef<HTMLCanvasElement>(null);
+  const overlay = useRef<HTMLDivElement>(null);
+  const { light, busy } = usePerformanceBudget();
 
   useEffect(() => {
-    const syncVisibility = () => setPaused(document.hidden);
-    syncVisibility();
-    document.addEventListener("visibilitychange", syncVisibility);
-    return () => document.removeEventListener("visibilitychange", syncVisibility);
+    if (overlay.current) return observeMediaVisibility(overlay.current, (active) => setPaused(!active));
   }, []);
 
   useEffect(() => {
@@ -24,7 +25,7 @@ export function CrtOverlay({ layer = "page" }: { layer?: "page" | "preview" }) {
     const resize = () => {
       // One continuous noise field, never a repeating texture tile. Limit
       // resolution and refresh rate to leave room for carousel video playback.
-      const scale = Math.min(0.5, 1280 / window.innerWidth, 900 / window.innerHeight);
+      const scale = Math.min(0.5, (light ? 480 : 720) / window.innerWidth, (light ? 320 : 480) / window.innerHeight);
       canvas.width = Math.max(1, Math.round(window.innerWidth * scale));
       canvas.height = Math.max(1, Math.round(window.innerHeight * scale));
       context.fillStyle = getComputedStyle(canvas).getPropertyValue("--foreground").trim();
@@ -46,7 +47,9 @@ export function CrtOverlay({ layer = "page" }: { layer?: "page" | "preview" }) {
         }
         context.putImageData(pixels, 0, 0);
       }
-      if (!reducedMotion.matches) timer = setTimeout(paint, 100);
+      // Keep the analog surface, but freeze its grain while a player needs the
+      // frame budget. Lower-power devices retain a clean, static treatment.
+      if (!reducedMotion.matches && !light && !busy) timer = setTimeout(paint, 200);
     };
     const refresh = () => { resize(); paint(); };
     refresh();
@@ -57,10 +60,10 @@ export function CrtOverlay({ layer = "page" }: { layer?: "page" | "preview" }) {
       window.removeEventListener("resize", refresh);
       reducedMotion.removeEventListener("change", refresh);
     };
-  }, [paused, layer]);
+  }, [paused, layer, light, busy]);
 
   return (
-    <div aria-hidden="true" data-crt-layer={layer} data-paused={paused}
+    <div ref={overlay} aria-hidden="true" data-crt-layer={layer} data-paused={paused || light || busy}
       className="sol-crt-overlay pointer-events-none fixed inset-0 z-[120] overflow-hidden select-none" data-oid="3e8915d98c" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-callsite-editable="true">
       <div className="sol-crt-phosphors pointer-events-none absolute inset-0" data-oid="5ca963fc05" data-oid-callsite-deletable="true" data-oid-callsite-editable="true" />
       <div className="sol-crt-bloom pointer-events-none absolute inset-0" data-oid="5f4c144cec" data-oid-callsite-deletable="true" data-oid-callsite-editable="true" />

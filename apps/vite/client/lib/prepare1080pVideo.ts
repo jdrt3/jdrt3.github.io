@@ -7,11 +7,33 @@ type Job = {
   ready: Promise<string>;
   progress: number;
   listeners: Set<(progress: number) => void>;
+  cancel: () => void;
 };
 
 const jobs = new Map<string, Job>();
 // Increment this when changing encoding settings; never reuse an older encode.
 const CACHE = "fizzy-h264-1080p30-4mbps-v1";
+const cachedSources = new Map<string, Promise<string | undefined>>();
+
+/** Cache lookup only: never downloads or transcodes the original source. */
+export function readCached1080pVideo(src: string) {
+  const key = new URL(src, document.baseURI).href;
+  const existing = cachedSources.get(key);
+  if (existing) return existing;
+  const result = (async () => {
+    try {
+      const cache = await caches.open(CACHE);
+      const hit = await cache.match(key);
+      if (hit) {
+        const blob = await hit.blob();
+        if (blob.size) return URL.createObjectURL(blob);
+      }
+    } catch { /* Storage restrictions must not block native playback. */ }
+    return undefined;
+  })();
+  cachedSources.set(key, result);
+  return result;
+}
 
 /** One real encode per browser, shared by the carousel and enlarged preview.
  * Only the smaller finished MP4 is retained, not the full-resolution source. */
@@ -21,30 +43,35 @@ export function prepare1080pVideo(src: string) {
   if (existing) return existing;
 
   const listeners = new Set<(progress: number) => void>();
-  const job: Job = { ready: Promise.resolve(""), progress: 0, listeners };
+  const job: Job = { ready: Promise.resolve(""), progress: 0, listeners, cancel: () => {} };
   job.ready = (async () => {
+    let cancelled = false;
+    job.cancel = () => { cancelled = true; };
+    const cached = await readCached1080pVideo(src);
+    if (cancelled) throw new Error("Video preparation cancelled.");
+    if (cached) return cached;
     let cache: Cache | undefined;
     try {
       cache = await caches.open(CACHE);
-      const hit = await cache.match(absoluteSource);
-      if (hit) {
-        const blob = await hit.blob();
-        if (blob.size) return URL.createObjectURL(blob);
-      }
     } catch {
       // Private browsing / quota restrictions must not prevent playback.
     }
 
+    if (cancelled) throw new Error("Video preparation cancelled.");
     const blob = await new Promise<Blob>((resolve, reject) => {
       const worker = new Worker(new URL("./makeItFizzy.worker.ts", import.meta.url), { type: "module" });
       let timeout: number;
+      let settled = false;
       const finish = (error?: Error, buffer?: ArrayBuffer) => {
+        if (settled) return;
+        settled = true;
         window.clearTimeout(timeout);
         worker.terminate();
         if (error) reject(error);
         else if (buffer?.byteLength) resolve(new Blob([buffer], { type: "video/mp4" }));
         else reject(new Error("The optimized video is empty."));
       };
+      job.cancel = () => finish(new Error("Video preparation cancelled."));
       const resetTimeout = () => {
         window.clearTimeout(timeout);
         timeout = window.setTimeout(() => finish(new Error("Video preparation timed out. Please retry.")), 120000);
@@ -69,7 +96,9 @@ export function prepare1080pVideo(src: string) {
     if (cache) void cache.put(absoluteSource, new Response(blob, {
       headers: { "Content-Type": "video/mp4" },
     })).catch(() => {});
-    return URL.createObjectURL(blob);
+    const url = URL.createObjectURL(blob);
+    cachedSources.set(absoluteSource, Promise.resolve(url));
+    return url;
   })().catch((error: unknown) => {
     jobs.delete(absoluteSource);
     throw error;

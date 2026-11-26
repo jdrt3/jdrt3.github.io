@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { usePerformanceBudget } from "../lib/performanceBudget";
 
 type Point = { x: number; y: number };
 type Echo = Point & { born: number; id: number; strength: number };
@@ -6,11 +7,13 @@ type Echo = Point & { born: number; id: number; strength: number };
 /** A decorative afterimage, not a replacement for the native cursor. */
 export function GlitchCursorTrail() {
   const ref = useRef<HTMLCanvasElement>(null);
+  const { light, busy } = usePerformanceBudget();
 
   useEffect(() => {
     const canvas = ref.current;
     const ctx = canvas?.getContext("2d", { alpha: true });
     if (!canvas || !ctx) return;
+    if (light || busy) { canvas.width = canvas.height = 1; return; }
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const mouse = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -23,16 +26,22 @@ export function GlitchCursorTrail() {
     let pending: Point | null = null;
     let serial = 0;
     let frame = 0;
+    let origin = { left: 0, top: 0 };
+    let dirty: { left: number; top: number; right: number; bottom: number } | null = null;
     const lifetime = 290;
     const enabled = () => !reducedMotion.matches && mouse.matches && !document.hidden;
 
+    const clearPixels = () => {
+      if (dirty) ctx.clearRect(dirty.left, dirty.top, dirty.right - dirty.left, dirty.bottom - dirty.top);
+      dirty = null;
+    };
     const clear = () => {
       cancelAnimationFrame(frame);
       frame = 0;
       previous = null;
       pending = null;
       echoes = [];
-      ctx.clearRect(0, 0, width, height);
+      clearPixels();
     };
 
     const resize = () => {
@@ -40,11 +49,13 @@ export function GlitchCursorTrail() {
       const box = canvas.getBoundingClientRect();
       width = box.width;
       height = box.height;
+      origin = { left: box.left, top: box.top };
       // Small luminous fragments need no retina-sized full-screen buffer.
       // Capping DPR at 1 keeps broad desktop canvases inexpensive to clear.
-      canvas.width = enabled() ? Math.ceil(width) : 1;
-      canvas.height = enabled() ? Math.ceil(height) : 1;
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      const scale = Math.min(1, Math.sqrt(2000000 / Math.max(1, width * height)));
+      canvas.width = enabled() ? Math.ceil(width * scale) : 1;
+      canvas.height = enabled() ? Math.ceil(height * scale) : 1;
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
       const style = getComputedStyle(canvas);
       unit = parseFloat(style.getPropertyValue("--ds-space-xs")) *
         parseFloat(getComputedStyle(document.documentElement).fontSize) || 4;
@@ -92,7 +103,14 @@ export function GlitchCursorTrail() {
       }
 
       echoes = echoes.filter((echo) => now - echo.born < lifetime).slice(-24);
-      ctx.clearRect(0, 0, width, height);
+      // Only the small old/new trail area is dirty, not a 4K/5K framebuffer.
+      clearPixels();
+      if (echoes.length) dirty = {
+        left: Math.min(...echoes.map((echo) => echo.x)) - unit * 12,
+        top: Math.min(...echoes.map((echo) => echo.y)) - unit * 12,
+        right: Math.max(...echoes.map((echo) => echo.x)) + unit * 12,
+        bottom: Math.max(...echoes.map((echo) => echo.y)) + unit * 12,
+      };
 
       for (const echo of echoes) {
         const age = (now - echo.born) / lifetime;
@@ -151,8 +169,7 @@ export function GlitchCursorTrail() {
       if (target instanceof Element && target.closest(
         'input, textarea, [contenteditable="true"], dialog[open]',
       )) { clear(); return; }
-      const box = canvas.getBoundingClientRect();
-      const point = { x: event.clientX - box.left, y: event.clientY - box.top };
+      const point = { x: event.clientX - origin.left, y: event.clientY - origin.top };
       if (previous && Math.hypot(point.x - previous.x, point.y - previous.y) < 1) return;
       pending = point;
       if (!frame) frame = requestAnimationFrame(paint);
@@ -182,7 +199,7 @@ export function GlitchCursorTrail() {
       reducedMotion.removeEventListener("change", resize);
       mouse.removeEventListener("change", resize);
     };
-  }, []);
+  }, [light, busy]);
 
   return <canvas ref={ref} aria-hidden="true"
     className="pointer-events-none fixed inset-0 z-[100] h-full w-full select-none" data-oid="7a8148db98" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" />;

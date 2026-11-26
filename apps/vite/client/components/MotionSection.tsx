@@ -104,17 +104,15 @@ export function MotionSection() {
           </article>
 
           <article className="min-w-0 shrink-0 basis-[70%] snap-start sm:basis-[48.375%] lg:basis-[25.3125%]" data-oid="3614eae1fc">
-            <div className="relative w-full overflow-hidden rounded-md bg-muted" data-oid="3ddd55c6d2">
+            <div className="relative aspect-[9/16] w-full overflow-hidden rounded-md bg-muted" data-oid="3ddd55c6d2">
               <video
                 ref={pepperoniVideoRef}
-                src={assetPath("mercury-assets/urn_aaid_sc_AP_ec0013bc-61be-4fb6-ae38-f90c4ae995be-291026_CrustieBoy_Halloween_draft3.mp4")}
                 aria-label="CrustieBoy Halloween — Motion Study 03"
-                autoPlay
                 muted
                 loop
                 controls
                 playsInline
-                preload="auto"
+                preload="none"
                 className="block h-auto w-full" data-oid="59c4e974b9" />
               
             </div>

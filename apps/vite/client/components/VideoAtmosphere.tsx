@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useLiquidOil } from "./useLiquidOil";
+import { usePerformanceBudget } from "../lib/performanceBudget";
 import "./video-atmosphere.css";
 
 /** Decorative only: a fluid thin-film surface and a small, cached grain tile. */
@@ -8,8 +9,10 @@ export function VideoAtmosphere() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [active, setActive] = useState(false);
   const [grain, setGrain] = useState<string>();
+  const { light, busy, hidden } = usePerformanceBudget();
+  const animated = active && !light && !busy && !hidden;
 
-  useLiquidOil(canvasRef, active);
+  useLiquidOil(canvasRef, animated);
 
   useEffect(() => {
     const tile = document.createElement("canvas");
@@ -47,7 +50,7 @@ export function VideoAtmosphere() {
     <div
       ref={surfaceRef}
       aria-hidden="true"
-      data-active={active}
+      data-active={animated}
       className="video-oil-atmosphere pointer-events-none absolute inset-0 overflow-hidden"
       style={{ "--video-grain-texture": grain } as CSSProperties} data-oid="61ee89a21f" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-style-dynamic="--video-grain-texture"
     >

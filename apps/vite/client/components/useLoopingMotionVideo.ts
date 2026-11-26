@@ -1,166 +1,146 @@
 import { useEffect, useRef } from "react";
+import { observeMediaVisibility } from "../lib/mediaVisibility";
+import { externalMediaBusy, readMediaPolicy, subscribeExternalMedia } from "../lib/performanceBudget";
 
-/** Decode only visible motion loops, leaving resources for the active player. */
-export function useLoopingMotionVideo(src: string) {
+type Loop = {
+  video: HTMLVideoElement;
+  visible: boolean;
+  pausedByUser: boolean;
+  manual: boolean;
+  allow: (value: boolean) => void;
+};
+const loops = new Set<Loop>();
+let releasePressure: (() => void) | undefined;
+
+function scheduleLoops() {
+  const visible = [...loops].filter((item) => item.visible && !item.pausedByUser);
+  // An intentional player interaction gets the entire decoder budget.
+  const manual = visible.find((item) => item.manual);
+  const selected = new Set(externalMediaBusy() ? [] : manual ? [manual] : visible.slice(0, readMediaPolicy().autoplayLimit));
+  loops.forEach((item) => item.allow(selected.has(item)));
+}
+
+/** Sources are attached only inside the viewport (including carousel clipping).
+ * Native looping owns playback; there are no polling timers or recovery seeks. */
+export function useLoopingMotionVideo(src: string, requestedPlayback = false) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
-
+    if (!video || !src) return;
     let disposed = false;
-    let inView = false;
-    let userPaused = false;
-    let playPending = false;
-    let pauseCheck: number | undefined;
-    let lastControlInput = -Infinity;
-    let lastSeek = -Infinity;
-    let pausedBeforeInput = false;
-
-    function canPlayHere() {
-      const modal = document.querySelector("dialog[open]");
-      return inView && !document.hidden && (!modal || modal.contains(video!));
-    }
+    let attached = false;
+    let allowed = false;
+    let pending = false;
+    let lastInput = -Infinity;
+    let pauseTimer: ReturnType<typeof setTimeout> | undefined;
 
     function resume() {
-      // Never fight the native controls, scrubbing, or a deliberate pause.
-      if (disposed || !canPlayHere() || userPaused || playPending ||
-        pauseCheck !== undefined || performance.now() - lastControlInput < 800 ||
-        video!.seeking || video!.error || !video!.paused) return;
-
-      playPending = true;
-      // Autoplay policy / temporary buffering failures are retried on a later
-      // readiness, visibility, or user-gesture event, not in a promise loop.
-      void video!.play().catch(() => {}).finally(() => { playPending = false; });
+      if (disposed || !allowed || item.pausedByUser || pending ||
+        !video!.paused || video!.seeking || video!.error) return;
+      pending = true;
+      void video!.play().catch(() => {
+        // Autoplay denial leaves native controls usable. Never retry in a loop.
+      }).finally(() => {
+        pending = false;
+        if (!disposed && !allowed) video!.pause();
+      });
     }
 
-    function clearPauseCheck() {
-      if (pauseCheck !== undefined) window.clearTimeout(pauseCheck);
-      pauseCheck = undefined;
-    }
+    const item: Loop = {
+      video, visible: false, pausedByUser: false, manual: requestedPlayback,
+      allow(value) {
+        allowed = value;
+        if (value) {
+          video.preload = "auto";
+          resume();
+        } else video.pause();
+      },
+    };
+    if (requestedPlayback) loops.forEach((loop) => { loop.manual = false; });
+    loops.add(item);
+    if (!releasePressure) releasePressure = subscribeExternalMedia(scheduleLoops);
 
-    function updateVisibility() {
-      if (disposed) return;
-      if (canPlayHere()) resume();
-      else {
-        clearPauseCheck();
-        video!.pause();
+    const stopWatching = observeMediaVisibility(video, (visible) => {
+      item.visible = visible;
+      if (visible && !attached) {
+        attached = true;
+        video.preload = "metadata";
+        video.src = src;
+        video.load();
+      }
+      scheduleLoops();
+    });
+
+    function onInput(event: Event) {
+      if (!event.isTrusted) return;
+      if (event instanceof KeyboardEvent && ![" ", "k", "K", "Enter", "MediaPlayPause"].includes(event.key)) return;
+      lastInput = performance.now();
+    }
+    function onCancel() { lastInput = -Infinity; }
+    function onPlay() {
+      if (performance.now() - lastInput < 1000) {
+        loops.forEach((loop) => { loop.manual = loop === item; });
+        item.pausedByUser = false;
+        scheduleLoops();
+      }
+      if (!allowed) video!.pause();
+    }
+    function onPause() {
+      if (pauseTimer !== undefined) clearTimeout(pauseTimer);
+      if (!allowed || !item.visible || video!.ended || video!.seeking) return;
+      // A pause from native controls stays paused, including after scrolling
+      // away and back. A carousel swipe isn't treated as a pause command.
+      if (performance.now() - lastInput < 1000) {
+        pauseTimer = setTimeout(() => {
+          if (allowed && video!.paused && !video!.seeking) {
+            item.pausedByUser = true;
+            item.manual = false;
+            scheduleLoops();
+          }
+        }, 200);
       }
     }
-
-    function onControlInput(event: Event) {
-      if (!event.isTrusted) return;
-      if (event instanceof KeyboardEvent &&
-        ![" ", "k", "K", "Enter", "MediaPlayPause", "MediaPause", "MediaPlay"].includes(event.key)) return;
-      pausedBeforeInput = userPaused;
-      lastControlInput = performance.now();
-    }
-
-    function onPointerCancel() {
-      // A touch that becomes a carousel swipe is not a play/pause command.
-      lastControlInput = -Infinity;
-      userPaused = pausedBeforeInput;
-    }
-
-    function onPause() {
-      clearPauseCheck();
-      // Our own offscreen/dialog pauses aren't native-control pause commands.
-      if (!canPlayHere()) return;
-      // Native controls can pause briefly while seeking. Wait for their action
-      // to settle before distinguishing it from an involuntary browser pause.
-      pauseCheck = window.setTimeout(() => {
-        pauseCheck = undefined;
-        if (!canPlayHere() || !video!.paused || video!.ended || video!.seeking) return;
-        const now = performance.now();
-        if (!document.hidden && now - lastControlInput < 800 && now - lastSeek > 800) {
-          userPaused = true;
-        } else {
-          resume();
-        }
-      }, 250);
-    }
-
-    function onPlay() {
-      clearPauseCheck();
-      if (!canPlayHere()) video!.pause();
-      else userPaused = false;
-    }
-
+    function onReady() { resume(); }
     function onSeeking() {
-      clearPauseCheck();
-      lastSeek = performance.now();
-      if (lastSeek - lastControlInput < 800) userPaused = pausedBeforeInput;
+      if (pauseTimer !== undefined) clearTimeout(pauseTimer);
+      pauseTimer = undefined;
     }
-
-    function onSeeked() {
-      lastSeek = performance.now();
-      clearPauseCheck();
-      resume();
-    }
-
-    function onEnded() {
-      clearPauseCheck();
-      if (userPaused || video!.seeking) return;
-      // Normally the native loop handles this without an ended event. Only
-      // rewind as a fallback at the actual end, never during ordinary playback.
-      video!.currentTime = 0;
-      resume();
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      updateVisibility();
-    }, { threshold: 0 });
-    observer.observe(video);
-    const dialogs = new MutationObserver(updateVisibility);
-    dialogs.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] });
-
-    video.addEventListener("pointerdown", onControlInput, true);
-    video.addEventListener("pointercancel", onPointerCancel, true);
-    video.addEventListener("click", onControlInput, true);
-    video.addEventListener("keydown", onControlInput, true);
-    video.addEventListener("pause", onPause);
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const pointer = matchMedia("(pointer: coarse)");
+    video.addEventListener("pointerdown", onInput, true);
+    video.addEventListener("pointercancel", onCancel, true);
+    video.addEventListener("keydown", onInput, true);
     video.addEventListener("play", onPlay);
+    video.addEventListener("pause", onPause);
     video.addEventListener("seeking", onSeeking);
-    video.addEventListener("seeked", onSeeked);
-    video.addEventListener("ended", onEnded);
-    video.addEventListener("loadeddata", resume);
-    video.addEventListener("canplay", resume);
-    document.addEventListener("visibilitychange", updateVisibility);
-    document.addEventListener("pointerup", resume);
-    document.addEventListener("keyup", resume);
-    window.addEventListener("pageshow", updateVisibility);
-    window.addEventListener("online", resume);
-
-    // Some engines suspend a video without another canplay event. This light
-    // watchdog only resumes a paused, visible player; it never resets its time,
-    // source, mute/volume settings, or a currently playing decoder.
-    const recovery = window.setInterval(resume, 2000);
+    video.addEventListener("seeked", onReady);
+    video.addEventListener("canplay", onReady);
+    motion.addEventListener("change", scheduleLoops);
+    pointer.addEventListener("change", scheduleLoops);
 
     return () => {
       disposed = true;
-      clearPauseCheck();
-      window.clearInterval(recovery);
-      observer.disconnect();
-      dialogs.disconnect();
-      video.removeEventListener("pointerdown", onControlInput, true);
-      video.removeEventListener("pointercancel", onPointerCancel, true);
-      video.removeEventListener("click", onControlInput, true);
-      video.removeEventListener("keydown", onControlInput, true);
-      video.removeEventListener("pause", onPause);
+      if (pauseTimer !== undefined) clearTimeout(pauseTimer);
+      stopWatching();
+      loops.delete(item);
+      if (!loops.size) { releasePressure?.(); releasePressure = undefined; }
+      video.removeEventListener("pointerdown", onInput, true);
+      video.removeEventListener("pointercancel", onCancel, true);
+      video.removeEventListener("keydown", onInput, true);
       video.removeEventListener("play", onPlay);
+      video.removeEventListener("pause", onPause);
       video.removeEventListener("seeking", onSeeking);
-      video.removeEventListener("seeked", onSeeked);
-      video.removeEventListener("ended", onEnded);
-      video.removeEventListener("loadeddata", resume);
-      video.removeEventListener("canplay", resume);
-      document.removeEventListener("visibilitychange", updateVisibility);
-      document.removeEventListener("pointerup", resume);
-      document.removeEventListener("keyup", resume);
-      window.removeEventListener("pageshow", updateVisibility);
-      window.removeEventListener("online", resume);
+      video.removeEventListener("seeked", onReady);
+      video.removeEventListener("canplay", onReady);
+      motion.removeEventListener("change", scheduleLoops);
+      pointer.removeEventListener("change", scheduleLoops);
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      scheduleLoops();
     };
-  }, [src]);
+  }, [src, requestedPlayback]);
 
   return videoRef;
 }

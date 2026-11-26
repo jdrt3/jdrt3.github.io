@@ -97,8 +97,9 @@ export function useLiquidOil(canvasRef: RefObject<HTMLCanvasElement>, active: bo
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      // At most 90k pixels, regardless of viewport size or display DPR.
-      const scale = Math.min(0.25, 420 / Math.max(rect.width, rect.height), Math.sqrt(90000 / (rect.width * rect.height)));
+      // The surface is deliberately soft and behind a dark scrim; a 36k
+      // pixel buffer is sufficient even on ultrawide/retina displays.
+      const scale = Math.min(0.25, 320 / Math.max(rect.width, rect.height), Math.sqrt(36000 / (rect.width * rect.height)));
       width = Math.max(1, Math.round(rect.width * scale));
       height = Math.max(1, Math.round(rect.height * scale));
       canvas.width = width;
@@ -110,27 +111,26 @@ export function useLiquidOil(canvasRef: RefObject<HTMLCanvasElement>, active: bo
     observer.observe(canvas);
     resize();
 
-    let frame = 0;
-    let previous = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let previous = performance.now();
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const tick = (now: number) => {
-      if (!previous) previous = now;
-      if (now - previous >= 50) {
-        clock.current += Math.min((now - previous) / 1000, 0.1);
-        previous = now;
-        paint();
-      }
-      frame = requestAnimationFrame(tick);
+    const tick = () => {
+      if (document.hidden || !active || reducedMotion.matches) return;
+      const now = performance.now();
+      clock.current += Math.min((now - previous) / 1000, 0.12);
+      previous = now;
+      paint();
+      timer = setTimeout(tick, 100);
     };
     const syncMotion = () => {
-      cancelAnimationFrame(frame);
-      previous = 0;
-      if (active && !reducedMotion.matches) frame = requestAnimationFrame(tick);
+      if (timer !== undefined) clearTimeout(timer);
+      previous = performance.now();
+      if (active && !document.hidden && !reducedMotion.matches) timer = setTimeout(tick, 100);
     };
     syncMotion();
     reducedMotion.addEventListener("change", syncMotion);
     return () => {
-      cancelAnimationFrame(frame);
+      if (timer !== undefined) clearTimeout(timer);
       observer.disconnect();
       reducedMotion.removeEventListener("change", syncMotion);
     };
