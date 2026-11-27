@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
 import { prepare1080pVideo, readCached1080pVideo } from "../lib/prepare1080pVideo";
-import { observeMediaVisibility } from "../lib/mediaVisibility";
+import { getBufferedVideoSource } from "../lib/bufferedVideoSource";
 import { setEmbeddedPlayerActive } from "../lib/performanceBudget";
-import { useLoopingMotionVideo } from "./useLoopingMotionVideo";
+import { useBufferedMotionPlayback } from "./useBufferedMotionPlayback";
 
 type Props = {
   src: string;
@@ -11,119 +11,119 @@ type Props = {
   presentation?: "carousel" | "preview";
 };
 
-/** Reuse an already optimized copy, but never force visitors to download and
- * encode a large source just by scrolling past a project. */
+/** Keep the first-frame preview, but only play a complete local file. Both
+ * placements share the same finished 1080p encode or fully buffered fallback. */
 export function BufferedLoopVideo({ src, title, presentation = "carousel" }: Props) {
   const frameRef = useRef<HTMLDivElement>(null);
   const [requested, setRequested] = useState(presentation === "preview");
   const [localSource, setLocalSource] = useState<string>();
-  const [loading, setLoading] = useState(false);
+  const [preparing, setPreparing] = useState(presentation === "preview");
+  const [phase, setPhase] = useState<"checking" | "encoding" | "buffering">("checking");
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState<string>();
   const [attempt, setAttempt] = useState(0);
-  const [optimize, setOptimize] = useState(false);
-  const [userStarted, setUserStarted] = useState(presentation === "preview");
-  // Load only enough of a visible source to show its first frame before play.
-  // Keep this preview out of the autoplay budget until explicitly requested.
-  const videoRef = useLoopingMotionVideo(localSource || src, userStarted, !userStarted);
+  const [rebuild, setRebuild] = useState(false);
+  const player = useBufferedMotionPlayback(localSource || src, Boolean(localSource), attempt);
 
   useEffect(() => {
     const frame = frameRef.current;
-    if (!frame || requested) return;
-    let active = true;
-    let checked = false;
-    const stop = observeMediaVisibility(frame, (visible) => {
-      if (!visible || checked) return;
-      checked = true;
-      void readCached1080pVideo(src).then((url) => {
-        if (active && url) setRequested(true);
-      });
-    });
-    return () => { active = false; stop(); };
-  }, [src, requested]);
+    if (!frame) return;
+    // Give preparation the same resource priority as intentional playback.
+    // The dedicated player itself doesn't compete for the autoplay budget.
+    setEmbeddedPlayerActive(frame, requested && preparing);
+    return () => setEmbeddedPlayerActive(frame, false);
+  }, [requested, preparing]);
 
   useEffect(() => {
     if (!requested) return;
     let active = true;
-    setLoading(true);
+    let job: ReturnType<typeof prepare1080pVideo> | undefined;
+    const notify = (value: number) => { if (active) setProgress(value); };
+    setPreparing(true);
     setError(undefined);
     setProgress(0);
-    setLocalSource(undefined);
-    if (!optimize) {
-      void readCached1080pVideo(src).then((url) => {
-        if (active) setLocalSource(url || src);
-      });
-      return () => { active = false; };
-    }
-    // This expensive operation is now an explicit user choice, not a hidden
-    // page-load task. It can also be cancelled and is shared across previews.
-    const frame = frameRef.current;
-    if (frame) setEmbeddedPlayerActive(frame, true);
-    const job = prepare1080pVideo(src);
-    const notify = (value: number) => { if (active) setProgress(value); };
-    notify(job.progress);
-    job.listeners.add(notify);
-    void job.ready.then((url) => {
-      if (active) setLocalSource(url);
-    }).catch((reason: unknown) => {
-      if (active) {
-        setLoading(false);
-        setError(reason instanceof Error ? reason.message : "The lighter copy couldn’t be prepared.");
+    setPhase("checking");
+
+    void (async () => {
+      const cached = rebuild ? undefined : await readCached1080pVideo(src);
+      if (!active) return;
+      let url = cached;
+      if (!url && typeof Worker !== "undefined" && "VideoEncoder" in globalThis && "VideoDecoder" in globalThis) {
+        setPhase("encoding");
+        job = prepare1080pVideo(src, rebuild);
+        job.listeners.add(notify);
+        notify(job.progress);
+        try {
+          url = await job.ready;
+        } catch {
+          // Browser codec support differs. A complete original is safer than
+          // leaving a failed preparation overlay covering the native player.
+        }
       }
-    }).finally(() => { if (frame) setEmbeddedPlayerActive(frame, false); });
+      if (!active) return;
+      if (!url) {
+        setPhase("buffering");
+        url = await getBufferedVideoSource(src);
+      }
+      if (active) { setLocalSource(url); setPreparing(false); }
+    })().catch((reason: unknown) => {
+      if (active) {
+        setPreparing(false);
+        setError(reason instanceof Error ? reason.message : "The video couldn’t be prepared. Please retry.");
+      }
+    });
+
     return () => {
       active = false;
-      job.listeners.delete(notify);
-      if (!job.listeners.size) job.cancel();
-      if (frame) setEmbeddedPlayerActive(frame, false);
+      job?.listeners.delete(notify);
+      if (job && !job.listeners.size) job.cancel();
     };
-  }, [src, requested, attempt, optimize]);
+  }, [src, requested, attempt, rebuild]);
 
-  function start() { setUserStarted(true); setRequested(true); setOptimize(false); setAttempt((value) => value + 1); }
+  function start(forceRebuild = false) {
+    setRebuild(forceRebuild);
+    setRequested(true);
+    setPreparing(true);
+    setError(undefined);
+    setLocalSource(undefined);
+    setAttempt((value) => value + 1);
+  }
+
+  const problem = error || player.error;
+  const loading = preparing || (Boolean(localSource) && player.buffering);
 
   return (
-    <div
-      ref={frameRef}
-      data-presentation={presentation}
-      className="relative aspect-[9/16] w-full overflow-hidden rounded-md bg-muted data-[presentation=preview]:flex data-[presentation=preview]:aspect-auto data-[presentation=preview]:max-h-[70dvh] data-[presentation=preview]:items-center data-[presentation=preview]:justify-center data-[presentation=preview]:bg-background" data-oid="0c2c965278" data-oid-component-root="true" data-oid-text-editable="false" data-oid-text-source="element:video|expression:fe52ce3a4037|expression:be67d00c28d7|expression:ef1605c2cc0f"
-    >
+    <div ref={frameRef} data-presentation={presentation} className="relative aspect-[9/16] w-full overflow-hidden rounded-md bg-muted data-[presentation=preview]:flex data-[presentation=preview]:aspect-auto data-[presentation=preview]:max-h-[70dvh] data-[presentation=preview]:items-center data-[presentation=preview]:justify-center data-[presentation=preview]:bg-background" data-oid="58096aa0b3" data-oid-component-root="true" data-oid-text-editable="false" data-oid-text-source="element:video|expression:5630f81f770e|expression:46a9a4d3af67|expression:81761011ae6e|expression:4164138f86ff">
       <video
-        ref={videoRef}
+        ref={player.videoRef}
         aria-label={title}
         aria-busy={loading}
         data-presentation={presentation}
-        muted loop controls={requested} playsInline preload="none"
-        onLoadedMetadata={(event) => {
-          setLoading(false);
-          const video = event.currentTarget;
-          // A tiny paused seek makes metadata-only previews paint a real
-          // frame on browsers that otherwise leave the video surface blank.
-          if (!userStarted && Number.isFinite(video.duration) && video.duration > 0) {
-            video.currentTime = Math.min(0.1, video.duration / 2);
-          }
-        }}
-        onLoadedData={() => setLoading(false)}
-        onCanPlay={() => setLoading(false)}
-        onError={() => { setLoading(false); setError("Playback couldn’t start. Retry or prepare a lighter copy."); }}
-        className="block h-auto w-full data-[presentation=preview]:max-h-[70dvh] data-[presentation=preview]:w-auto data-[presentation=preview]:max-w-full" data-oid="b69f4b6474"
+        muted loop controls={Boolean(localSource)} playsInline preload="none"
+        className="block h-auto w-full data-[presentation=preview]:max-h-[70dvh] data-[presentation=preview]:w-auto data-[presentation=preview]:max-w-full" data-oid="6cd432577d"
       />
       {!requested && (
-        <div className="group pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-ds-md p-ds-lg" data-oid="9311f6d41a">
-          <button type="button" onClick={start} className="ds-button ds-button-secondary pointer-events-auto size-14 rounded-full bg-background/80 p-ds-md" aria-label={`Play ${title}`} data-oid="c40ff02c50"><Play aria-hidden="true" className="size-5" data-oid="b77a6ac18f" /></button>
-          <button type="button" onClick={() => { setUserStarted(true); setRequested(true); setOptimize(true); }} className="ds-button ds-button-secondary pointer-events-auto absolute bottom-ds-md bg-background/90 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100" data-oid="5c6aa10bd6">Prepare lighter 1080p copy</button>
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-ds-lg" data-oid="b333a7c019">
+          <button type="button" onClick={() => start()} className="ds-button ds-button-secondary pointer-events-auto size-14 rounded-full bg-background/80 p-ds-md" aria-label={`Play ${title}`} data-oid="a08d59cc1c"><Play aria-hidden="true" className="size-5" data-oid="e5e974e8f2" /></button>
         </div>
       )}
-      {loading && !error && (
-        <div role="status" className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-ds-md bg-muted p-ds-lg" data-oid="d6844bcd75" data-oid-text-editable="false" data-oid-text-source="element:p|expression:ed511b141ae9">
-          <p className="type-caption text-center text-muted-foreground" data-oid="c7f9aee060">{optimize ? `Preparing 1080p copy… ${progress}%` : "Loading video…"}</p>
-          {optimize && <><p className="type-caption text-center text-muted-foreground" data-oid="cdc5131751">One-time conversion on this device. This may take a while.</p><button type="button" onClick={() => { setOptimize(false); setRequested(false); setLoading(false); }} className="ds-button ds-button-secondary pointer-events-auto" data-oid="7fe767bfe3">Cancel preparation</button></>}
+      {loading && !problem && (
+        <div role="status" aria-live="polite" className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-ds-md bg-background/80 p-ds-lg" data-oid="14f8d66856" data-oid-text-editable="false" data-oid-text-source="element:p|expression:e09acf2e90da|expression:4a0bef8188be">
+          <p className="type-caption text-center text-foreground" data-oid="894482b101">{preparing ? phase === "encoding" ? `Preparing lighter 1080p video… ${progress}%` : phase === "buffering" ? "Buffering the complete video…" : "Checking the playback copy…" : "Restoring playback…"}</p>
+          {preparing && phase === "encoding" && <p className="type-caption text-center text-muted-foreground" data-oid="014d9a7ed3">Prepared once on this device, then reused for playback.</p>}
+          {preparing && <button type="button" onClick={() => { setRequested(false); setPreparing(false); }} className="ds-button ds-button-secondary pointer-events-auto" data-oid="43d2134b2c">Cancel loading</button>}
         </div>
       )}
-      {error && (
-        <div role="alert" className="absolute inset-0 flex flex-col items-center justify-center gap-ds-md bg-muted p-ds-lg" data-oid="c12ed555c6">
-          <p className="type-caption text-center text-muted-foreground" data-oid="b6776cd5c5">{error}</p>
-          <button type="button" onClick={start} className="ds-button ds-button-secondary" data-oid="30947094ee">Retry playback</button>
-          <button type="button" onClick={() => { setOptimize(true); setAttempt((value) => value + 1); }} className="ds-button ds-button-secondary" data-oid="19246a345c">Prepare lighter 1080p copy</button>
+      {player.blocked && !loading && !problem && (
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-ds-lg" data-oid="5c4857fe14">
+          <button type="button" onClick={() => { void player.videoRef.current?.play().catch(() => {}); }} className="ds-button ds-button-secondary pointer-events-auto bg-background/90" data-oid="9475ec9b01"><Play aria-hidden="true" className="size-5" data-oid="f0c3c0644d" />Play video</button>
+        </div>
+      )}
+      {problem && (
+        <div role="alert" className="absolute inset-0 flex flex-col items-center justify-center gap-ds-md bg-muted p-ds-lg" data-oid="ca430321f3">
+          <p className="type-caption text-center text-muted-foreground" data-oid="2fd8fc6f18">{problem}</p>
+          <button type="button" onClick={() => start()} className="ds-button ds-button-secondary" data-oid="f60cb14885">Retry playback</button>
+          <button type="button" onClick={() => start(true)} className="ds-button ds-button-secondary" data-oid="aa00a78cb2">Rebuild lighter 1080p copy</button>
         </div>
       )}
     </div>

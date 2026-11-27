@@ -57,15 +57,15 @@ export function VideoProjectDetailView({ title, notes, preview }: { title: strin
   const detail = projectDetails[title];
 
   return (
-    <article className="p-ds-lg md:p-ds-2xl 2xl:p-ds-3xl" data-oid="d5231743c4" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="element:div|expression:2f588444efe3|element:footer">
-      <div className="grid items-center gap-ds-xl lg:grid-cols-12 lg:gap-ds-2xl 2xl:gap-ds-3xl" data-oid="34fd5f1db7" data-oid-text-editable="false" data-oid-text-source="expression:91bfa9488875|element:div">
+    <article className="p-ds-lg md:p-ds-2xl 2xl:p-ds-3xl" data-oid="d5231743c4" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="element:div|expression:15793b881334|element:footer">
+      <div className="grid items-center gap-ds-xl lg:grid-cols-12 lg:gap-ds-2xl 2xl:gap-ds-3xl" data-oid="34fd5f1db7" data-oid-text-editable="false" data-oid-text-source="expression:40881e67fdf3|element:div">
         {preview && (
           <figure aria-label={`${title} full project preview`} className="min-w-0 overflow-hidden rounded-md border border-border bg-card lg:col-span-7" data-oid="d197594176">
             <div className="flex min-w-0 items-center justify-center bg-background" data-oid="17c88b4b85">{preview}</div>
             <figcaption className="type-caption border-t border-border px-ds-lg py-ds-md uppercase text-muted-foreground" data-oid="7c2e755f42">01 / Full project preview</figcaption>
           </figure>
         )}
-        <div data-has-preview={Boolean(preview)} className="min-w-0 lg:col-span-12 lg:data-[has-preview=true]:col-span-5" data-oid="9ceeed0409" data-oid-text-editable="false" data-oid-text-source="element:div|expression:1f3c02366bd0">
+        <div data-has-preview={Boolean(preview)} className="min-w-0 lg:col-span-12 lg:data-[has-preview=true]:col-span-5" data-oid="9ceeed0409" data-oid-text-editable="false" data-oid-text-source="element:div|expression:81abd5b1ca4b">
           <div className="max-w-3xl" style={{ "--accent": "var(--foreground)" } as CSSProperties} data-oid="9bad206645">{notes}</div>
           {detail && <p className="type-caption mt-ds-xl flex items-center gap-ds-md uppercase text-muted-foreground" data-oid="802375e5c1"><ArrowDown className="size-4 shrink-0" aria-hidden="true" data-oid="6cbf1b0592" />Explore the thinking behind the work</p>}
         </div>

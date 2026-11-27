@@ -12,7 +12,7 @@ type Job = {
 
 const jobs = new Map<string, Job>();
 // Increment this when changing encoding settings; never reuse an older encode.
-const CACHE = "fizzy-h264-1080p30-4mbps-v1";
+const CACHE = "fizzy-h264-1080p30-4mbps-v2";
 const cachedSources = new Map<string, Promise<string | undefined>>();
 
 /** Cache lookup only: never downloads or transcodes the original source. */
@@ -37,8 +37,12 @@ export function readCached1080pVideo(src: string) {
 
 /** One real encode per browser, shared by the carousel and enlarged preview.
  * Only the smaller finished MP4 is retained, not the full-resolution source. */
-export function prepare1080pVideo(src: string) {
+export function prepare1080pVideo(src: string, rebuild = false) {
   const absoluteSource = new URL(src, document.baseURI).href;
+  if (rebuild) {
+    jobs.get(absoluteSource)?.cancel();
+    cachedSources.delete(absoluteSource);
+  }
   const existing = jobs.get(absoluteSource);
   if (existing) return existing;
 
@@ -46,8 +50,11 @@ export function prepare1080pVideo(src: string) {
   const job: Job = { ready: Promise.resolve(""), progress: 0, listeners, cancel: () => {} };
   job.ready = (async () => {
     let cancelled = false;
-    job.cancel = () => { cancelled = true; };
-    const cached = await readCached1080pVideo(src);
+    job.cancel = () => {
+      cancelled = true;
+      if (jobs.get(absoluteSource) === job) jobs.delete(absoluteSource);
+    };
+    const cached = rebuild ? undefined : await readCached1080pVideo(src);
     if (cancelled) throw new Error("Video preparation cancelled.");
     if (cached) return cached;
     let cache: Cache | undefined;
@@ -71,7 +78,10 @@ export function prepare1080pVideo(src: string) {
         else if (buffer?.byteLength) resolve(new Blob([buffer], { type: "video/mp4" }));
         else reject(new Error("The optimized video is empty."));
       };
-      job.cancel = () => finish(new Error("Video preparation cancelled."));
+      job.cancel = () => {
+        if (jobs.get(absoluteSource) === job) jobs.delete(absoluteSource);
+        finish(new Error("Video preparation cancelled."));
+      };
       const resetTimeout = () => {
         window.clearTimeout(timeout);
         timeout = window.setTimeout(() => finish(new Error("Video preparation timed out. Please retry.")), 120000);
@@ -100,7 +110,7 @@ export function prepare1080pVideo(src: string) {
     cachedSources.set(absoluteSource, Promise.resolve(url));
     return url;
   })().catch((error: unknown) => {
-    jobs.delete(absoluteSource);
+    if (jobs.get(absoluteSource) === job) jobs.delete(absoluteSource);
     throw error;
   }).finally(() => { listeners.clear(); });
   jobs.set(absoluteSource, job);
