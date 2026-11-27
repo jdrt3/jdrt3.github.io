@@ -156,7 +156,7 @@ export function GraphicProjectDetailView({ title, notes, preview }: { title: str
           <p className="type-caption uppercase text-accent" data-oid="ac900ef2db">Have something in mind?</p>
           <h3 className="type-heading mt-ds-md" data-oid="5e053b8c67">Let’s give your idea a form.</h3>
         </div>
-        <a href={`mailto:hello@johnartie.work?subject=${encodeURIComponent(`Let's make something like ${title}`)}`} className="ds-button ds-button-primary gap-ds-xl whitespace-normal text-left" data-oid="71448356ff">Let’s make something together <ArrowUpRight className="size-5 shrink-0" aria-hidden="true" data-oid="f48fc8f3dd" /></a>
+        <a href={`mailto:johndartisan@gmail.com?subject=${encodeURIComponent(`Let's make something like ${title}`)}`} className="ds-button ds-button-primary gap-ds-xl whitespace-normal text-left" data-oid="71448356ff">Let’s make something together <ArrowUpRight className="size-5 shrink-0" aria-hidden="true" data-oid="f48fc8f3dd" /></a>
       </footer>
     </article>
   );

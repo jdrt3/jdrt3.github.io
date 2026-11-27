@@ -18,8 +18,8 @@ function refresh() {
 /** One observer for all media. Intersection includes horizontal carousel
  * clipping, tab visibility, and the native dialog's top layer. */
 export function observeMediaVisibility(element: Element, notify: (active: boolean) => void) {
-  if (!intersection) {
-    intersection = new IntersectionObserver((entries) => {
+  if (!dialogs) {
+    intersection = typeof IntersectionObserver === "undefined" ? undefined : new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         const watch = watches.get(entry.target);
         if (watch) watch.intersecting = entry.isIntersecting && entry.intersectionRatio > 0;
@@ -27,13 +27,14 @@ export function observeMediaVisibility(element: Element, notify: (active: boolea
       refresh();
     }, { threshold: [0, 0.05] });
     dialogs = new MutationObserver(refresh);
-    dialogs.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] });
+    dialogs.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"], childList: true });
     document.addEventListener("visibilitychange", refresh);
     window.addEventListener("pageshow", refresh);
   }
-  watches.set(element, { intersecting: false, active: false, notify });
+  watches.set(element, { intersecting: !intersection, active: false, notify });
   notify(false);
-  intersection.observe(element);
+  intersection?.observe(element);
+  if (!intersection) refresh();
   return () => {
     intersection?.unobserve(element);
     watches.delete(element);

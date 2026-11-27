@@ -18,7 +18,14 @@ export default function Index() {
   const content = useRef<HTMLElement>(null)
   const reveal = useCallback(() => {
     setLoading(false)
-    requestAnimationFrame(() => content.current?.focus({ preventScroll: true }))
+    requestAnimationFrame(() => {
+      content.current?.focus({ preventScroll: true })
+      // Honor shared section links after the loader releases the scroll lock.
+      try {
+        const id = decodeURIComponent(window.location.hash.slice(1))
+        if (id) document.getElementById(id)?.scrollIntoView({ block: "start" })
+      } catch { /* A malformed fragment should not interrupt entry. */ }
+    })
   }, [])
 
   return (

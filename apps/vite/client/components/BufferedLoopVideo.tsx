@@ -70,15 +70,27 @@ export function BufferedLoopVideo({ src, title, presentation = "carousel", descr
       setRequested(true);
       return;
     }
-    // Observe the section, not a horizontally clipped carousel item, so the
-    // copies can be ready before the viewer scrolls or swipes to any clip.
-    const observer = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
+    // Warm the current and nearby slides only when their section approaches.
+    // Separate roots account for both document and horizontal clipping.
+    let nearSection = false;
+    let nearSlide = false;
+    const request = () => {
+      if (!nearSection || !nearSlide) return;
       setRequested(true);
-      observer.disconnect();
-    }, { rootMargin: "100% 0px" });
-    observer.observe(frame.closest("section") || frame);
-    return () => observer.disconnect();
+      sectionObserver.disconnect();
+      slideObserver.disconnect();
+    };
+    const sectionObserver = new IntersectionObserver((entries) => {
+      nearSection = entries.some((entry) => entry.isIntersecting);
+      request();
+    }, { rootMargin: "50% 0px" });
+    const slideObserver = new IntersectionObserver((entries) => {
+      nearSlide = entries.some((entry) => entry.isIntersecting);
+      request();
+    }, { root: frame.closest(".sol-project-carousel"), rootMargin: "0px 50%" });
+    sectionObserver.observe(frame.closest("section") || frame);
+    slideObserver.observe(frame);
+    return () => { sectionObserver.disconnect(); slideObserver.disconnect(); };
   }, [presentation]);
 
   useEffect(() => {
@@ -150,7 +162,7 @@ export function BufferedLoopVideo({ src, title, presentation = "carousel", descr
   const loading = preparing || (Boolean(localSource) && player.buffering);
 
   return (
-    <div ref={frameRef} data-preload-motion-src={presentation === "carousel" ? src : undefined} data-presentation={presentation} style={{ aspectRatio: presentation === "carousel" ? aspectRatio : undefined }} className="relative w-full overflow-hidden rounded-md bg-muted data-[presentation=preview]:flex data-[presentation=preview]:max-h-[70dvh] data-[presentation=preview]:items-center data-[presentation=preview]:justify-center data-[presentation=preview]:bg-background" data-oid="58096aa0b3" data-oid-component-root="true" data-oid-text-editable="false" data-oid-text-source="element:video|expression:2ae019272de5|expression:9b5e9c565b14|expression:aac49b75b314" data-oid-style-dynamic="aspectRatio">
+    <div ref={frameRef} data-preload-motion-src={presentation === "carousel" ? src : undefined} data-presentation={presentation} style={{ aspectRatio: presentation === "carousel" ? aspectRatio : undefined }} className="relative w-full overflow-hidden rounded-md bg-muted data-[presentation=preview]:flex data-[presentation=preview]:max-h-[70dvh] data-[presentation=preview]:items-center data-[presentation=preview]:justify-center data-[presentation=preview]:bg-background" data-oid="58096aa0b3" data-oid-component-root="true" data-oid-text-editable="false" data-oid-text-source="element:video|expression:2ae019272de5|expression:9b5e9c565b14|expression:603630bd09cb" data-oid-style-dynamic="aspectRatio">
       <video
         ref={player.videoRef}
         aria-label={title}
@@ -174,10 +186,11 @@ export function BufferedLoopVideo({ src, title, presentation = "carousel", descr
         </div>
       )}
       {problem && (
-        <div role="alert" className="absolute inset-0 flex flex-col items-center justify-center gap-ds-md bg-muted p-ds-lg" data-oid="ca430321f3">
+        <div role="alert" className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-ds-md bg-muted p-ds-lg" data-oid="ca430321f3">
           <p className="type-caption text-center text-muted-foreground" data-oid="2fd8fc6f18">{problem}</p>
-          <button type="button" onClick={() => start()} className="ds-button ds-button-secondary" data-oid="f60cb14885">Retry playback</button>
-          <button type="button" onClick={() => start(true)} className="ds-button ds-button-secondary" data-oid="aa00a78cb2">Rebuild lighter 720p copy</button>
+          <button type="button" onClick={() => start()} className="ds-button ds-button-secondary pointer-events-auto" data-oid="f60cb14885">Retry playback</button>
+          <button type="button" onClick={() => start(true)} className="ds-button ds-button-secondary pointer-events-auto" data-oid="aa00a78cb2">Rebuild lighter 720p copy</button>
+          <a href={src} target="_blank" rel="noopener noreferrer" className="ds-button ds-button-secondary pointer-events-auto" data-oid="0095790808">Open original video</a>
         </div>
       )}
     </div>

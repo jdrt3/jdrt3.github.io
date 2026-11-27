@@ -84,11 +84,13 @@ export function prepare1080pVideo(src: string, rebuild = false) {
       const blob = await new Promise<Blob>((resolve, reject) => {
         const worker = new Worker(new URL("./makeItFizzy.worker.ts", import.meta.url), { type: "module" });
         let timeout: ReturnType<typeof setTimeout> | undefined;
+        let deadline: ReturnType<typeof setTimeout> | undefined;
         let settled = false;
         const finish = (error?: Error, buffer?: ArrayBuffer) => {
           if (settled) return;
           settled = true;
           clearTimeout(timeout);
+          clearTimeout(deadline);
           worker.terminate();
           stopWorker = undefined;
           if (error) reject(error);
@@ -112,6 +114,9 @@ export function prepare1080pVideo(src: string, rebuild = false) {
         worker.onerror = () => finish(new Error("This browser couldn’t prepare the lighter video."));
         worker.onmessageerror = () => finish(new Error("Video preparation was interrupted."));
         resetTimeout();
+        // Progress messages cannot keep a broken encode (and all clips queued
+        // behind it) alive indefinitely. Fall back to the original on failure.
+        deadline = setTimeout(() => finish(new Error("Video preparation exceeded its time budget.")), 120_000);
         worker.postMessage({ src: absoluteSource });
       });
       if (cancelled) throw new Error("Video preparation cancelled.");

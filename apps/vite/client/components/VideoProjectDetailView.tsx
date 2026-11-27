@@ -57,7 +57,7 @@ export function VideoProjectDetailView({ title, notes, preview }: {title: string
   const detail = projectDetails[title];
 
   return (
-    <article className="p-ds-lg md:p-ds-2xl 2xl:p-ds-3xl" data-oid="d5231743c4" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="element:div|expression:15793b881334|element:footer">
+    <article className="p-ds-lg md:p-ds-2xl 2xl:p-ds-3xl" data-oid="d5231743c4" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="element:div|expression:b1dd2a77a02e|element:footer">
       <div className="grid items-center gap-ds-xl lg:grid-cols-12 lg:gap-ds-2xl 2xl:gap-ds-3xl" data-oid="34fd5f1db7" data-oid-text-editable="false" data-oid-text-source="expression:40881e67fdf3|element:div">
         {preview &&
         <figure aria-label={`${title} full project preview`} className="min-w-0 overflow-hidden rounded-md border border-border bg-card lg:col-span-7" data-oid="d197594176">
@@ -93,7 +93,7 @@ export function VideoProjectDetailView({ title, notes, preview }: {title: string
           <p className="type-caption uppercase text-primary" data-oid="9863d9402d">Have something in mind?</p>
           <h3 className="type-heading mt-ds-md" data-oid="ec810256c5">Let’s bring your story to life.</h3>
         </div>
-        <a href={`mailto:hello@johnartie.work?subject=${encodeURIComponent(`Let's make something like ${title}`)}`} className="ds-button ds-button-primary gap-ds-xl whitespace-normal text-left" data-oid="0947e4c2d0">Let’s make something together <ArrowUpRight className="size-5 shrink-0" aria-hidden="true" data-oid="0225e146f6" /></a>
+        <a href={`mailto:johndartisan@gmail.com?subject=${encodeURIComponent(`Let's make something like ${title}`)}`} className="ds-button ds-button-primary gap-ds-xl whitespace-normal text-left" data-oid="0947e4c2d0">Let’s make something together <ArrowUpRight className="size-5 shrink-0" aria-hidden="true" data-oid="0225e146f6" /></a>
       </footer>
     </article>);
 

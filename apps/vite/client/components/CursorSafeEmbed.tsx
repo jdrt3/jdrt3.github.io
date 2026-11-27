@@ -1,5 +1,5 @@
 import { cloneElement, useEffect, useRef, useState, type IframeHTMLAttributes, type ReactElement } from "react";
-import { Play } from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
 import { observeMediaVisibility } from "../lib/mediaVisibility";
 import { setEmbeddedPlayerActive } from "../lib/performanceBudget";
 
@@ -16,6 +16,9 @@ export function CursorSafeEmbed({ children, className = "relative h-full w-full"
   const [controls, setControls] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [playbackRequested, setPlaybackRequested] = useState(false);
+  const [iframeReady, setIframeReady] = useState(false);
+  const [slow, setSlow] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const frame = useRef<HTMLDivElement>(null);
   const protectedPreview = desktop && !controls;
 
@@ -65,10 +68,28 @@ export function CursorSafeEmbed({ children, className = "relative h-full w-full"
     if (loaded && controls) frame.current?.querySelector("iframe")?.focus({ preventScroll: true });
   }, [controls, loaded]);
 
+  useEffect(() => {
+    setIframeReady(false);
+    setSlow(false);
+  }, [loaded, children.props.src, attempt]);
+
+  useEffect(() => {
+    if (!loaded || iframeReady) return;
+    const timeout = window.setTimeout(() => setSlow(true), 12_000);
+    return () => window.clearTimeout(timeout);
+  }, [loaded, iframeReady, attempt]);
+
   return (
-    <div ref={frame} className={`isolate ${className}`} onPointerLeave={() => setControls(false)} data-oid="7028f25a0f" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-callsite-editable="true" data-oid-text-editable="false" data-oid-text-source="element:div|expression:c5f49b3780b3|expression:de2a4e4ec37a" data-oid-classname-dynamic="true">
+    <div ref={frame} className={`isolate ${className}`} onPointerLeave={() => setControls(false)} data-oid="7028f25a0f" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-callsite-editable="true" data-oid-text-editable="false" data-oid-text-source="element:div|expression:c5f49b3780b3|expression:de2a4e4ec37a|expression:231de8ca1b32|expression:69fda4408b50" data-oid-classname-dynamic="true">
       <div className="h-full w-full" style={{ pointerEvents: protectedPreview ? "none" : "auto" }} data-oid="eb2a7b2079" data-oid-callsite-deletable="true" data-oid-callsite-editable="true" data-oid-style-dynamic="pointerEvents">
-        {loaded && cloneElement(children, { loading: "eager", tabIndex: protectedPreview ? -1 : (children.props.tabIndex ?? 0) })}
+        {loaded && cloneElement(children, {
+          key: attempt,
+          loading: "eager",
+          referrerPolicy: "strict-origin-when-cross-origin",
+          tabIndex: protectedPreview ? -1 : (children.props.tabIndex ?? 0),
+          onLoad: (event) => { setIframeReady(true); setSlow(false); children.props.onLoad?.(event); },
+          onError: (event) => { setSlow(true); children.props.onError?.(event); },
+        })}
       </div>
       {(!loaded || protectedPreview) && (
         <button
@@ -92,6 +113,17 @@ export function CursorSafeEmbed({ children, className = "relative h-full w-full"
           className="ds-button ds-button-secondary absolute left-ds-md top-ds-md z-10 gap-ds-sm"
           title="Return to preview mode with the custom cursor. Playback is not interrupted." data-oid="300234e924" data-oid-callsite-deletable="true" data-oid-callsite-editable="true"
         >Keep custom cursor</button>
+      )}
+      {(controls || slow || (!desktop && loaded)) && children.props.src && (
+        <a href={children.props.src} target="_blank" rel="noopener noreferrer" aria-label={`Open ${children.props.title || "video"} in a new tab`} className="ds-button ds-button-secondary absolute right-ds-md top-ds-md z-10 gap-ds-sm bg-background/90" data-oid="8399ca7514" data-oid-callsite-deletable="true" data-oid-callsite-editable="true">
+          Open video <ArrowUpRight aria-hidden="true" className="size-4" data-oid="e90e2cfe74" data-oid-callsite-deletable="true" data-oid-callsite-editable="true" />
+        </a>
+      )}
+      {slow && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-wrap items-center justify-center gap-ds-md border-t border-border bg-background/95 p-ds-md" data-oid="592bb515d0" data-oid-callsite-deletable="true" data-oid-callsite-editable="true">
+          <p role="status" className="type-caption text-center text-muted-foreground" data-oid="c61b1de912" data-oid-callsite-deletable="true" data-oid-callsite-editable="true">Player taking too long? Retry or open the video in a new tab.</p>
+          <button type="button" onClick={() => { setSlow(false); setIframeReady(false); setAttempt((value) => value + 1); }} className="ds-button ds-button-secondary pointer-events-auto" data-oid="77b5e1a9ac" data-oid-callsite-deletable="true" data-oid-callsite-editable="true">Retry player</button>
+        </div>
       )}
     </div>
   );

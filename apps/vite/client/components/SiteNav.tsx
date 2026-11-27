@@ -7,11 +7,14 @@ export function SiteNav() {
   const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const close = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {setMenuOpen(false);menuButton.current?.focus();}
+      if (event.key === "Escape" && menuOpen && !document.querySelector("dialog[open]")) {
+        setMenuOpen(false);
+        menuButton.current?.focus();
+      }
     };
     document.addEventListener("keydown", close);
     return () => document.removeEventListener("keydown", close);
-  }, []);
+  }, [menuOpen]);
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 text-foreground backdrop-blur-md" data-oid="f845286a03" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="element:div|expression:6c27c377ad14">
       <div className="mx-auto flex max-w-[2400px] items-center justify-between gap-ds-lg px-ds-lg py-ds-lg sm:px-ds-xl lg:px-ds-2xl 2xl:px-ds-3xl" data-oid="6a4fcaa057">
