@@ -139,7 +139,7 @@ export function PortfolioLoader({ onReady }: { onReady: () => void }) {
             className="h-ds-sm w-full overflow-hidden rounded-sm bg-muted" data-oid="60ed3b18ae"
           >
             <div
-              className="h-full w-full origin-left bg-primary transition-transform duration-300 motion-reduce:transition-none"
+              className="h-full w-full origin-left bg-[#5e00ff] transition-transform duration-300 motion-reduce:transition-none"
               style={{ transform: `scaleX(${progress / 100})` }} data-oid="b54c330f5b" data-oid-style-dynamic="transform"
             />
           </div>
