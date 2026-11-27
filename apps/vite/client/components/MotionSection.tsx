@@ -25,11 +25,11 @@ export function MotionSection() {
         </div>
         <div className="mt-ds-xl grid items-end gap-ds-lg lg:grid-cols-12" data-oid="df4e0c3088">
           <h2 ref={titleEffect.ref} data-neon-active={titleEffect.active} className="sol-neon-title type-heading min-w-0 lg:col-span-8 lg:font-display lg:text-display lg:font-extrabold lg:tracking-[var(--text-display--letter-spacing)]" data-oid="c2b4287674">{"MOTION DESIGN"}<span className="text-secondary" data-oid="34c5918632">.</span><NeonTitleLayers effect={titleEffect} /></h2>
-          <p className="type-body max-w-md text-foreground/80 lg:col-span-4" data-oid="9e63f39c6b">An idea is a good start. Giving it a life of its own? That's where the fun begins. A little rhythm goes a long way.</p>
+          <p className="type-body max-w-md text-foreground/80 lg:col-span-4" data-oid="9e63f39c6b">{"Sometimes the posters and images we see are just not enough. Sometimes I want them to move. I want them to look like eye candy on a time-square billboard"}</p>
         </div>
 
         <div className="mt-ds-xl flex flex-col items-start justify-between gap-ds-md sm:flex-row sm:items-center" data-oid="6ce9949922">
-          <p className="type-caption uppercase text-foreground/80" data-oid="c589ee1ade">04 projects / Click a title for preview + notes</p>
+          <p className="type-caption uppercase text-foreground/80" data-oid="c589ee1ade">{"Everything you see here moves and could be seen on a Time-square billboard."}</p>
           <div className="flex shrink-0 self-end gap-ds-sm sm:self-auto" data-oid="c93105130e">
             <button type="button" aria-label="Previous motion design projects" aria-controls="motion-projects" disabled={!carousel.canGoBack} onClick={() => carousel.move(-1)} className="ds-button ds-button-secondary size-12 shrink-0 rounded-full border-foreground/50 bg-transparent p-ds-sm text-foreground hover:border-foreground hover:bg-foreground hover:text-accent focus-visible:outline-foreground" data-oid="b02f6241ad"><ArrowLeft className="size-5" aria-hidden="true" data-oid="789feed8d0" /></button>
             <button type="button" aria-label="Next motion design projects" aria-controls="motion-projects" disabled={!carousel.canGoForward} onClick={() => carousel.move(1)} className="ds-button ds-button-secondary size-12 shrink-0 rounded-full border-foreground/50 bg-transparent p-ds-sm text-foreground hover:border-foreground hover:bg-foreground hover:text-accent focus-visible:outline-foreground" data-oid="6937cd239d"><ArrowRight className="size-5" aria-hidden="true" data-oid="d63ed2cd8b" /></button>

@@ -19,7 +19,7 @@ export function GraphicSection() {
         </div>
         <div className="mt-ds-xl grid items-end gap-ds-lg lg:grid-cols-12" data-oid="0bb9905c39">
           <h2 id="graphic-heading" ref={titleEffect.ref} data-neon-active={titleEffect.active} className="sol-neon-title type-heading min-w-0 lg:col-span-8 lg:font-display lg:text-display lg:font-extrabold lg:tracking-[var(--text-display--letter-spacing)]" data-oid="bd0d856cd7">GRAPHIC DESIGN<span className="text-accent-foreground/50" data-oid="d9af40e2f8" style={{ color: "#3d63ff" }}>.</span><NeonTitleLayers effect={titleEffect} /></h2>
-          <p className="type-body max-w-md text-accent-foreground/80 lg:col-span-4" data-oid="e4127fc163">Strong type. Clear ideas. A little unexpected energy. Visual identities and graphic stories made to leave an impression.</p>
+          <p className="type-body max-w-md text-accent-foreground/80 lg:col-span-4" data-oid="e4127fc163">{"But of course, as someone who likes things that move and have life - sometimes it's also nice to have something hung up on your wall. Maybe the future will someday have holographic posters."}</p>
         </div>
         <div className="mt-ds-xl" data-oid="56a2936935">
           <p className="type-caption uppercase text-accent-foreground/80" data-oid="559e526b32">18 projects / Click a project name for preview + notes</p>

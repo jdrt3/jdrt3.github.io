@@ -16,7 +16,7 @@ export function VerticalReelsCarousel() {
         <div data-oid="a7b3ac50b5">
           
           <h3 id="vertical-reels-title" className="type-heading text-foreground" data-oid="ee54f97b84">Small screen. Full story.</h3>
-          <p className="type-body mt-ds-sm text-foreground/70" data-oid="447944ad27">Vertical reels with a little more stopping power.</p>
+          <p className="type-body mt-ds-sm text-foreground/70" data-oid="447944ad27">{"A collection of vertical short-form content I worked on."}</p>
         </div>
         <div className="flex items-center gap-ds-lg" data-oid="8e1dc36e7d">
           

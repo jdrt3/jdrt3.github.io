@@ -11,12 +11,12 @@ export function Hero() {
       <div className="mx-auto max-w-[2400px] px-ds-lg pt-ds-xl sm:px-ds-xl lg:px-ds-2xl lg:pt-ds-2xl 2xl:px-ds-3xl" data-oid="a6a2c76b97">
         <div className="flex flex-wrap items-center justify-between gap-ds-md" data-oid="d65040baf1">
           <p className="type-caption flex items-center gap-ds-sm uppercase text-muted-foreground" data-oid="ddb776c692"><span aria-hidden="true" className="size-2 rounded-full bg-primary" data-oid="949557a32f" style={{ backgroundColor: "#5e00ff" }} />Independent creative / John The Artisan</p>
-          <p className="type-caption hidden uppercase text-muted-foreground sm:block" data-oid="4d4db62260">A little intention. A lot of soul.</p>
+          
         </div>
         <div className="grid items-end gap-ds-xl pb-ds-xl pt-ds-xl lg:grid-cols-12 lg:pb-ds-2xl" data-oid="caaa798bbe">
           <h1 className="type-heading md:font-display md:text-display md:font-extrabold md:tracking-[var(--text-display--letter-spacing)] lg:col-span-9" data-oid="d70014f1ab">{"\"AND HE SAW THAT"}<br data-oid="ec819b8bc1" />{"IT WAS "}<span className="text-primary" data-oid="a9e32e6843" style={{ color: "#5e00ff" }}>{"GOOD.\""}</span></h1>
           <div className="flex flex-col items-start gap-ds-lg lg:col-span-3 lg:pb-ds-sm" data-oid="4ee0ebdac0">
-            <p className="type-body max-w-xs text-muted-foreground" data-oid="a8623911da" style={{ fontSize: "23px" }}>Video editor. Motion designer. Visual storyteller. Turning good ideas into things you can’t ignore.</p>
+            <p className="type-body max-w-xs text-muted-foreground" data-oid="a8623911da" style={{ fontSize: "23px" }}>{"I'm the Swiss Army Knife that will go the extra mile for the dreams you haven't built yet."}</p>
             
           </div>
         </div>
