@@ -150,7 +150,7 @@ export function BufferedLoopVideo({ src, title, presentation = "carousel", descr
   const loading = preparing || (Boolean(localSource) && player.buffering);
 
   return (
-    <div ref={frameRef} data-presentation={presentation} style={{ aspectRatio: presentation === "carousel" ? aspectRatio : undefined }} className="relative w-full overflow-hidden rounded-md bg-muted data-[presentation=preview]:flex data-[presentation=preview]:max-h-[70dvh] data-[presentation=preview]:items-center data-[presentation=preview]:justify-center data-[presentation=preview]:bg-background" data-oid="58096aa0b3" data-oid-component-root="true" data-oid-text-editable="false" data-oid-text-source="element:video|expression:2ae019272de5|expression:9b5e9c565b14|expression:aac49b75b314" data-oid-style-dynamic="aspectRatio">
+    <div ref={frameRef} data-preload-motion-src={presentation === "carousel" ? src : undefined} data-presentation={presentation} style={{ aspectRatio: presentation === "carousel" ? aspectRatio : undefined }} className="relative w-full overflow-hidden rounded-md bg-muted data-[presentation=preview]:flex data-[presentation=preview]:max-h-[70dvh] data-[presentation=preview]:items-center data-[presentation=preview]:justify-center data-[presentation=preview]:bg-background" data-oid="58096aa0b3" data-oid-component-root="true" data-oid-text-editable="false" data-oid-text-source="element:video|expression:2ae019272de5|expression:9b5e9c565b14|expression:aac49b75b314" data-oid-style-dynamic="aspectRatio">
       <video
         ref={player.videoRef}
         aria-label={title}
