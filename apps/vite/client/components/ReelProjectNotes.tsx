@@ -2,7 +2,7 @@
 export function RedBullNotes() {
   return (
     <>
-      <p className="type-caption mt-ds-xl uppercase" data-oid="499feae70a">Video editing / Burnning concept</p>
+      <p className="type-caption mt-ds-xl uppercase" data-oid="499feae70a" style={{ fontFamily: "Montserrat" }}>Video editing / Burnning concept</p>
       <h2 id="project-title" className="type-heading mt-ds-md" data-oid="67e1de2834" style={{ fontSize: "64px", color: "#ff8000" }}>{"Red Bull Case Study"}</h2>
       <p id="project-description" className="type-body mt-ds-lg whitespace-pre-wrap text-accent/80" data-oid="74415939d2" style={{ fontSize: "24px", whiteSpace: "pre-wrap" }}>{"Out of the (insert number of case studies here) case studies that I've done for Burnning Concept, this one by far w was my most favorite episode I worked on.\n\nI proposed the idea of Case Studies to be a signature format that the agency could ride off of in terms of content. By delving onto the success stories of the big name brands that exist today, it allows us to tackle on what they did to succeed and present to what every brand could learn from (in this case) Red Bull."}</p>
       <dl className="my-ds-xl grid grid-cols-2 gap-ds-lg border-y border-accent/25 py-ds-lg" data-oid="4262e65faa">
