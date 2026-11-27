@@ -3,11 +3,11 @@ export function RedBullNotes() {
   return (
     <>
       <p className="type-caption mt-ds-xl uppercase" data-oid="499feae70a">Video editing / Burnning concept</p>
-      <h2 id="project-title" className="type-heading mt-ds-md" data-oid="67e1de2834" style={{ fontSize: "64px" }}>RedBull Case Study</h2>
-      <p id="project-description" className="type-body mt-ds-lg whitespace-pre-wrap text-accent/80" data-oid="74415939d2" style={{ fontSize: "24px" }}>{"Out of the (insert number of case studies here) case studies that I've done for Burnning Concept, this one by far w was my most favorite episode I worked on."}</p>
+      <h2 id="project-title" className="type-heading mt-ds-md" data-oid="67e1de2834" style={{ fontSize: "64px", color: "#ff8000" }}>{"Red Bull Case Study"}</h2>
+      <p id="project-description" className="type-body mt-ds-lg whitespace-pre-wrap text-accent/80" data-oid="74415939d2" style={{ fontSize: "24px", whiteSpace: "pre-wrap" }}>{"Out of the (insert number of case studies here) case studies that I've done for Burnning Concept, this one by far w was my most favorite episode I worked on.\n\nI proposed the idea of Case Studies to be a signature format that the agency could ride off of in terms of content. By delving onto the success stories of the big name brands that exist today, it allows us to tackle on what they did to succeed and present to what every brand could learn from (in this case) Red Bull."}</p>
       <dl className="my-ds-xl grid grid-cols-2 gap-ds-lg border-y border-accent/25 py-ds-lg" data-oid="4262e65faa">
-        <div data-oid="2673618673"><dt className="type-caption uppercase text-accent/65" data-oid="66103fbeae" style={{ fontFamily: "Montserrat", color: "#ff9f00", fontWeight: "700" }}>Format</dt><dd className="type-body mt-ds-xs whitespace-pre-wrap" data-oid="4a5fcafb97">Vertical reel / 9:16</dd></div>
-        <div data-oid="7f46159669"><dt className="type-caption uppercase text-accent/65" data-oid="6d565952fe" style={{ fontFamily: "Montserrat", color: "#ffa245", fontWeight: "700" }}>Tools used</dt><dd className="type-body mt-ds-xs whitespace-pre-wrap" data-oid="a684de030f" style={{ whiteSpace: "pre-wrap" }}>{"Premiere\nAfter Effects\nAffinity"}</dd></div>
+        <div data-oid="2673618673"><dt className="type-caption uppercase text-accent/65" data-oid="66103fbeae" style={{ fontFamily: "Montserrat", fontWeight: "700", color: "#ff8000" }}>Format</dt><dd className="type-body mt-ds-xs whitespace-pre-wrap" data-oid="4a5fcafb97">Vertical reel / 9:16</dd></div>
+        <div data-oid="7f46159669"><dt className="type-caption uppercase text-accent/65" data-oid="6d565952fe" style={{ fontFamily: "Montserrat", fontWeight: "700", color: "#ff8000" }}>Tools used</dt><dd className="type-body mt-ds-xs whitespace-pre-wrap" data-oid="a684de030f" style={{ whiteSpace: "pre-wrap" }}>{"Premiere\nAfter Effects\nAffinity"}</dd></div>
       </dl>
     </>);
 
