@@ -13,7 +13,7 @@ scope.onmessage = async ({ data }) => {
   let conversion: Conversion | undefined;
   try {
     if (!("VideoEncoder" in globalThis) || !("VideoDecoder" in globalThis)) {
-      throw new Error("1080p preparation isn’t supported in this browser. Try a current Chrome, Edge, or Safari browser.");
+      throw new Error("Video preparation isn’t supported in this browser.");
     }
     input = new Input({
       formats: ALL_FORMATS,
@@ -25,10 +25,11 @@ scope.onmessage = async ({ data }) => {
     const originalHeight = await track.getDisplayHeight();
     if (originalWidth <= 0 || originalHeight <= 0) throw new Error("The video dimensions couldn’t be read.");
 
-    // Full HD in either orientation: portrait stays portrait (1080 × 1920),
-    // landscape stays landscape (1920 × 1080), and smaller sources aren't enlarged.
-    const scale = Math.min(1, 1920 / Math.max(originalWidth, originalHeight),
-      1080 / Math.min(originalWidth, originalHeight));
+    // A substantially lighter HD copy: 720 × 1280 portrait or 1280 × 720
+    // landscape, without enlarging smaller sources. Decode fewer pixels on
+    // every loop, not merely a lower CSS display size.
+    const scale = Math.min(1, 1280 / Math.max(originalWidth, originalHeight),
+      720 / Math.min(originalWidth, originalHeight));
     const width = Math.max(2, Math.floor(originalWidth * scale / 2) * 2);
     const height = Math.max(2, Math.floor(originalHeight * scale / 2) * 2);
     const target = new BufferTarget();
@@ -46,7 +47,7 @@ scope.onmessage = async ({ data }) => {
         height,
         fit: "contain",
         frameRate: 30,
-        bitrate: 4_000_000,
+        bitrate: 1_500_000,
         keyFrameInterval: 1,
         forceTranscode: true,
         allowTransformationMetadata: false,

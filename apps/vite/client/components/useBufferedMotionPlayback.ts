@@ -27,6 +27,7 @@ export function useBufferedMotionPlayback(src: string, playback: boolean, retry:
     let lastFrames = -1;
     let lastMovement = performance.now();
     let lastFrame = performance.now();
+    let lastInput = -Infinity;
     let watchdog: ReturnType<typeof setInterval> | undefined;
     setBuffering(playback);
     setBlocked(false);
@@ -138,11 +139,21 @@ export function useBufferedMotionPlayback(src: string, playback: boolean, retry:
     function onPause() {
       if (systemPause) { systemPause = false; return; }
       if (recovering || !visible || video!.ended) return;
-      wanted = false;
-      setBuffering(false);
-      stopWatchdog();
-      pressure();
+      // load(), a decoder reset or a browser lifecycle pause isn't a viewer
+      // pause. Those must not silently disable the next automatic play.
+      if (performance.now() - lastInput < 1000) {
+        wanted = false;
+        setBuffering(false);
+        stopWatchdog();
+        pressure();
+      } else if (wanted) play();
     }
+    function onInput(event: Event) {
+      if (!event.isTrusted) return;
+      if (event instanceof KeyboardEvent && ![" ", "k", "K", "Enter", "MediaPlayPause"].includes(event.key)) return;
+      lastInput = performance.now();
+    }
+    function onCancel() { lastInput = -Infinity; }
     function onWaiting() { if (wanted && visible) setBuffering(true); }
     function onSeeking() {
       lastMovement = performance.now();
@@ -161,6 +172,16 @@ export function useBufferedMotionPlayback(src: string, playback: boolean, retry:
     video.addEventListener("stalled", onWaiting);
     video.addEventListener("seeking", onSeeking);
     video.addEventListener("error", onError);
+    video.addEventListener("pointerdown", onInput, true);
+    video.addEventListener("pointercancel", onCancel, true);
+    video.addEventListener("keydown", onInput, true);
+
+    // Set the actual media properties before attaching the source. Muted JSX
+    // alone is not enough in every browser when a source is attached later.
+    video.defaultMuted = true;
+    video.muted = true;
+    video.autoplay = playback;
+    video.playsInline = true;
 
     const stopWatching = observeMediaVisibility(video, (active) => {
       visible = active;
@@ -170,6 +191,8 @@ export function useBufferedMotionPlayback(src: string, playback: boolean, retry:
       if (!attached) {
         attached = true;
         video.preload = playback ? "auto" : "metadata";
+        // A load-triggered pause is system-owned, never a manual pause.
+        recovering = playback;
         video.src = src;
         video.load();
       }
@@ -191,6 +214,9 @@ export function useBufferedMotionPlayback(src: string, playback: boolean, retry:
       video.removeEventListener("stalled", onWaiting);
       video.removeEventListener("seeking", onSeeking);
       video.removeEventListener("error", onError);
+      video.removeEventListener("pointerdown", onInput, true);
+      video.removeEventListener("pointercancel", onCancel, true);
+      video.removeEventListener("keydown", onInput, true);
       video.pause();
       video.removeAttribute("src");
       video.load();

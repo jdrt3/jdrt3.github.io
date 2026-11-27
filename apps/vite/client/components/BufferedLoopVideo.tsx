@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
 import { prepare1080pVideo, readCached1080pVideo } from "../lib/prepare1080pVideo";
 import { getBufferedVideoSource } from "../lib/bufferedVideoSource";
+import { observeMediaVisibility } from "../lib/mediaVisibility";
 import { setEmbeddedPlayerActive } from "../lib/performanceBudget";
 import { useBufferedMotionPlayback } from "./useBufferedMotionPlayback";
 
@@ -11,8 +12,8 @@ type Props = {
   presentation?: "carousel" | "preview";
 };
 
-/** Keep the first-frame preview, but only play a complete local file. Both
- * placements share the same finished 1080p encode or fully buffered fallback. */
+/** Prepare automatically before the section arrives, then loop a complete local
+ * file. The carousel and dialog share one cached, lighter 720p copy. */
 export function BufferedLoopVideo({ src, title, presentation = "carousel" }: Props) {
   const frameRef = useRef<HTMLDivElement>(null);
   const [requested, setRequested] = useState(presentation === "preview");
@@ -28,10 +29,28 @@ export function BufferedLoopVideo({ src, title, presentation = "carousel" }: Pro
   useEffect(() => {
     const frame = frameRef.current;
     if (!frame) return;
-    // Give preparation the same resource priority as intentional playback.
-    // The dedicated player itself doesn't compete for the autoplay budget.
-    setEmbeddedPlayerActive(frame, requested && preparing);
-    return () => setEmbeddedPlayerActive(frame, false);
+    if (presentation === "preview" || !("IntersectionObserver" in window)) {
+      setRequested(true);
+      return;
+    }
+    // Observe the section, not a horizontally clipped carousel item, so the
+    // copy can be ready before the viewer scrolls or swipes to Fizzy.
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      setRequested(true);
+      observer.disconnect();
+    }, { rootMargin: "100% 0px" });
+    observer.observe(frame.closest("section") || frame);
+    return () => observer.disconnect();
+  }, [presentation]);
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame || !requested || !preparing) return;
+    const stop = observeMediaVisibility(frame, (visible) => {
+      setEmbeddedPlayerActive(frame, visible);
+    });
+    return () => { stop(); setEmbeddedPlayerActive(frame, false); };
   }, [requested, preparing]);
 
   useEffect(() => {
@@ -93,25 +112,19 @@ export function BufferedLoopVideo({ src, title, presentation = "carousel" }: Pro
   const loading = preparing || (Boolean(localSource) && player.buffering);
 
   return (
-    <div ref={frameRef} data-presentation={presentation} className="relative aspect-[9/16] w-full overflow-hidden rounded-md bg-muted data-[presentation=preview]:flex data-[presentation=preview]:aspect-auto data-[presentation=preview]:max-h-[70dvh] data-[presentation=preview]:items-center data-[presentation=preview]:justify-center data-[presentation=preview]:bg-background" data-oid="58096aa0b3" data-oid-component-root="true" data-oid-text-editable="false" data-oid-text-source="element:video|expression:5630f81f770e|expression:46a9a4d3af67|expression:81761011ae6e|expression:4164138f86ff">
+    <div ref={frameRef} data-presentation={presentation} className="relative aspect-[9/16] w-full overflow-hidden rounded-md bg-muted data-[presentation=preview]:flex data-[presentation=preview]:aspect-auto data-[presentation=preview]:max-h-[70dvh] data-[presentation=preview]:items-center data-[presentation=preview]:justify-center data-[presentation=preview]:bg-background" data-oid="58096aa0b3" data-oid-component-root="true" data-oid-text-editable="false" data-oid-text-source="element:video|expression:afc7be1c226a|expression:9b5e9c565b14|expression:aac49b75b314">
       <video
         ref={player.videoRef}
         aria-label={title}
         aria-busy={loading}
         data-presentation={presentation}
-        muted loop controls={Boolean(localSource)} playsInline preload="none"
+        autoPlay={Boolean(localSource)} muted loop controls={Boolean(localSource)} playsInline preload="none"
         className="block h-auto w-full data-[presentation=preview]:max-h-[70dvh] data-[presentation=preview]:w-auto data-[presentation=preview]:max-w-full" data-oid="6cd432577d"
       />
-      {!requested && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-ds-lg" data-oid="b333a7c019">
-          <button type="button" onClick={() => start()} className="ds-button ds-button-secondary pointer-events-auto size-14 rounded-full bg-background/80 p-ds-md" aria-label={`Play ${title}`} data-oid="a08d59cc1c"><Play aria-hidden="true" className="size-5" data-oid="e5e974e8f2" /></button>
-        </div>
-      )}
       {loading && !problem && (
-        <div role="status" aria-live="polite" className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-ds-md bg-background/80 p-ds-lg" data-oid="14f8d66856" data-oid-text-editable="false" data-oid-text-source="element:p|expression:e09acf2e90da|expression:4a0bef8188be">
-          <p className="type-caption text-center text-foreground" data-oid="894482b101">{preparing ? phase === "encoding" ? `Preparing lighter 1080p video… ${progress}%` : phase === "buffering" ? "Buffering the complete video…" : "Checking the playback copy…" : "Restoring playback…"}</p>
-          {preparing && phase === "encoding" && <p className="type-caption text-center text-muted-foreground" data-oid="014d9a7ed3">Prepared once on this device, then reused for playback.</p>}
-          {preparing && <button type="button" onClick={() => { setRequested(false); setPreparing(false); }} className="ds-button ds-button-secondary pointer-events-auto" data-oid="43d2134b2c">Cancel loading</button>}
+        <div role="status" aria-live="polite" className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-ds-md bg-background/80 p-ds-lg" data-oid="14f8d66856" data-oid-text-editable="false" data-oid-text-source="element:p|expression:e5f67f116a4f">
+          <p className="type-caption text-center text-foreground" data-oid="894482b101">{preparing ? phase === "encoding" ? `Preparing lighter 720p video… ${progress}%` : phase === "buffering" ? "Buffering the complete video…" : "Checking the playback copy…" : "Restoring playback…"}</p>
+          {preparing && phase === "encoding" && <p className="type-caption text-center text-muted-foreground" data-oid="014d9a7ed3">Starts automatically when ready. The lighter copy is saved on this device.</p>}
         </div>
       )}
       {player.blocked && !loading && !problem && (
@@ -123,7 +136,7 @@ export function BufferedLoopVideo({ src, title, presentation = "carousel" }: Pro
         <div role="alert" className="absolute inset-0 flex flex-col items-center justify-center gap-ds-md bg-muted p-ds-lg" data-oid="ca430321f3">
           <p className="type-caption text-center text-muted-foreground" data-oid="2fd8fc6f18">{problem}</p>
           <button type="button" onClick={() => start()} className="ds-button ds-button-secondary" data-oid="f60cb14885">Retry playback</button>
-          <button type="button" onClick={() => start(true)} className="ds-button ds-button-secondary" data-oid="aa00a78cb2">Rebuild lighter 1080p copy</button>
+          <button type="button" onClick={() => start(true)} className="ds-button ds-button-secondary" data-oid="aa00a78cb2">Rebuild lighter 720p copy</button>
         </div>
       )}
     </div>

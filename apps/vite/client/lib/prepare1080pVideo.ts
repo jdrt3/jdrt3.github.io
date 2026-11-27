@@ -12,7 +12,7 @@ type Job = {
 
 const jobs = new Map<string, Job>();
 // Increment this when changing encoding settings; never reuse an older encode.
-const CACHE = "fizzy-h264-1080p30-4mbps-v2";
+const CACHE = "fizzy-h264-720p30-1500kbps-v3";
 const cachedSources = new Map<string, Promise<string | undefined>>();
 
 /** Cache lookup only: never downloads or transcodes the original source. */
@@ -35,7 +35,8 @@ export function readCached1080pVideo(src: string) {
   return result;
 }
 
-/** One real encode per browser, shared by the carousel and enlarged preview.
+/** Legacy export name; now prepares a smaller 720p/30fps copy at 1.5 Mbps.
+ * One real encode per browser, shared by the carousel and enlarged preview.
  * Only the smaller finished MP4 is retained, not the full-resolution source. */
 export function prepare1080pVideo(src: string, rebuild = false) {
   const absoluteSource = new URL(src, document.baseURI).href;
