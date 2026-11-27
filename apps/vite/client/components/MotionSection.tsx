@@ -6,7 +6,6 @@ import { BadBoyPepperoniNotes, DofannNotes, GoodOrbitNotes, MakeItFizzyNotes } f
 import { useProject } from "./ProjectContext";
 import { useProjectCarousel } from "./useProjectCarousel";
 import { ProjectCarouselScrollbar } from "./ProjectCarouselScrollbar";
-import { useLoopingMotionVideo } from "./useLoopingMotionVideo";
 import { NeonTitleLayers, useNeonTitle } from "./NeonTitleEffect";
 import { carouselTitleEditingProps } from "./carouselTitleEditing";
 import { BufferedLoopVideo } from "./BufferedLoopVideo";
@@ -15,7 +14,6 @@ export function MotionSection() {
   const openProject = useProject();
   const carousel = useProjectCarousel();
   const titleEffect = useNeonTitle();
-  const pepperoniVideoRef = useLoopingMotionVideo(assetPath("mercury-assets/urn_aaid_sc_AP_ec0013bc-61be-4fb6-ae38-f90c4ae995be-291026_CrustieBoy_Halloween_draft3.mp4"));
 
   return (
     <section id="motion" className="relative scroll-mt-ds-3xl overflow-hidden border-y border-border bg-transparent py-ds-2xl text-foreground lg:scroll-mt-ds-2xl lg:py-ds-3xl" data-oid="5b3bd3a238" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" style={{ borderColor: "transparent", backgroundColor: "transparent" }}>
@@ -105,15 +103,9 @@ export function MotionSection() {
 
           <article className="min-w-0 shrink-0 basis-[70%] snap-start sm:basis-[48.375%] lg:basis-[25.3125%]" data-oid="3614eae1fc">
             <div className="relative aspect-[9/16] w-full overflow-hidden rounded-md bg-muted" data-oid="3ddd55c6d2">
-              <video
-                ref={pepperoniVideoRef}
-                aria-label="CrustieBoy Halloween — Motion Study 03"
-                muted
-                loop
-                controls
-                playsInline
-                preload="none"
-                className="block h-auto w-full" data-oid="59c4e974b9" />
+              <BufferedLoopVideo
+                src={assetPath("mercury-assets/urn_aaid_sc_AP_ec0013bc-61be-4fb6-ae38-f90c4ae995be-291026_CrustieBoy_Halloween_draft3.mp4")}
+                title="CrustieBoy Halloween — Motion Study 03" />
               
             </div>
             <div className="mt-ds-lg flex items-start justify-between gap-ds-md max-sm:flex-col max-sm:gap-ds-sm" data-oid="19882bde63">

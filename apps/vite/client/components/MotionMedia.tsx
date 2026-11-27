@@ -1,4 +1,4 @@
-import { useLoopingMotionVideo } from "./useLoopingMotionVideo";
+import { BufferedLoopVideo } from "./BufferedLoopVideo";
 import { CursorSafeEmbed } from "./CursorSafeEmbed";
 
 type MotionMediaProps = {
@@ -15,12 +15,10 @@ type MotionMediaProps = {
 // Framed media defaults to containment; cover fills a gallery frame uniformly
 // without stretching the source. Drive always requires a ratio.
 export function MotionMedia({ kind, src, title, describedBy, aspectRatio, fit = "contain" }: MotionMediaProps) {
-  const videoRef = useLoopingMotionVideo(src);
-
   return (
     <div
       className="relative w-full overflow-hidden rounded-md bg-muted"
-      style={{ aspectRatio }} data-oid="e42e9d8681" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-text-editable="false" data-oid-text-source="expression:e545bca0137b|expression:96a48a35cee9|expression:a4fc69cfe65e" data-oid-style-dynamic="aspectRatio" data-oid-callsite-single="true"
+      style={{ aspectRatio }} data-oid="e42e9d8681" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-text-editable="false" data-oid-text-source="expression:e545bca0137b|expression:58d48f87f36b|expression:a4fc69cfe65e" data-oid-style-dynamic="aspectRatio" data-oid-callsite-single="true"
     >
       {kind === "drive" && (
         <CursorSafeEmbed className="absolute inset-0 h-full w-full">
@@ -36,18 +34,7 @@ export function MotionMedia({ kind, src, title, describedBy, aspectRatio, fit = 
         </CursorSafeEmbed>
       )}
       {kind === "video" && (
-        <video
-          ref={videoRef}
-          aria-label={title}
-          aria-describedby={describedBy}
-          muted
-          loop
-          controls
-          playsInline
-          preload="none"
-          data-fit={fit}
-          className={aspectRatio ? "absolute inset-0 block h-full w-full object-contain data-[fit=cover]:object-cover" : "block h-auto w-full"} data-oid="09d1544305" data-oid-classname-dynamic="true"
-        />
+        <BufferedLoopVideo src={src} title={title} describedBy={describedBy} aspectRatio={aspectRatio} fit={fit} />
       )}
       {kind === "image" && (
         <img

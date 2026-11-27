@@ -10,11 +10,17 @@ type Props = {
   src: string;
   title: string;
   presentation?: "carousel" | "preview";
+  describedBy?: string;
+  aspectRatio?: number;
+  fit?: "contain" | "cover";
 };
 
+const posters = new Map<string, string>();
+
 /** Prepare automatically before the section arrives, then loop a complete local
- * file. The carousel and dialog share one cached, lighter 720p copy. */
-export function BufferedLoopVideo({ src, title, presentation = "carousel" }: Props) {
+ * file. Every motion project and its dialog share one cached, lighter 720p copy.
+ * Playback never competes with another motion clip for an autoplay slot. */
+export function BufferedLoopVideo({ src, title, presentation = "carousel", describedBy, aspectRatio = 9 / 16, fit = "contain" }: Props) {
   const frameRef = useRef<HTMLDivElement>(null);
   const [requested, setRequested] = useState(presentation === "preview");
   const [localSource, setLocalSource] = useState<string>();
@@ -24,7 +30,38 @@ export function BufferedLoopVideo({ src, title, presentation = "carousel" }: Pro
   const [error, setError] = useState<string>();
   const [attempt, setAttempt] = useState(0);
   const [rebuild, setRebuild] = useState(false);
+  const [poster, setPoster] = useState(() => posters.get(src));
   const player = useBufferedMotionPlayback(localSource || src, Boolean(localSource), attempt);
+
+  useEffect(() => {
+    setPoster(posters.get(src));
+    const video = player.videoRef.current;
+    if (!video || localSource || posters.has(src)) return;
+    // Retain a real frame during the one-time source handoff. Never cover the
+    // thumbnail with a dark full-frame preparation card.
+    function capture() {
+      if (!video || video.readyState < 2 || video.currentTime < 0.05 || !video.videoWidth || posters.has(src)) return;
+      try {
+        const canvas = document.createElement("canvas");
+        const scale = Math.min(1, 480 / Math.max(video.videoWidth, video.videoHeight));
+        canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
+        canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
+        const context = canvas.getContext("2d");
+        if (!context) return;
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const image = canvas.toDataURL("image/jpeg", 0.8);
+        posters.set(src, image);
+        setPoster(image);
+      } catch { /* A restricted canvas must not interrupt playback. */ }
+    }
+    video.addEventListener("loadeddata", capture);
+    video.addEventListener("seeked", capture);
+    capture();
+    return () => {
+      video.removeEventListener("loadeddata", capture);
+      video.removeEventListener("seeked", capture);
+    };
+  }, [src, localSource, player.videoRef]);
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -34,7 +71,7 @@ export function BufferedLoopVideo({ src, title, presentation = "carousel" }: Pro
       return;
     }
     // Observe the section, not a horizontally clipped carousel item, so the
-    // copy can be ready before the viewer scrolls or swipes to Fizzy.
+    // copies can be ready before the viewer scrolls or swipes to any clip.
     const observer = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       setRequested(true);
@@ -95,7 +132,8 @@ export function BufferedLoopVideo({ src, title, presentation = "carousel" }: Pro
     return () => {
       active = false;
       job?.listeners.delete(notify);
-      if (job && !job.listeners.size) job.cancel();
+      // A shared preparation belongs to the source, not this mounted player.
+      // Opening/closing a dialog must not abort the carousel's compression.
     };
   }, [src, requested, attempt, rebuild]);
 
@@ -112,17 +150,20 @@ export function BufferedLoopVideo({ src, title, presentation = "carousel" }: Pro
   const loading = preparing || (Boolean(localSource) && player.buffering);
 
   return (
-    <div ref={frameRef} data-presentation={presentation} className="relative aspect-[9/16] w-full overflow-hidden rounded-md bg-muted data-[presentation=preview]:flex data-[presentation=preview]:aspect-auto data-[presentation=preview]:max-h-[70dvh] data-[presentation=preview]:items-center data-[presentation=preview]:justify-center data-[presentation=preview]:bg-background" data-oid="58096aa0b3" data-oid-component-root="true" data-oid-text-editable="false" data-oid-text-source="element:video|expression:afc7be1c226a|expression:9b5e9c565b14|expression:aac49b75b314">
+    <div ref={frameRef} data-presentation={presentation} style={{ aspectRatio: presentation === "carousel" ? aspectRatio : undefined }} className="relative w-full overflow-hidden rounded-md bg-muted data-[presentation=preview]:flex data-[presentation=preview]:max-h-[70dvh] data-[presentation=preview]:items-center data-[presentation=preview]:justify-center data-[presentation=preview]:bg-background" data-oid="58096aa0b3" data-oid-component-root="true" data-oid-text-editable="false" data-oid-text-source="element:video|expression:2ae019272de5|expression:9b5e9c565b14|expression:aac49b75b314" data-oid-style-dynamic="aspectRatio">
       <video
         ref={player.videoRef}
         aria-label={title}
+        aria-describedby={describedBy}
         aria-busy={loading}
         data-presentation={presentation}
+        data-fit={fit}
+        poster={poster}
         autoPlay={Boolean(localSource)} muted loop controls={Boolean(localSource)} playsInline preload="none"
-        className="block h-auto w-full data-[presentation=preview]:max-h-[70dvh] data-[presentation=preview]:w-auto data-[presentation=preview]:max-w-full" data-oid="6cd432577d"
+        className="absolute inset-0 block h-full w-full object-contain data-[fit=cover]:object-cover data-[presentation=preview]:static data-[presentation=preview]:h-auto data-[presentation=preview]:max-h-[70dvh] data-[presentation=preview]:w-auto data-[presentation=preview]:max-w-full" data-oid="6cd432577d"
       />
       {loading && !problem && (
-        <div role="status" aria-live="polite" className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-ds-md bg-background/80 p-ds-lg" data-oid="14f8d66856" data-oid-text-editable="false" data-oid-text-source="element:p|expression:e5f67f116a4f">
+        <div role="status" aria-live="polite" className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center justify-center gap-ds-sm bg-background/80 p-ds-md" data-oid="14f8d66856" data-oid-text-editable="false" data-oid-text-source="element:p|expression:e5f67f116a4f">
           <p className="type-caption text-center text-foreground" data-oid="894482b101">{preparing ? phase === "encoding" ? `Preparing lighter 720p video… ${progress}%` : phase === "buffering" ? "Buffering the complete video…" : "Checking the playback copy…" : "Restoring playback…"}</p>
           {preparing && phase === "encoding" && <p className="type-caption text-center text-muted-foreground" data-oid="014d9a7ed3">Starts automatically when ready. The lighter copy is saved on this device.</p>}
         </div>

@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { observeMediaVisibility } from "../lib/mediaVisibility";
 import { setEmbeddedPlayerActive } from "../lib/performanceBudget";
 
-/** Fizzy has a single playback owner, rather than competing for the autoplay
- * carousel budget. Only an explicit pause, an obscuring dialog or leaving the
- * viewport pauses it. Source changes are limited to preparation and retries. */
+/** One playback owner per motion clip. The effect-pressure signal only reduces
+ * decorative work; it never gives one motion project exclusive playback.
+ * Only a viewer pause, an obscuring dialog or leaving the viewport pauses it.
+ * Sources change once on preparation, not on every carousel/visibility event. */
 export function useBufferedMotionPlayback(src: string, playback: boolean, retry: number) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [buffering, setBuffering] = useState(false);
@@ -20,6 +21,7 @@ export function useBufferedMotionPlayback(src: string, playback: boolean, retry:
     let wanted = playback;
     let systemPause = false;
     let pendingPlay = false;
+    let visibilityRevision = 0;
     let recovering = false;
     let recoveries = 0;
     let restoreTime: number | undefined;
@@ -58,6 +60,7 @@ export function useBufferedMotionPlayback(src: string, playback: boolean, retry:
       if (disposed || !visible || !wanted || pendingPlay || video!.seeking || video!.error) return;
       if (!video!.paused) { pressure(); return; }
       pendingPlay = true;
+      const revision = visibilityRevision;
       void video!.play().catch((reason: unknown) => {
         if (disposed || !visible) return;
         if (reason instanceof DOMException && reason.name === "NotAllowedError") {
@@ -70,7 +73,12 @@ export function useBufferedMotionPlayback(src: string, playback: boolean, retry:
         }
       }).finally(() => {
         pendingPlay = false;
-        if (!disposed && !visible) pauseForVisibility();
+        if (disposed) return;
+        if (!visible) pauseForVisibility();
+        // A carousel swipe or dialog handoff can pause an in-flight play().
+        // Resume after its aborted promise settles, even if canplay won't fire
+        // again for an already-buffered file. No recurring play retry loop.
+        else if (wanted && video!.paused && revision !== visibilityRevision) play();
       });
     }
     function startWatchdog() {
@@ -78,6 +86,11 @@ export function useBufferedMotionPlayback(src: string, playback: boolean, retry:
       watchdog = setInterval(() => {
         if (disposed || !visible || !wanted || document.hidden) return;
         const now = performance.now();
+        if (video!.seeking) {
+          lastMovement = now;
+          lastFrame = now;
+          return;
+        }
         const time = video!.currentTime;
         if (Math.abs(time - lastTime) > 0.02) {
           lastTime = time;
@@ -89,8 +102,8 @@ export function useBufferedMotionPlayback(src: string, playback: boolean, retry:
           lastFrames = frames;
           lastFrame = now;
         }
-        const stuckFrames = frames !== undefined && frames > 0 && now - lastFrame >= 12_000;
-        if (now - lastMovement < 12_000 && !stuckFrames) return;
+        const stuckFrames = frames !== undefined && frames > 0 && now - lastFrame >= 5_000;
+        if (now - lastMovement < 5_000 && !stuckFrames) return;
         if (recoveries >= 2) {
           fail("The player is still having trouble decoding this video. Retry playback or rebuild the lighter copy.");
           return;
@@ -137,7 +150,11 @@ export function useBufferedMotionPlayback(src: string, playback: boolean, retry:
       pressure();
     }
     function onPause() {
-      if (systemPause) { systemPause = false; return; }
+      if (systemPause) {
+        systemPause = false;
+        if (visible && wanted) play();
+        return;
+      }
       if (recovering || !visible || video!.ended) return;
       // load(), a decoder reset or a browser lifecycle pause isn't a viewer
       // pause. Those must not silently disable the next automatic play.
@@ -184,6 +201,7 @@ export function useBufferedMotionPlayback(src: string, playback: boolean, retry:
     video.playsInline = true;
 
     const stopWatching = observeMediaVisibility(video, (active) => {
+      visibilityRevision += 1;
       visible = active;
       if (!active) { pauseForVisibility(); return; }
       lastMovement = performance.now();
